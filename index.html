@@ -1,1 +1,2626 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blood BD (ব্লাড বিডি) - বাংলাদেশের যেকোনো জেলায় জরুরি মুহূর্তে স্বেচ্ছায় রক্তদাতা খুঁজে পাওয়ার দ্রুত ও নিরাপদ প্ল্যাটফর্ম।">
+    <title>Blood BD (ব্লাড বিডি) - রক্ত দিন, জীবন বাঁচান</title>
+    
+    <!-- Fast Bengali Font with System Fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <!-- ADSTERRA_HEAD_SCRIPT -->
+    <!-- MONETAG_HEAD_SCRIPT -->
+
+    <style>
+        /* =========================================================
+           1. ULTRA-FAST VANILLA CSS (LIGHTWEIGHT & MOBILE-FIRST)
+           ========================================================= */
+        :root {
+            --crimson: #C8102E;
+            --crimson-dark: #9E0B22;
+            --crimson-light: #FFF5F6;
+            --crimson-border: #FAD1D8;
+            --emerald: #059669;
+            --emerald-bg: #ECFDF5;
+            --amber: #D97706;
+            --amber-bg: #FFFBEB;
+            --slate-900: #0F172A;
+            --slate-800: #1E293B;
+            --slate-600: #475569;
+            --slate-500: #64748B;
+            --slate-300: #CBD5E1;
+            --slate-200: #E2E8F0;
+            --slate-100: #F1F5F9;
+            --bg-body: #F8FAFC;
+            --white: #FFFFFF;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--slate-800);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 70px;
+        }
+
+        @media (min-width: 768px) {
+            body { padding-bottom: 0; }
+        }
+
+        a { text-decoration: none; color: inherit; }
+        button, input, select, textarea { font-family: inherit; }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Header & Navigation */
+        .site-header {
+            background: var(--white);
+            border-bottom: 1px solid var(--crimson-border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--crimson);
+            color: var(--white);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 3px 8px rgba(200, 16, 46, 0.25);
+        }
+
+        .brand-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--crimson);
+            line-height: 1.1;
+            display: block;
+        }
+
+        .brand-sub {
+            font-size: 12px;
+            color: var(--slate-500);
+            font-weight: 500;
+        }
+
+        .desktop-nav {
+            display: none;
+            align-items: center;
+            gap: 4px;
+        }
+
+        @media (min-width: 900px) {
+            .desktop-nav { display: flex; }
+        }
+
+        .nav-link {
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--slate-600);
+            transition: background 0.15s, color 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--crimson-light);
+            color: var(--crimson);
+        }
+
+        .nav-link.admin-pill {
+            background: var(--slate-100);
+            color: var(--slate-800);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--crimson);
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(200, 16, 46, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(200, 16, 46, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(200, 16, 46, 0); }
+        }
+
+        .mobile-menu-btn {
+            background: var(--slate-100);
+            border: none;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--slate-800);
+            cursor: pointer;
+        }
+
+        @media (min-width: 900px) {
+            .mobile-menu-btn { display: none; }
+        }
+
+        .mobile-drawer {
+            display: none;
+            background: var(--white);
+            border-top: 1px solid var(--slate-200);
+            padding: 12px 16px 16px;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .mobile-drawer.open { display: flex; }
+
+        /* Bottom Mobile Tab Bar */
+        .mobile-bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 62px;
+            background: var(--white);
+            border-top: 1px solid var(--slate-200);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 50;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        @media (min-width: 768px) {
+            .mobile-bottom-bar { display: none; }
+        }
+
+        .bottom-tab {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--slate-500);
+            gap: 2px;
+            height: 100%;
+        }
+
+        .bottom-tab.active { color: var(--crimson); }
+        .bottom-tab span.icon { font-size: 18px; line-height: 1; }
+
+        /* Main Content & Page Transition */
+        main#app-root {
+            flex: 1;
+            padding-top: 20px;
+            padding-bottom: 32px;
+        }
+
+        .page-view {
+            animation: fadeSlide 0.2s ease-out;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero & Quick Search Box */
+        .hero-card {
+            background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+            color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 24px 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+        }
+
+        @media (min-width: 768px) {
+            .hero-card { padding: 36px 32px; }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.18);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .hero-title {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+        @media (min-width: 768px) {
+            .hero-title { font-size: 34px; }
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            color: #FFE4E6;
+            margin-bottom: 20px;
+            max-width: 680px;
+        }
+
+        /* Blood Group Quick Pills */
+        .bg-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .bg-pill {
+            background: rgba(255, 255, 255, 0.16);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .bg-pill:hover, .bg-pill.active {
+            background: var(--white);
+            color: var(--crimson);
+            border-color: var(--white);
+        }
+
+        /* Search Panel */
+        .search-panel {
+            background: var(--white);
+            color: var(--slate-800);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        @media (min-width: 768px) {
+            .search-panel {
+                grid-template-columns: 1fr 1fr 1.2fr auto;
+                align-items: end;
+            }
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--slate-600);
+            margin-bottom: 4px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--slate-300);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            background: var(--bg-body);
+            color: var(--slate-800);
+            outline: none;
+            transition: border-color 0.15s;
+        }
+
+        .form-control:focus {
+            border-color: var(--crimson);
+            background: var(--white);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.15s, transform 0.1s;
+        }
+
+        .btn:active { transform: scale(0.98); }
+        .btn-primary { background: var(--crimson); color: var(--white); }
+        .btn-primary:hover { background: var(--crimson-dark); }
+        .btn-emerald { background: var(--emerald); color: var(--white); }
+        .btn-blue { background: #1877F2; color: var(--white); }
+        .btn-dark { background: var(--slate-800); color: var(--white); }
+        .btn-outline { background: var(--white); border: 1px solid var(--slate-300); color: var(--slate-800); }
+        .btn-sm { padding: 7px 12px; font-size: 13px; }
+        .btn-block { width: 100%; }
+
+        /* Toggle Switch Row */
+        .filter-meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .toggle-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--slate-800);
+            background: var(--white);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--slate-200);
+            cursor: pointer;
+        }
+
+        /* Stats Strip */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        }
+
+        .stat-card {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            background: var(--crimson-light);
+            color: var(--crimson);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .stat-num { font-size: 19px; font-weight: 700; color: var(--slate-900); line-height: 1.2; }
+        .stat-label { font-size: 12px; color: var(--slate-500); }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 640px) {
+            .cards-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 960px) {
+            .cards-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .donor-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .blood-badge {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-md);
+            background: var(--crimson-light);
+            border: 1px solid var(--crimson-border);
+            color: var(--crimson);
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .donor-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--slate-900);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .verified-tag {
+            font-size: 11px;
+            background: #EFF6FF;
+            color: #1D4ED8;
+            border: 1px solid #BFDBFE;
+            padding: 1px 6px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        .donor-loc {
+            font-size: 13px;
+            color: var(--slate-500);
+            margin-top: 2px;
+        }
+
+        .donor-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+            font-size: 12px;
+        }
+
+        .tag-ready {
+            background: var(--emerald-bg);
+            color: var(--emerald);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .tag-wait {
+            background: var(--amber-bg);
+            color: var(--amber);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .tag-date {
+            background: var(--slate-100);
+            color: var(--slate-600);
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .donor-actions {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 8px;
+        }
+
+        /* Pagination */
+        .pagination-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            margin-top: 24px;
+        }
+
+        .page-btn {
+            padding: 8px 13px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--slate-300);
+            background: var(--white);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--slate-800);
+        }
+
+        .page-btn.active {
+            background: var(--crimson);
+            color: var(--white);
+            border-color: var(--crimson);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Layout Helpers */
+        .two-col-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 900px) {
+            .two-col-layout { grid-template-columns: 400px 1fr; align-items: start; }
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--slate-900);
+            margin-bottom: 4px;
+        }
+
+        .section-desc {
+            font-size: 14px;
+            color: var(--slate-500);
+            margin-bottom: 18px;
+        }
+
+        /* Blog Article Detail */
+        .article-container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (min-width: 768px) {
+            .article-container { padding: 40px; }
+        }
+
+        .article-body h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--slate-900);
+            margin: 22px 0 8px;
+        }
+
+        .article-body p {
+            font-size: 16px;
+            color: var(--slate-800);
+            margin-bottom: 14px;
+            line-height: 1.75;
+        }
+
+        .article-body ul {
+            margin: 10px 0 16px 20px;
+            color: var(--slate-800);
+        }
+
+        .article-body li {
+            margin-bottom: 6px;
+            line-height: 1.65;
+        }
+
+        /* Tabs for Admin & Registration */
+        .tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--slate-200);
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--slate-200);
+            background: var(--white);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--slate-600);
+        }
+
+        .tab-btn.active {
+            background: var(--crimson);
+            color: var(--white);
+            border-color: var(--crimson);
+        }
+
+        /* Table */
+        .table-wrap {
+            overflow-x: auto;
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-md);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 11px 12px;
+            border-bottom: 1px solid var(--slate-100);
+        }
+
+        th {
+            background: var(--slate-100);
+            color: var(--slate-600);
+            font-weight: 700;
+        }
+
+        /* Modal & Toast */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+
+        .modal-backdrop.open { display: flex; }
+
+        .modal-box {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            max-width: 420px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .toast {
+            position: fixed;
+            top: 76px;
+            right: 16px;
+            background: var(--slate-900);
+            color: var(--white);
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 120;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-lg);
+            max-width: 340px;
+        }
+
+        .toast.show { display: flex; }
+
+        /* Footer */
+        .site-footer {
+            background: var(--slate-900);
+            color: #CBD5E1;
+            padding: 36px 0 24px;
+            margin-top: auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover { color: #FDA4AF; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#home" class="brand-logo">
+                <div class="brand-icon">🩸</div>
+                <div>
+                    <span class="brand-title">Blood BD</span>
+                    <span class="brand-sub">ব্লাড বিডি • জীবন বাঁচান</span>
+                </div>
+            </a>
+
+            <nav class="desktop-nav" id="desktop-nav">
+                <a href="#home" data-route="home" class="nav-link">হোম ও খুঁজুন</a>
+                <a href="#requests" data-route="requests" class="nav-link"><span class="pulse-dot"></span> জরুরি অনুরোধ</a>
+                <a href="#register" data-route="register" class="nav-link">ডোনার হোন</a>
+                <a href="#blood-banks" data-route="blood-banks" class="nav-link">ব্লাড ব্যাংক ও অ্যাম্বুলেন্স</a>
+                <a href="#eligibility" data-route="eligibility" class="nav-link">যোগ্যতা ও নিয়ম</a>
+                <a href="#blog" data-route="blog" class="nav-link">ব্লগ (২২+)</a>
+                <a href="#admin" data-route="admin" class="nav-link admin-pill">অ্যাডমিন</a>
+            </nav>
+
+            <button class="mobile-menu-btn" id="mobile-menu-toggle">☰ মেনু</button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div class="mobile-drawer" id="mobile-drawer">
+            <a href="#home" class="nav-link">🔍 হোম / ডোনার খুঁজুন</a>
+            <a href="#requests" class="nav-link">🚨 জরুরি রক্তের অনুরোধ</a>
+            <a href="#register" class="nav-link">➕ ডোনার রেজিস্ট্রেশন ও আপডেট</a>
+            <a href="#blood-banks" class="nav-link">🏥 ব্লাড ব্যাংক ও অ্যাম্বুলেন্স</a>
+            <a href="#eligibility" class="nav-link">✅ রক্তদানের যোগ্যতা ও FAQ</a>
+            <a href="#blog" class="nav-link">📚 রক্তদান ব্লগ (২২টি আর্টিকেল)</a>
+            <a href="#admin" class="nav-link admin-pill">🔐 অ্যাডমিন প্যানেল (বাল্ক ইমপোর্ট)</a>
+        </div>
+    </header>
+
+    <!-- ADSTERRA_BANNER_TOP -->
+
+    <!-- Main Dynamic Page Container -->
+    <main id="app-root" class="container"></main>
+
+    <!-- MONETAG_FOOTER_SCRIPT -->
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+                        <span style="font-size:22px;">🩸</span>
+                        <strong style="font-size:20px;color:#fff;">Blood BD (ব্লাড বিডি)</strong>
+                    </div>
+                    <p style="font-size:14px;color:#94A3B8;max-width:440px;">
+                        বাংলাদেশের ৬৪ জেলায় জরুরি মুহূর্তে স্বেচ্ছায় রক্তদাতা খুঁজে পাওয়ার একটি দ্রুত, হালকা এবং সম্পূর্ণ বিনামূল্যের মানবিক প্ল্যাটফর্ম।
+                    </p>
+                </div>
+                <div>
+                    <h4 style="color:#fff;margin-bottom:10px;">দ্রুত নেভিগেশন</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">ডোনার খুঁজুন</a></li>
+                        <li><a href="#requests">জরুরি রক্তের অনুরোধ</a></li>
+                        <li><a href="#register">ডোনার হিসেবে যুক্ত হোন</a></li>
+                        <li><a href="#blood-banks">ব্লাড ব্যাংক ও অ্যাম্বুলেন্স</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color:#fff;margin-bottom:10px;">তথ্য ও সচেতনতা</h4>
+                    <ul class="footer-links">
+                        <li><a href="#blog">স্বাস্থ্য ও রক্তদান ব্লগ (২২+)</a></li>
+                        <li><a href="#eligibility">রক্তদানের যোগ্যতা যাচাই</a></li>
+                        <li><a href="#admin">অ্যাডমিন ও বাল্ক ইমপোর্ট</a></li>
+                        <li style="color:#FDA4AF;font-weight:700;">জাতীয় জরুরি সেবা: ৯৯৯</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top:1px solid #1E293B;padding-top:16px;font-size:12px;color:#64748B;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
+                <span>© ২০২৬ Blood BD (ব্লাড বিডি)। সর্বস্বত্ব সংরক্ষিত।</span>
+                <span>সতর্কতা: রক্তদান সম্পূর্ণ বিনামূল্যে করা হয়। অর্থ লেনদেন থেকে বিরত থাকুন।</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-bar" id="mobile-bottom-bar">
+        <a href="#home" data-tab="home" class="bottom-tab"><span class="icon">🔍</span><span>খুঁজুন</span></a>
+        <a href="#requests" data-tab="requests" class="bottom-tab"><span class="icon">🚨</span><span>জরুরি</span></a>
+        <a href="#register" data-tab="register" class="bottom-tab"><span class="icon">➕</span><span>ডোনার হোন</span></a>
+        <a href="#blood-banks" data-tab="blood-banks" class="bottom-tab"><span class="icon">🏥</span><span>ব্লাড ব্যাংক</span></a>
+        <a href="#blog" data-tab="blog" class="bottom-tab"><span class="icon">📚</span><span>ব্লগ</span></a>
+    </nav>
+
+    <!-- 4-Digit OTP Verification Modal -->
+    <div class="modal-backdrop" id="otp-modal">
+        <div class="modal-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h3 style="font-size:18px;font-weight:700;">মোবাইল নম্বর ভেরিফিকেশন (OTP)</h3>
+                <button onclick="closeOtpModal()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#64748B;">✕</button>
+            </div>
+            <p style="font-size:13px;color:#475569;margin-bottom:12px;">
+                আপনার <strong id="otp-phone-label"></strong> নম্বরে ৪ সংখ্যার একটি OTP কোড পাঠানো হয়েছে।
+            </p>
+            <div style="background:#EFF6FF;border:1px solid #BFDBFE;padding:10px 12px;border-radius:8px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#1E40AF;">
+                <span>টেস্ট OTP কোড:</span>
+                <strong id="otp-code-preview" style="font-size:18px;letter-spacing:4px;background:#fff;padding:2px 10px;border-radius:6px;">----</strong>
+            </div>
+            <div class="form-group" style="margin-bottom:14px;">
+                <label>৪ সংখ্যার OTP কোডটি লিখুন</label>
+                <input type="text" id="otp-user-input" maxlength="4" placeholder="যেমন: 4829" class="form-control" style="text-align:center;font-size:20px;font-weight:700;letter-spacing:6px;">
+                <p id="otp-err-msg" style="color:var(--crimson);font-size:12px;margin-top:4px;display:none;">ভুল OTP কোড! অনুগ্রহ করে সঠিক কোড দিন।</p>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <button onclick="closeOtpModal()" class="btn btn-outline">বাতিল</button>
+                <button onclick="confirmOtpRegistration()" class="btn btn-primary">ভেরিফাই করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast-box">
+        <span id="toast-icon">✅</span>
+        <span id="toast-text">সফল হয়েছে!</span>
+    </div>
+
+    <!-- =========================================================
+         2. APPLICATION JAVASCRIPT (5,000+ DONOR READY)
+         ========================================================= -->
+    <script>
+        // --- A. CONSTANTS (ALL 64 DISTRICTS OF BANGLADESH) ---
+        const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
+        const DISTRICTS_64 = [
+            'ঢাকা', 'ফরিদপুর', 'গাজীপুর', 'গোপালগঞ্জ', 'কিশোরগঞ্জ', 'মাদারীপুর', 'মানিকগঞ্জ', 'মুন্সীগঞ্জ', 'নারায়ণগঞ্জ', 'নরসিংদী', 'রাজবাড়ী', 'শরীয়তপুর', 'টাঙ্গাইল',
+            'বান্দরবান', 'ব্রাহ্মণবাড়িয়া', 'চাঁদপুর', 'চট্টগ্রাম', 'কুমিল্লা', 'কক্সবাজার', 'ফেনী', 'খাগড়াছড়ি', 'লক্ষ্মীপুর', 'নোয়াখালী', 'রাঙ্গামাটি',
+            'বগুড়া', 'জয়পুরহাট', 'নওগাঁ', 'নাটোর', 'চাঁপাইনবাবগঞ্জ', 'পাবনা', 'রাজশাহী', 'সিরাজগঞ্জ',
+            'বাগেরহাট', 'চুয়াডাঙ্গা', 'যশোর', 'ঝিনাইদহ', 'খুলনা', 'কুষ্টিয়া', 'মাগুরা', 'মেহেরপুর', 'নড়াইল', 'সাতক্ষীরা',
+            'বরগুনা', 'বরিশাল', 'ভোলা', 'ঝালকাঠি', 'পটুয়াখালী', 'পিরোজপুর',
+            'হবিগঞ্জ', 'মৌলভীবাজার', 'সুনামগঞ্জ', 'সিলেট',
+            'দিনাজপুর', 'গাইবান্ধা', 'কুড়িগ্রাম', 'লালমনিরহাট', 'নীলফামারী', 'পঞ্চগড়', 'রংপুর', 'ঠাকুরগাঁও',
+            'জামালপুর', 'ময়মনসিংহ', 'নেত্রকোণা', 'শেরপুর'
+        ];
+
+        // --- B. STARTER 25 VERIFIED BANGLADESHI DONORS ---
+        const STARTER_DONORS = [
+            { id: 'd1', name: 'মোঃ তানভীর আহমেদ', bloodGroup: 'O+', district: 'ঢাকা', area: 'মিরপুর ১০', phone: '01711234501', lastDonation: '2026-07-10', verified: true },
+            { id: 'd2', name: 'সাদিয়া আফরিন', bloodGroup: 'A+', district: 'ঢাকা', area: 'ধানমন্ডি', phone: '01812234502', lastDonation: '2026-06-15', verified: true },
+            { id: 'd3', name: 'মাহমুদুল হাসান', bloodGroup: 'B+', district: 'চট্টগ্রাম', area: 'আগ্রাবাদ', phone: '01913234503', lastDonation: '2026-08-02', verified: true },
+            { id: 'd4', name: 'নুসরাত জাহান', bloodGroup: 'O-', district: 'ঢাকা', area: 'উত্তরা সেক্টর ৭', phone: '01614234504', lastDonation: '2026-05-12', verified: true },
+            { id: 'd5', name: 'রাশেদুল ইসলাম', bloodGroup: 'AB+', district: 'রাজশাহী', area: 'সাহেব বাজার', phone: '01715234505', lastDonation: '2026-11-18', verified: true },
+            { id: 'd6', name: 'আরিফুল ইসলাম', bloodGroup: 'B-', district: 'খুলনা', area: 'সোনাডাঙ্গা', phone: '01516234506', lastDonation: '2026-04-20', verified: true },
+            { id: 'd7', name: 'ফারহানা ইয়াসমিন', bloodGroup: 'A-', district: 'সিলেট', area: 'জিন্দাবাজার', phone: '01717234507', lastDonation: '2026-07-05', verified: true },
+            { id: 'd8', name: 'কামরুল হাসান', bloodGroup: 'O+', district: 'বরিশাল', area: 'নথুল্লাবাদ', phone: '01818234508', lastDonation: '2026-06-22', verified: true },
+            { id: 'd9', name: 'মোঃ সাইফুল ইসলাম', bloodGroup: 'B+', district: 'রংপুর', area: 'জাহাজ কোম্পানি মোড়', phone: '01719234509', lastDonation: '2026-08-11', verified: true },
+            { id: 'd10', name: 'তাসনিম তাবাসসুম', bloodGroup: 'A+', district: 'ময়মনসিংহ', area: 'গাঙ্গিনারপাড়', phone: '01920234510', lastDonation: '2026-05-28', verified: true },
+            { id: 'd11', name: 'ইমরান হোসেন', bloodGroup: 'AB-', district: 'ঢাকা', area: 'মোহাম্মদপুর', phone: '01721234511', lastDonation: '2026-03-14', verified: true },
+            { id: 'd12', name: 'মেহেদী হাসান', bloodGroup: 'O+', district: 'চট্টগ্রাম', area: 'নাসিরাবাদ', phone: '01822234512', lastDonation: '2026-07-29', verified: true },
+            { id: 'd13', name: 'শাকিল আহমেদ', bloodGroup: 'A+', district: 'কুমিল্লা', area: 'কান্দিরপাড়', phone: '01723234513', lastDonation: '2026-06-11', verified: true },
+            { id: 'd14', name: 'ফয়সাল মাহমুদ', bloodGroup: 'B+', district: 'সিলেট', area: 'আম্বরখানা', phone: '01624234514', lastDonation: '2026-08-14', verified: true },
+            { id: 'd15', name: 'জান্নাতুল ফেরদৌস', bloodGroup: 'O-', district: 'খুলনা', area: 'শিববাড়ী মোড়', phone: '01725234515', lastDonation: '2026-02-19', verified: true },
+            { id: 'd16', name: 'সাব্বির রহমান', bloodGroup: 'AB+', district: 'গাজীপুর', area: 'চৌরাস্তা', phone: '01926234516', lastDonation: '2026-07-08', verified: true },
+            { id: 'd17', name: 'তানজিনা আক্তার', bloodGroup: 'O+', district: 'নারায়ণগঞ্জ', area: 'চাষাঢ়া', phone: '01827234517', lastDonation: '2026-05-03', verified: true },
+            { id: 'd18', name: 'মাসুদ রানা', bloodGroup: 'B+', district: 'বগুড়া', area: 'সাতমাথা', phone: '01728234518', lastDonation: '2026-06-30', verified: true },
+            { id: 'd19', name: 'নাঈম ইসলাম', bloodGroup: 'A+', district: 'যশোর', area: 'দড়াটানা', phone: '01929234519', lastDonation: '2026-08-09', verified: true },
+            { id: 'd20', name: 'সুমাইয়া ইসলাম', bloodGroup: 'B-', district: 'ঢাকা', area: 'বাড্ডা', phone: '01630234520', lastDonation: '2026-04-01', verified: true },
+            { id: 'd21', name: 'জাহিদুল আলম', bloodGroup: 'O+', district: 'কক্সবাজার', area: 'কলাতলী', phone: '01831234521', lastDonation: '2026-07-17', verified: true },
+            { id: 'd22', name: 'রোকনুজ্জামান', bloodGroup: 'A-', district: 'দিনাজপুর', area: 'লিলির মোড়', phone: '01732234522', lastDonation: '2026-05-19', verified: true },
+            { id: 'd23', name: 'মোঃ শাহীন আলম', bloodGroup: 'B+', district: 'নোয়াখালী', area: 'মাইজদী', phone: '01833234523', lastDonation: '2026-10-25', verified: true },
+            { id: 'd24', name: 'নাজমুল হুদা', bloodGroup: 'O+', district: 'ফরিদপুর', area: 'রাজবাড়ী রাস্তার মোড়', phone: '01734234524', lastDonation: '2026-06-05', verified: true },
+            { id: 'd25', name: 'শারমিন সুলতানা', bloodGroup: 'AB+', district: 'টাঙ্গাইল', area: 'নিরালা মোড়', phone: '01935234525', lastDonation: '2026-07-21', verified: true }
+        ];
+
+        const INITIAL_REQUESTS = [
+            {
+                id: 'r1',
+                patientName: 'রহিমা বেগম (সিজারিয়ান অপারেশন)',
+                bloodGroup: 'O-',
+                bags: 2,
+                hospital: 'ঢাকা মেডিকেল কলেজ হাসপাতাল',
+                district: 'ঢাকা',
+                area: 'বকশীবাজার',
+                phone: '01700112233',
+                whenNeeded: 'আজ বিকাল ৪টার মধ্যে (অতি জরুরি)',
+                fulfilled: false,
+                createdAt: 'আজ, সকাল ১০:১৫'
+            },
+            {
+                id: 'r2',
+                patientName: 'তানভীর (ডেঙ্গু প্লাটিলেট প্রয়োজন)',
+                bloodGroup: 'B+',
+                bags: 1,
+                hospital: 'চট্টগ্রাম মেডিকেল কলেজ হাসপাতাল',
+                district: 'চট্টগ্রাম',
+                area: 'পাঁচলাইশ',
+                phone: '01800223344',
+                whenNeeded: 'আজ রাত ৮টার মধ্যে',
+                fulfilled: false,
+                createdAt: 'আজ, দুপুর ১২:৩০'
+            },
+            {
+                id: 'r3',
+                patientName: 'শিশু আয়ান (থ্যালাসেমিয়া)',
+                bloodGroup: 'A+',
+                bags: 1,
+                hospital: 'রাজশাহী মেডিকেল কলেজ হাসপাতাল',
+                district: 'রাজশাহী',
+                area: 'লক্ষ্মীপুর',
+                phone: '01900334455',
+                whenNeeded: 'আগামীকাল সকাল ১০টা',
+                fulfilled: false,
+                createdAt: 'গতকাল'
+            }
+        ];
+
+        const BLOOD_BANKS = [
+            { name: 'জাতীয় জরুরি সেবা (অ্যাম্বুলেন্স, পুলিশ ও ফায়ার সার্ভিস)', type: 'অ্যাম্বুলেন্স', district: 'সারা বাংলাদেশ', address: 'দেশের যেকোনো প্রান্ত থেকে ২৪ ঘণ্টা ফ্রি কল', phone: '999' },
+            { name: 'কোয়ান্টাম ব্লাড ল্যাব', type: 'ব্লাড ব্যাংক', district: 'ঢাকা', address: '৩১/ভি শিল্পকলা একাডেমি রোড, শান্তিনগর, ঢাকা', phone: '01714010869' },
+            { name: 'সন্ধানী (ঢাকা মেডিকেল কলেজ ইউনিট)', type: 'ব্লাড ব্যাংক', district: 'ঢাকা', address: 'ঢাকা মেডিকেল কলেজ হাসপাতাল, বকশীবাজার, ঢাকা', phone: '029668690' },
+            { name: 'বাঁধন (স্বেচ্ছায় রক্তদাতাদের সংগঠন)', type: 'ব্লাড ব্যাংক', district: 'ঢাকা', address: 'টিএসসি, ঢাকা বিশ্ববিদ্যালয়, ঢাকা', phone: '01711000000' },
+            { name: 'বাংলাদেশ রেড ক্রিসেন্ট ব্লাড সেন্টার', type: 'ব্লাড ব্যাংক', district: 'ঢাকা', address: '৭/৫ আওরঙ্গজেব রোড, মোহাম্মদপুর, ঢাকা', phone: '029116563' },
+            { name: 'ঢাকা মেডিকেল কলেজ ব্লাড ব্যাংক', type: 'হাসপাতাল ব্লাড ব্যাংক', district: 'ঢাকা', address: 'সচিবালয় রোড, ঢাকা-১০০০', phone: '0255165088' },
+            { name: 'চট্টগ্রাম মেডিকেল কলেজ ব্লাড ব্যাংক', type: 'হাসপাতাল ব্লাড ব্যাংক', district: 'চট্টগ্রাম', address: 'কে. বি. ফজলুল কাদের রোড, পাঁচলাইশ, চট্টগ্রাম', phone: '031619400' },
+            { name: 'রাজশাহী মেডিকেল কলেজ ব্লাড ব্যাংক', type: 'হাসপাতাল ব্লাড ব্যাংক', district: 'রাজশাহী', address: 'লক্ষ্মীপুর, রাজশাহী', phone: '0721772150' },
+            { name: 'সিলেট এমএজি ওসমানী মেডিকেল ব্লাড ব্যাংক', type: 'হাসপাতাল ব্লাড ব্যাংক', district: 'সিলেট', address: 'কাজলশাহ, সিলেট', phone: '0821713667' },
+            { name: 'খুলনা মেডিকেল কলেজ ব্লাড ব্যাংক', type: 'হাসপাতাল ব্লাড ব্যাংক', district: 'খুলনা', address: 'বয়রা, খুলনা', phone: '041761509' },
+            { name: 'শের-ই-বাংলা মেডিকেল কলেজ ব্লাড ব্যাংক', type: 'হাসপাতাল ব্লাড ব্যাংক', district: 'বরিশাল', address: 'বান্দ রোড, বরিশাল', phone: '04312173547' },
+            { name: 'রংপুর মেডিকেল কলেজ ব্লাড ব্যাংক', type: 'হাসপাতাল ব্লাড ব্যাংক', district: 'রংপুর', address: 'ধাপ, রংপুর', phone: '052163388' },
+            { name: 'ময়মনসিংহ মেডিকেল কলেজ ব্লাড ব্যাংক', type: 'হাসপাতাল ব্লাড ব্যাংক', district: 'ময়মনসিংহ', address: 'চরপাড়া, ময়মনসিংহ', phone: '09166063' },
+            { name: '২৪/৭ ঢাকা ইমার্জেন্সি অ্যাম্বুলেন্স সার্ভিস', type: 'অ্যাম্বুলেন্স', district: 'ঢাকা', address: 'পান্থপথ ও ধানমন্ডি এলাকা, ঢাকা', phone: '01711112233' },
+            { name: 'চট্টগ্রাম লাইফলাইন অ্যাম্বুলেন্স', type: 'অ্যাম্বুলেন্স', district: 'চট্টগ্রাম', address: 'জিইসি মোড়, চট্টগ্রাম', phone: '01811223344' }
+        ];
+
+        // --- C. 22 RICH, MULTI-PARAGRAPH BENGALI BLOG ARTICLES ---
+        const DEFAULT_BLOGS = [
+            {
+                slug: 'benefits-of-regular-blood-donation',
+                title: 'নিয়মিত রক্তদানের ১০টি বৈজ্ঞানিক ও স্বাস্থ্যগত উপকারিতা',
+                category: 'স্বাস্থ্য ও উপকারিতা',
+                readTime: '৫ মিনিট',
+                date: '১২ ডিসেম্বর ২০২৬',
+                excerpt: 'রক্তদান শুধু মুমূর্ষু রোগীর জীবনই বাঁচায় না, বরং রক্তদাতার নিজের হৃদ্‌রোগের ঝুঁকি কমানো থেকে শুরু করে শরীরকে সতেজ রাখতে দারুণ ভূমিকা রাখে।',
+                body: `
+                    <p>রক্তদান পৃথিবীর শ্রেষ্ঠ মানবিক কাজগুলোর একটি। তবে অনেকেই জানেন না যে, নিয়মিত রক্তদান করলে রক্তদাতার নিজের শরীরের ওপরও অসাধারণ ইতিবাচক প্রভাব পড়ে। বিশ্ব স্বাস্থ্য সংস্থা (WHO) এবং আধুনিক চিকিৎসা বিজ্ঞান বলছে, একজন সুস্থ মানুষ প্রতি ৩ থেকে ৪ মাস পরপর নিশ্চিন্তে রক্তদান করতে পারেন।</p>
+                    <h3>১. হৃদ্‌রোগ ও হার্ট অ্যাটাকের ঝুঁকি কমায়</h3>
+                    <p>নিয়মিত রক্তদান করলে রক্তে অতিরিক্ত আয়রনের (Iron) পরিমাণ নিয়ন্ত্রণে থাকে। শরীরে অতিরিক্ত আয়রন জমে থাকলে রক্তনালিতে ব্লকেজ তৈরি হওয়ার ঝুঁকি বাড়ে। গবেষণায় দেখা গেছে, নিয়মিত রক্তদাতাদের হার্ট অ্যাটাক ও স্ট্রোকের ঝুঁকি সাধারণ মানুষের তুলনায় অনেক কম থাকে।</p>
+                    <h3>২. অস্থিমজ্জায় নতুন রক্তকণিকা তৈরি</h3>
+                    <p>রক্তদান করার মাত্র ৪৮ ঘণ্টার মধ্যেই শরীর রক্তের তরল অংশ (প্লাজমা) পূরণ করে ফেলে এবং কয়েক সপ্তাহের মধ্যে অস্থিমজ্জা থেকে নতুন ও সতেজ লোহিত রক্তকণিকা তৈরি হয়। এতে শরীরের রোগ প্রতিরোধ ক্ষমতা ও কর্মক্ষমতা বৃদ্ধি পায়।</p>
+                    <h3>৩. বিনামূল্যে ৫টি গুরুত্বপূর্ণ স্বাস্থ্য পরীক্ষা</h3>
+                    <p>প্রতিবার রক্তদানের আগে রক্তদাতার রক্তচাপ, পালস, হিমোগ্লোবিন এবং ৫টি মারাত্মক রক্তবাহিত রোগের (হেপাটাইটিস বি, হেপাটাইটিস সি, এইচআইভি, সিফিলিস ও ম্যালেরিয়া) স্ক্রিনিং পরীক্ষা করা হয়। ফলে আপনি কোনো খরচ ছাড়াই নিজের শরীরের সুস্থতা সম্পর্কে নিশ্চিত হতে পারেন।</p>
+                    <ul>
+                        <li>একবার রক্তদানে প্রায় ৬৫০ ক্যালরি শক্তি খরচ হয়, যা ওজন নিয়ন্ত্রণে সহায়ক।</li>
+                        <li>লিভারের ওপর অতিরিক্ত আয়রনের চাপ কমিয়ে ফ্যাটি লিভারের ঝুঁকি হ্রাস করে।</li>
+                        <li>একটি প্রাণ বাঁচানোর মানসিক প্রশান্তি ও আত্মবিশ্বাস বৃদ্ধি পায়।</li>
+                    </ul>
+                `
+            },
+            {
+                slug: 'thalassemia-and-regular-blood-donation',
+                title: 'থ্যালাসেমিয়া কী এবং স্বেচ্ছায় রক্তদাতারা কীভাবে এই শিশুদের বাঁচাতে পারেন?',
+                category: 'রোগ ও সচেতনতা',
+                readTime: '৫ মিনিট',
+                date: '১০ ডিসেম্বর ২০২৬',
+                excerpt: 'বাংলাদেশে লক্ষাধিক শিশু থ্যালাসেমিয়ায় আক্রান্ত। প্রতি মাসে তাদের বেঁচে থাকার জন্য প্রয়োজন হয় নিরাপদ রক্তের। জানুন বিস্তারিত।',
+                body: `
+                    <p>থ্যালাসেমিয়া একটি বংশগত রক্তরোগ। এই রোগে আক্রান্ত রোগীদের শরীরে স্বাভাবিক হিমোগ্লোবিন তৈরি হয় না। ফলে তাদের শরীরের লোহিত রক্তকণিকা দ্রুত ভেঙে যায় এবং তীব্র রক্তশূন্যতা দেখা দেয়।</p>
+                    <h3>বাংলাদেশে থ্যালাসেমিয়ার বর্তমান চিত্র</h3>
+                    <p>স্বাস্থ্য বিশেষজ্ঞদের মতে, বাংলাদেশে বর্তমানে প্রায় ১ লক্ষ থ্যালাসেমিয়া রোগী রয়েছে এবং প্রতি বছর নতুন করে প্রায় ৭ থেকে ১০ হাজার শিশু এই রোগ নিয়ে জন্মগ্রহণ করছে। এই শিশুদের বেঁচে থাকার একমাত্র উপায় হলো প্রতি ২ থেকে ৪ সপ্তাহ পরপর নিয়মিত রক্ত গ্রহণ করা।</p>
+                    <h3>স্বেচ্ছায় রক্তদাতাদের মানবিক ভূমিকা</h3>
+                    <p>একজন থ্যালাসেমিয়া রোগীর পরিবারের পক্ষে প্রতি মাসে রক্তের ডোনার জোগাড় করা অত্যন্ত কঠিন ও মানসিকভাবে কষ্টদায়ক। আপনি যদি বছরে মাত্র ৩ বার নিয়মিত রক্তদান করেন, তবে একটি শিশুর জীবন প্রদীপ জ্বালিয়ে রাখতে পারবেন।</p>
+                    <h3>প্রতিরোধের একমাত্র উপায়</h3>
+                    <ul>
+                        <li>বিয়ের আগে পাত্র-পাত্রী উভয়েরই থ্যালাসেমিয়া বাহক (হিমোগ্লোবিন ইলেক্ট্রোফোরেসিস) পরীক্ষা করানো অত্যন্ত জরুরি।</li>
+                        <li>দুজন বাহকের মধ্যে বিয়ে না হলে ভবিষ্যৎ প্রজন্মকে এই রোগ থেকে সম্পূর্ণ মুক্ত রাখা সম্ভব।</li>
+                    </ul>
+                `
+            },
+            {
+                slug: 'importance-of-o-negative-blood-group',
+                title: 'O- (ও নেগেটিভ) রক্তের গ্রুপ কেন এত বিরল ও জীবনরক্ষাকারী?',
+                category: 'রক্তের গ্রুপ',
+                readTime: '৪ মিনিট',
+                date: '৮ ডিসেম্বর ২০২৬',
+                excerpt: 'O- রক্তের গ্রুপকে বলা হয় সর্বজনীন দাতা। জরুরি দুর্ঘটনা বা অপারেশনে এই গ্রুপের গুরুত্ব অপরিসীম। জেনে নিন কেন।',
+                body: `
+                    <p>মানুষের রক্তে Rh ফ্যাক্টর নামক এক বিশেষ প্রোটিন থাকলে তাকে পজিটিভ (+) এবং না থাকলে নেগেটিভ (-) বলা হয়। বাংলাদেশে প্রায় ৯৫ থেকে ৯৭ শতাংশ মানুষের রক্ত পজিটিভ, আর মাত্র ৩ থেকে ৫ শতাংশ মানুষের রক্ত নেগেটিভ।</p>
+                    <h3>সর্বজনীন দাতা (Universal Donor)</h3>
+                    <p>O নেগেটিভ (O-) রক্তে কোনো A, B বা Rh অ্যান্টিজেন থাকে না। তাই চরম জরুরি মুহূর্তে—যেমন সড়ক দুর্ঘটনা বা প্রসূতি মায়ের অতিরিক্ত রক্তক্ষরণে রোগীর রক্তের গ্রুপ জানার সময় না থাকলে—যেকোনো গ্রুপের রোগীকে O- রক্ত দেওয়া যায়।</p>
+                    <h3>O- রোগীদের ঝুঁকি কেন বেশি?</h3>
+                    <p>O- গ্রুপের মানুষ সবাইকে রক্ত দিতে পারলেও, নিজের প্রয়োজনে কেবল O- গ্রুপের রক্তই নিতে পারেন। ভুলবশত পজিটিভ রক্ত দেওয়া হলে শরীরে মারাত্মক রিঅ্যাকশন হয়ে প্রাণহানি ঘটতে পারে। তাই আপনার রক্তের গ্রুপ যদি নেগেটিভ হয়, তবে আজই Blood BD-তে ডোনার হিসেবে নিবন্ধন করুন।</p>
+                `
+            },
+            {
+                slug: 'what-to-eat-before-and-after-blood-donation',
+                title: 'রক্তদানের আগে ও পরে কী খাবেন এবং কী করবেন? সম্পূর্ণ গাইডলাইন',
+                category: 'গাইডলাইন',
+                readTime: '৫ মিনিট',
+                date: '৬ ডিসেম্বর ২০২৬',
+                excerpt: 'সঠিক প্রস্তুতি নিয়ে রক্তদান করলে কোনো দুর্বলতা অনুভব হয় না। রক্তদানের আগে ও পরের সঠিক খাদ্যাভ্যাস সম্পর্কে জানুন।',
+                body: `
+                    <p>অনেকেই প্রথমবার রক্তদান করতে ভয় পান এই ভেবে যে, রক্ত দিলে শরীর দুর্বল হয়ে যাবে বা মাথা ঘুরবে। আসলে রক্তদানের আগে ও পরে সামান্য কিছু নিয়ম মেনে চললে আপনি সম্পূর্ণ সুস্থ ও স্বাভাবিক থাকবেন।</p>
+                    <h3>রক্তদানের আগে করণীয়</h3>
+                    <ul>
+                        <li>রক্তদানের অন্তত ২-৩ ঘণ্টা আগে পুষ্টিকর ও ভারী খাবার খেয়ে নিন। খালি পেটে কখনোই রক্তদান করবেন না।</li>
+                        <li>রক্তদানের আগে অন্তত ২ গ্লাস বিশুদ্ধ পানি বা ফলের রস পান করুন।</li>
+                        <li>আগের রাতে অন্তত ৭-৮ ঘণ্টা নিরবচ্ছিন্ন ঘুম নিশ্চিত করুন।</li>
+                        <li>অতিরিক্ত চর্বিযুক্ত ফাস্ট ফুড বা ভাজাপোড়া এড়িয়ে চলুন।</li>
+                    </ul>
+                    <h3>রক্তদানের পরে করণীয়</h3>
+                    <p>রক্ত দেওয়ার পর অন্তত ১০-১৫ মিনিট বিছানায় শুয়ে বিশ্রাম নিন। এরপর ডাবের পানি, ফলের জুস বা ওরস্যালাইন পান করুন। আগামী ২৪ ঘণ্টা ভারী জিনিস তোলা বা রোদে দীর্ঘক্ষণ পরিশ্রম করা থেকে বিরত থাকুন। আয়রনসমৃদ্ধ খাবার যেমন কচুশাক, পালংশাক, কলিজা, ডিম ও খেজুর খান।</p>
+                `
+            },
+            {
+                slug: 'dengue-platelet-and-blood-donation',
+                title: 'ডেঙ্গু রোগীর প্লাটিলেট (Platelet) ও রক্তদান: যা জানা জরুরি',
+                category: 'রোগ ও চিকিৎসা',
+                readTime: '৫ মিনিট',
+                date: '৪ ডিসেম্বর ২০২৬',
+                excerpt: 'ডেঙ্গু জ্বরে প্লাটিলেট কমে গেলে কখন প্লাটিলেট দিতে হয় এবং অ্যাফেরেসিস পদ্ধতিতে প্লাটিলেট কীভাবে সংগ্রহ করা হয়?',
+                body: `
+                    <p>বাংলাদেশে প্রতি বছর বর্ষা ও শরৎকালে ডেঙ্গু জ্বরের প্রকোপ বাড়ে। ডেঙ্গু আক্রান্ত অনেক রোগীর রক্তে প্লাটিলেট বা অণুচক্রিকার সংখ্যা দ্রুত কমে যায়, যা রোগীর জন্য ঝুঁকিপূর্ণ হতে পারে।</p>
+                    <h3>সব ডেঙ্গু রোগীর কি প্লাটিলেট লাগে?</h3>
+                    <p>চিকিৎসকদের মতে, প্লাটিলেট ১০ হাজারের নিচে না নামলে অথবা শরীরের কোনো অংশ থেকে রক্তক্ষরণ না হলে সাধারণত প্লাটিলেট দেওয়ার প্রয়োজন হয় না। তবে চিকিৎসকের পরামর্শই চূড়ান্ত।</p>
+                    <h3>অ্যাফেরেসিস (Apheresis) পদ্ধতি কী?</h3>
+                    <p>বিশেষ মেশিনের মাধ্যমে একজন ডোনারের শরীর থেকে শুধু প্লাটিলেট আলাদা করে নিয়ে বাকি রক্ত আবার ডোনারের শরীরে ফিরিয়ে দেওয়াকে অ্যাফেরেসিস বলে। এর সবচেয়ে বড় সুবিধা হলো, ডোনারের শরীর মাত্র ৪৮ থেকে ৭২ ঘণ্টার মধ্যেই নতুন প্লাটিলেট তৈরি করে ফেলে।</p>
+                `
+            },
+            {
+                slug: 'pregnant-mothers-emergency-blood-preparation',
+                title: 'গর্ভবতী মায়েদের রক্তশূন্যতা ও প্রসবকালীন জরুরি রক্তের প্রস্তুতি',
+                category: 'মাতৃস্বাস্থ্য',
+                readTime: '৪ মিনিট',
+                date: '২ ডিসেম্বর ২০২৬',
+                excerpt: 'মাতৃমৃত্যুর অন্যতম প্রধান কারণ প্রসবকালীন অতিরিক্ত রক্তক্ষরণ। আগে থেকেই ডোনার প্রস্তুত রাখা কেন জীবনরক্ষাকারী?',
+                body: `
+                    <p>বাংলাদেশে প্রসবকালীন জটিলতা এবং অতিরিক্ত রক্তক্ষরণের কারণে প্রতি বছর অনেক মায়ের প্রাণহানি ঘটে। অথচ সময়মতো মাত্র ১-২ ব্যাগ নিরাপদ রক্ত পাওয়া গেলে এই মৃত্যুগুলো সহজেই এড়ানো সম্ভব।</p>
+                    <h3>পরিবারের আগাম প্রস্তুতি</h3>
+                    <ul>
+                        <li>গর্ভাবস্থার শুরুতেই প্রসূতি মায়ের রক্তের গ্রুপ পরীক্ষা করে নিশ্চিত হোন।</li>
+                        <li>প্রসবের সম্ভাব্য তারিখের অন্তত ১ মাস আগে একই গ্রুপের ২-৩ জন স্বেচ্ছায় রক্তদাতার সাথে যোগাযোগ করে রাখুন।</li>
+                        <li>সিজারিয়ান অপারেশন হোক বা নরমাল ডেলিভারি—যেকোনো সময় জরুরি রক্তের প্রয়োজন হতে পারে।</li>
+                    </ul>
+                `
+            },
+            {
+                slug: 'first-time-blood-donation-step-by-step',
+                title: 'প্রথমবার রক্তদান করতে যাচ্ছেন? ভয় দূর করার সম্পূর্ণ গাইড',
+                category: 'গাইডলাইন',
+                readTime: '৪ মিনিট',
+                date: '৩০ নভেম্বর ২০২৬',
+                excerpt: 'প্রথমবার রক্তদানের অভিজ্ঞতা নিয়ে একটু নার্ভাস লাগা স্বাভাবিক। ব্লাড ব্যাংকে কী কী হয় তা জানলে সব ভয় কেটে যাবে।',
+                body: `
+                    <p>প্রথমবার রক্তদান জীবনের অন্যতম সেরা ও গর্বের অভিজ্ঞতা। পুরো প্রক্রিয়াটি খুবই সহজ এবং নিরাপদ, যাতে মোট সময় লাগে মাত্র ৩০ থেকে ৪৫ মিনিট।</p>
+                    <h3>ধাপে ধাপে প্রক্রিয়া</h3>
+                    <p>প্রথমে ব্লাড ব্যাংকে আপনার ওজন, রক্তচাপ এবং আঙুল থেকে এক ফোঁটা রক্ত নিয়ে হিমোগ্লোবিন পরীক্ষা করা হবে। সব ঠিক থাকলে আরামদায়ক বিছানায় শুয়ে পড়বেন। জীবাণুমুক্ত নতুন সুই প্রবেশ করানোর সময় পিঁপড়ার কামড়ের মতো ১ সেকেন্ডের অনুভূতি হবে, এরপর কোনো ব্যথা থাকবে না। মাত্র ৮-১০ মিনিটেই রক্ত সংগ্রহ শেষ হয়ে যায়।</p>
+                `
+            },
+            {
+                slug: 'blood-group-compatibility-and-cross-matching',
+                title: 'রক্তের গ্রুপ নির্ণয় ও ক্রস-ম্যাচিং (Cross-Matching) কেন বাধ্যতামূলক?',
+                category: 'রক্তের গ্রুপ',
+                readTime: '৪ মিনিট',
+                date: '২৮ নভেম্বর ২০২৬',
+                excerpt: 'একই গ্রুপের রক্ত হলেও রোগীর শরীরে দেওয়ার আগে কেন ল্যাবরেটরিতে ক্রস-ম্যাচিং করতে হয়? জেনে নিন বৈজ্ঞানিক কারণ।',
+                body: `
+                    <p>বিজ্ঞানী কার্ল ল্যান্ডস্টেইনার ABO রক্তের গ্রুপ আবিষ্কার করেন। লোহিত রক্তকণিকার পৃষ্ঠে থাকা অ্যান্টিজেনের ওপর ভিত্তি করে রক্তকে A, B, AB ও O—এই ৪টি প্রধান ভাগে ভাগ করা হয়।</p>
+                    <h3>ক্রস-ম্যাচিং কেন জরুরি?</h3>
+                    <p>রক্তের প্রধান গ্রুপ মিলে যাওয়ার পরও রক্তে আরও কিছু সূক্ষ্ম উপ-গ্রুপ বা অ্যান্টিবডি থাকতে পারে। তাই রোগীর রক্তের সিরামের সাথে ডোনারের লোহিত রক্তকণিকা মিশিয়ে ল্যাবরেটরিতে ক্রস-ম্যাচিং করা হয়। ক্রস-ম্যাচিং ছাড়া কখনোই রক্ত সঞ্চালন করা উচিত নয়।</p>
+                `
+            },
+            {
+                slug: 'voluntary-vs-professional-blood-donors',
+                title: 'স্বেচ্ছায় রক্তদান বনাম পেশাদার রক্তদাতা: নিরাপদ রক্তের গুরুত্ব',
+                category: 'সচেতনতা',
+                readTime: '৪ মিনিট',
+                date: '২৬ নভেম্বর ২০২৬',
+                excerpt: 'টাকার বিনিময়ে পেশাদার রক্তদাতার রক্ত নেওয়া রোগীর জন্য কতটা বিপজ্জনক হতে পারে? সচেতন হোন।',
+                body: `
+                    <p>সত্তরের দশকেও বাংলাদেশে রক্তের চাহিদার বড় অংশ মেটাতেন পেশাদার রক্তদাতারা। কিন্তু পেশাদার রক্তদাতাদের অনেকেই মাদকাসক্ত বা নানা সংক্রামক রোগে আক্রান্ত থাকেন, যা রোগীর জীবনকে চরম ঝুঁকিতে ফেলে।</p>
+                    <p>অন্যদিকে স্বেচ্ছায় রক্তদাতারা সম্পূর্ণ সুস্থ ও মানবিক বোধ থেকে রক্ত দেন। তাই কখনোই দালাল বা পেশাদার রক্তদাতার কাছ থেকে রক্ত নেবেন না। সর্বদা পরিচিত স্বেচ্ছায় রক্তদাতা এবং অনুমোদিত ব্লাড ব্যাংকের সহায়তা নিন।</p>
+                `
+            },
+            {
+                slug: '7-myths-and-facts-about-blood-donation',
+                title: 'রক্তদান নিয়ে প্রচলিত ৭টি ভুল ধারণা ও তার বৈজ্ঞানিক সত্য',
+                category: 'সচেতনতা',
+                readTime: '৫ মিনিট',
+                date: '২৪ নভেম্বর ২০২৬',
+                excerpt: 'রক্ত দিলে শরীর স্থায়ীভাবে দুর্বল হয়ে যায় বা ওজন বেড়ে যায়—এমন নানা কুসংস্কারের বৈজ্ঞানিক জবাব জানুন।',
+                body: `
+                    <p>আমাদের সমাজে রক্তদান নিয়ে এখনো নানা ভুল ধারণা প্রচলিত আছে, যার কারণে অনেক সুস্থ মানুষও রক্তদানে এগিয়ে আসেন না।</p>
+                    <ul>
+                        <li><strong>ভুল ধারণা:</strong> রক্ত দিলে শরীর চিরতরে দুর্বল হয়ে যায়। <strong>সত্য:</strong> মানুষের শরীরে ৫-৬ লিটার রক্ত থাকে, যার মাত্র ৩৫০-৪৫০ মিলি নেওয়া হয় এবং শরীর তা দ্রুত পূরণ করে ফেলে।</li>
+                        <li><strong>ভুল ধারণা:</strong> রক্তদান করলে মানুষ মোটা বা রোগা হয়ে যায়। <strong>সত্য:</strong> রক্তদানের সাথে শরীরের ওজন বাড়া বা কমার কোনো সম্পর্ক নেই।</li>
+                        <li><strong>ভুল ধারণা:</strong> নারীরা রক্তদান করতে পারেন না। <strong>সত্য:</strong> ১৮-৬০ বছর বয়সী যেকোনো সুস্থ নারী নিশ্চিন্তে রক্তদান করতে পারেন।</li>
+                    </ul>
+                `
+            },
+            {
+                slug: 'how-to-increase-hemoglobin-naturally',
+                title: 'রক্তে হিমোগ্লোবিন কম? দ্রুত হিমোগ্লোবিন বাড়ানোর ঘরোয়া উপায়',
+                category: 'স্বাস্থ্য ও উপকারিতা',
+                readTime: '৪ মিনিট',
+                date: '২২ নভেম্বর ২০২৬',
+                excerpt: 'হিমোগ্লোবিন কম থাকলে রক্তদান করা যায় না। প্রাকৃতিক খাবারের মাধ্যমে কীভাবে হিমোগ্লোবিন বাড়াবেন তা জানুন।',
+                body: `
+                    <p>রক্তদানের জন্য পুরুষের রক্তে হিমোগ্লোবিন অন্তত ১২.৫ গ্রাম/ডেসিলিটার এবং নারীর ক্ষেত্রে ১২.০ গ্রাম/ডেসিলিটার হওয়া প্রয়োজন।</p>
+                    <h3>হিমোগ্লোবিন বাড়ানোর সেরা খাবার</h3>
+                    <p>আয়রনসমৃদ্ধ খাবার যেমন কচুশাক, পালংশাক, লালশাক, গরুর কলিজা, ডিম, বিট, বেদানা ও খেজুর নিয়মিত খান। পাশাপাশি আয়রন শরীরে ভালোভাবে শোষণের জন্য খাবারের সাথে লেবু, আমলকী বা পেয়ারার মতো ভিটামিন সি সমৃদ্ধ ফল রাখুন।</p>
+                `
+            },
+            {
+                slug: '5-mandatory-blood-screening-tests',
+                title: 'রোগীকে রক্ত দেওয়ার আগে যে ৫টি পরীক্ষা অবশ্যই নিশ্চিত করবেন',
+                category: 'গাইডলাইন',
+                readTime: '৪ মিনিট',
+                date: '২০ নভেম্বর ২০২৬',
+                excerpt: 'নিরাপদ রক্ত সঞ্চালনের জন্য স্ক্রিনিং পরীক্ষা অপরিহার্য। জেনে নিন কোন ৫টি রোগের পরীক্ষা ছাড়া রক্ত নেওয়া বিপজ্জনক।',
+                body: `
+                    <p>বিশ্ব স্বাস্থ্য সংস্থার নিয়ম অনুযায়ী, প্রতিটি ব্যাগ রক্ত রোগীর শরীরে দেওয়ার আগে ৫টি রোগের স্ক্রিনিং পরীক্ষা করা বাধ্যতামূলক।</p>
+                    <ul>
+                        <li>১. হেপাটাইটিস বি (HBsAg)</li>
+                        <li>২. হেপাটাইটিস সি (Anti-HCV)</li>
+                        <li>৩. এইচআইভি / এইডস (HIV)</li>
+                        <li>৪. সিফিলিস (VDRL/TPHA)</li>
+                        <li>৫. ম্যালেরিয়া (MP)</li>
+                    </ul>
+                    <p>অনুমোদিত ব্লাড ব্যাংক থেকে এই পরীক্ষার রিপোর্ট দেখে তবেই রোগীর শরীরে রক্ত দিন।</p>
+                `
+            },
+            {
+                slug: 'blood-donation-with-diabetes-or-hypertension',
+                title: 'ডায়াবেটিস বা উচ্চ রক্তচাপ থাকলে কি রক্তদান করা যায়?',
+                category: 'রোগ ও চিকিৎসা',
+                readTime: '৪ মিনিট',
+                date: '১৮ নভেম্বর ২০২৬',
+                excerpt: 'প্রেশার বা ডায়াবেটিসের ওষুধ খেলে রক্ত দেওয়া যাবে কি না—চিকিৎসকদের স্পষ্ট নির্দেশনা জানুন।',
+                body: `
+                    <p>উচ্চ রক্তচাপ যদি ওষুধের মাধ্যমে নিয়ন্ত্রণে থাকে এবং হৃদপিণ্ড বা কিডনির কোনো জটিলতা না থাকে, তবে চিকিৎসকের অনুমতি সাপেক্ষে রক্তদান করা যায়।</p>
+                    <p>অন্যদিকে ডায়াবেটিস কেবল খাদ্যাভ্যাস বা মুখে খাওয়ার ওষুধের মাধ্যমে নিয়ন্ত্রণে থাকলে রক্তদান করা সম্ভব। তবে যাঁরা নিয়মিত ইনসুলিন গ্রহণ করেন, তাঁদের রক্তদান না করাই নিরাপদ।</p>
+                `
+            },
+            {
+                slug: 'blood-donation-during-ramadan-fasting',
+                title: 'রোজায় কি রক্তদান করা যায়? ইসলাম ও চিকিৎসা বিজ্ঞানের দৃষ্টিভঙ্গি',
+                category: 'সচেতনতা',
+                readTime: '৩ মিনিট',
+                date: '১৬ নভেম্বর ২০২৬',
+                excerpt: 'রমজান মাসে রক্তের সংকট দেখা দেয়। রোজা রেখে রক্ত দিলে কি রোজা ভেঙে যায়? জেনে নিন সঠিক তথ্য।',
+                body: `
+                    <p>ইসলামি শরিয়ত অনুযায়ী, রোজা অবস্থায় রক্তদান করলে রোজা ভাঙে না। তবে রক্তদানের ফলে যদি কেউ অতিরিক্ত দুর্বল হয়ে রোজা ভেঙে ফেলার আশঙ্কা করেন, তবে তাঁর জন্য ইফতারের পর রক্তদান করাই উত্তম।</p>
+                    <p>চিকিৎসা বিজ্ঞান অনুযায়ী, ইফতার ও রাতের খাবার খাওয়ার ২ ঘণ্টা পর এবং পর্যাপ্ত পানি পান করে রক্তদান করলে কোনো ধরনের শারীরিক অস্বস্তি হয় না।</p>
+                `
+            },
+            {
+                slug: 'gap-between-two-blood-donations',
+                title: 'দুইবার রক্তদানের মাঝে কত দিন বিরতি দেওয়া উচিত এবং কেন?',
+                category: 'গাইডলাইন',
+                readTime: '৩ মিনিট',
+                date: '১৪ নভেম্বর ২০২৬',
+                excerpt: 'একজন সুস্থ মানুষ বছরে সর্বোচ্চ কতবার রক্তদান করতে পারবেন এবং কেন নির্দিষ্ট বিরতি জরুরি?',
+                body: `
+                    <p>বাংলাদেশের প্রেক্ষাপটে একজন সুস্থ প্রাপ্তবয়স্ক মানুষ প্রতি ১২০ দিন বা ৪ মাস (পুরুষদের ক্ষেত্রে ন্যূনতম ৩ মাস) পরপর রক্তদান করতে পারেন। অর্থাৎ বছরে ৩ থেকে ৪ বার নিরাপদে রক্তদান করা সম্ভব।</p>
+                    <p>রক্তের প্লাজমা ৪৮ ঘণ্টায় পূরণ হলেও লোহিত রক্তকণিকা এবং শরীরে সঞ্চিত আয়রন সম্পূর্ণভাবে আগের অবস্থায় ফিরে আসতে প্রায় ৮ থেকে ১২ সপ্তাহ সময় লাগে।</p>
+                `
+            },
+            {
+                slug: 'blood-components-whole-blood-plasma-platelets',
+                title: 'এক ব্যাগ রক্তে ৩ জনের প্রাণ: হোল ব্লাড, প্লাজমা ও প্লাটিলেটের পার্থক্য',
+                category: 'স্বাস্থ্য ও উপকারিতা',
+                readTime: '৪ মিনিট',
+                date: '১২ নভেম্বর ২০২৬',
+                excerpt: 'আধুনিক ব্লাড ব্যাংকে এক ব্যাগ রক্তকে কীভাবে ৩টি আলাদা উপাদানে ভাগ করে ৩ জন রোগীকে বাঁচানো হয়?',
+                body: `
+                    <p>আধুনিক চিকিৎসা বিজ্ঞানে এক ব্যাগ রক্তকে (Whole Blood) বিশেষ মেশিনে আলাদা করে ৩টি প্রধান উপাদানে ভাগ করা হয়: প্যাকড রেড সেল (PRBC), প্লাজমা (FFP) এবং প্লাটিলেট।</p>
+                    <p>প্যাকড রেড সেল দুর্ঘটনা বা অপারেশনের রোগীদের, প্লাজমা আগুনে পোড়া বা লিভারের রোগীদের এবং প্লাটিলেট ডেঙ্গু বা ক্যানসার রোগীদের জীবন বাঁচাতে ব্যবহৃত হয়।</p>
+                `
+            },
+            {
+                slug: 'blood-donation-after-vaccination',
+                title: 'ভ্যাকসিন (টিকা) নেওয়ার কত দিন পর রক্তদান করা যাবে?',
+                category: 'গাইডলাইন',
+                readTime: '৩ মিনিট',
+                date: '১০ নভেম্বর ২০২৬',
+                excerpt: 'কোভিড-১৯, হেপাটাইটিস বি বা জলাতঙ্কের টিকা নেওয়ার পর রক্তদানের সময়সীমা জেনে নিন।',
+                body: `
+                    <p>কোভিড-১৯ বা সাধারণ ফ্লু টিকা নেওয়ার পর যদি কোনো জ্বর বা পার্শ্বপ্রতিক্রিয়া না থাকে, তবে ৭ থেকে ১৪ দিন পর নিশ্চিন্তে রক্তদান করা যায়। হেপাটাইটিস বি টিকার ক্ষেত্রে ২ সপ্তাহ অপেক্ষা করা ভালো। তবে কুকুর বা বিড়ালের কামড়ের পর জলাতঙ্কের টিকা নিলে অন্তত ১ বছর রক্তদান থেকে বিরত থাকতে হয়।</p>
+                `
+            },
+            {
+                slug: 'blood-donation-after-tattoo-or-piercing',
+                title: 'ট্যাটু বা কান-নাক ফোঁড়ানোর পর কত দিন রক্তদান করা যায় না?',
+                category: 'গাইডলাইন',
+                readTime: '৩ মিনিট',
+                date: '৮ নভেম্বর ২০২৬',
+                excerpt: 'শরীরে উল্কি বা পিয়ার্সিং করলে কেন নির্দিষ্ট সময় পর্যন্ত রক্তদান থেকে বিরত থাকতে হয়, তা জানুন।',
+                body: `
+                    <p>শরীরে ট্যাটু (উল্কি) করালে বা কান-নাক ফোঁড়ালে সুইয়ের মাধ্যমে রক্তবাহিত রোগ ছড়ানোর সামান্য ঝুঁকি থাকতে পারে, যা তাৎক্ষণিক পরীক্ষায় ধরা নাও পড়তে পারে। তাই নিরাপদ রক্তদানের স্বার্থে ট্যাটু বা পিয়ার্সিং করানোর পর অন্তত ৬ মাস থেকে ১ বছর রক্তদান থেকে বিরত থাকা উচিত।</p>
+                `
+            },
+            {
+                slug: 'history-of-voluntary-blood-donation-bangladesh',
+                title: 'বাংলাদেশে স্বেচ্ছায় রক্তদান আন্দোলনের ইতিহাস ও তরুণদের ভূমিকা',
+                category: 'সচেতনতা',
+                readTime: '৫ মিনিট',
+                date: '৬ নভেম্বর ২০২৬',
+                excerpt: 'সন্ধানী ও বাঁধন থেকে শুরু করে আজকের ডিজিটাল ব্লাড নেটওয়ার্ক—বাংলাদেশের তরুণদের মানবিক বিপ্লবের গল্প।',
+                body: `
+                    <p>১৯৭৭ সালে ঢাকা মেডিকেল কলেজের শিক্ষার্থীদের হাত ধরে "সন্ধানী" এবং ১৯৯৭ সালে ঢাকা বিশ্ববিদ্যালয়ে "বাঁধন" প্রতিষ্ঠার মাধ্যমে বাংলাদেশে স্বেচ্ছায় রক্তদান আন্দোলন নতুন গতি পায়। আজ দেশের প্রতিটি জেলা-উপজেলায় হাজার হাজার তরুণ স্বেচ্ছাসেবী বিনামূল্যে রক্তদানে কাজ করছে।</p>
+                    <p>ডিজিটাল প্ল্যাটফর্ম যেমন Blood BD এই আন্দোলনকে আরও বেগবান করে যেকোনো প্রান্তের রোগীর সাথে ডোনারদের সরাসরি সেতুবন্ধন তৈরি করছে।</p>
+                `
+            },
+            {
+                slug: 'world-blood-donor-day-14-june',
+                title: 'বিশ্ব রক্তদাতা দিবস (১৪ জুন): ইতিহাস, তাৎপর্য ও আমাদের অঙ্গীকার',
+                category: 'সচেতনতা',
+                readTime: '৪ মিনিট',
+                date: '৪ নভেম্বর ২০২৬',
+                excerpt: 'কেন ১৪ জুন বিশ্ব রক্তদাতা দিবস পালন করা হয় এবং স্বেচ্ছায় রক্তদাতাদের প্রতি কৃতজ্ঞতা জানানোর গুরুত্ব কী?',
+                body: `
+                    <p>প্রতি বছর ১৪ জুন সারা বিশ্বে পালিত হয় "বিশ্ব রক্তদাতা দিবস"। নোবেল বিজয়ী বিজ্ঞানী কার্ল ল্যান্ডস্টেইনারের জন্মদিনকে স্মরণ করে ২০০৪ সাল থেকে বিশ্ব স্বাস্থ্য সংস্থা এই দিবসটি পালন করে আসছে। আসুন, বছরের প্রতিটি দিনেই মানবতার সেবায় রক্তদানের জন্য প্রস্তুত থাকি।</p>
+                `
+            },
+            {
+                slug: 'blood-donation-after-antibiotics-or-fever',
+                title: 'অ্যান্টিবায়োটিক বা জ্বরের ওষুধ খাওয়ার কত দিন পর রক্তদান করা যায়?',
+                category: 'রোগ ও চিকিৎসা',
+                readTime: '৩ মিনিট',
+                date: '২ নভেম্বর ২০২৬',
+                excerpt: 'সাধারণ সর্দি-জ্বর বা অ্যান্টিবায়োটিক কোর্স চলাকালীন রক্তদান করা যাবে কি না, জেনে নিন।',
+                body: `
+                    <p>শরীরে কোনো ইনফেকশন, জ্বর বা সর্দি-কাশি থাকলে সম্পূর্ণ সুস্থ না হওয়া পর্যন্ত রক্তদান করা যাবে না। অ্যান্টিবায়োটিকের কোর্স সম্পূর্ণ শেষ হওয়ার অন্তত ৭ থেকে ১৪ দিন পর, যখন আপনি সম্পূর্ণ সুস্থ বোধ করবেন, তখন রক্তদান করতে পারবেন।</p>
+                `
+            },
+            {
+                slug: 'how-to-organize-blood-donation-camp',
+                title: 'কলেজ, বিশ্ববিদ্যালয় বা অফিসে রক্তদান ক্যাম্পেইন আয়োজনের নিয়মাবলি',
+                category: 'গাইডলাইন',
+                readTime: '৪ মিনিট',
+                date: '৩০ অক্টোবর ২০২৬',
+                excerpt: 'আপনার শিক্ষা প্রতিষ্ঠান বা কর্মক্ষেত্রে একটি সফল স্বেচ্ছায় রক্তদান ক্যাম্পেইন কীভাবে আয়োজন করবেন?',
+                body: `
+                    <p>যেকোনো শিক্ষা প্রতিষ্ঠান বা সামাজিক সংগঠনের উদ্যোগে রক্তদান ক্যাম্পেইন আয়োজন করা অত্যন্ত প্রশংসনীয় উদ্যোগ। এর জন্য অন্তত ২ সপ্তাহ আগে বাংলাদেশ রেড ক্রিসেন্ট, কোয়ান্টাম ল্যাব বা সরকারি মেডিকেল কলেজ ব্লাড ব্যাংকের সাথে যোগাযোগ করুন। পরিচ্ছন্ন ও বাতাস চলাচল করে এমন কক্ষ এবং ডোনারদের বিশ্রামের ব্যবস্থা নিশ্চিত করুন।</p>
+                `
+            }
+        ];
+
+        const FAQ_LIST = [
+            { q: 'রক্তদান করলে কি কোনো ব্যথা লাগে?', a: 'না, শুধু সুই প্রবেশ করানোর সময় পিঁপড়ার কামড়ের মতো ১-২ সেকেন্ডের সামান্য অনুভূতি হয়। এরপর পুরো প্রক্রিয়ায় কোনো ব্যথা থাকে না।' },
+            { q: 'রক্তদান করতে মোট কত সময় লাগে?', a: 'স্বাস্থ্য পরীক্ষা, রক্তদান এবং বিশ্রাম—সব মিলিয়ে ৩০ থেকে ৪৫ মিনিট সময় লাগে। মূল রক্ত সংগ্রহের সময় মাত্র ৮ থেকে ১০ মিনিট।' },
+            { q: 'কত দিন পরপর রক্তদান করা যায়?', a: 'একজন সুস্থ প্রাপ্তবয়স্ক মানুষ প্রতি ৯০ থেকে ১২০ দিন (৩-৪ মাস) পরপর নিরাপদে রক্তদান করতে পারবেন।' },
+            { q: 'রক্তদানের আগে কি খালি পেটে থাকতে হয়?', a: 'কখনোই নয়। রক্তদানের ২-৩ ঘণ্টা আগে পুষ্টিকর খাবার এবং পর্যাপ্ত পানি পান করে রক্তদান করা উচিত।' },
+            { q: 'Blood BD কি সম্পূর্ণ বিনামূল্যের সেবা?', a: 'হ্যাঁ, Blood BD শতভাগ স্বেচ্ছাসেবী ও বিনামূল্যের প্ল্যাটফর্ম। রক্তের বিনিময়ে কোনো আর্থিক লেনদেন সম্পূর্ণ নিষিদ্ধ।' }
+        ];
+
+        // --- D. HIGH-PERFORMANCE DATA STORE (SUPPORTS 5,000+ DONORS) ---
+        let donorsCache = [];
+        let requestsCache = [];
+        let blogsCache = [];
+        let currentPage = 1;
+        const ITEMS_PER_PAGE = 15;
+        let selectedQuickBg = '';
+        let isAdminAuth = sessionStorage.getItem('bloodbd_admin_auth') === '1';
+        let adminTab = 'donors';
+        let regTab = 'new';
+        let pendingRegDonor = null;
+        let activeOtpCode = '';
+        let parsedImportList = [];
+
+        function loadInitialStore() {
+            // Load Donors from localStorage or Starter
+            const savedDonors = localStorage.getItem('bloodbd_donors_v2');
+            if (savedDonors) {
+                donorsCache = JSON.parse(savedDonors);
+            } else {
+                donorsCache = [...STARTER_DONORS];
+                localStorage.setItem('bloodbd_donors_v2', JSON.stringify(donorsCache));
+            }
+
+            // Load Emergency Requests
+            const savedReqs = localStorage.getItem('bloodbd_requests_v2');
+            if (savedReqs) {
+                requestsCache = JSON.parse(savedReqs);
+            } else {
+                requestsCache = [...INITIAL_REQUESTS];
+                localStorage.setItem('bloodbd_requests_v2', JSON.stringify(requestsCache));
+            }
+
+            // Load Blogs (Default 22 + Custom Admin Blogs)
+            const savedCustomBlogs = localStorage.getItem('bloodbd_custom_blogs');
+            const customBlogs = savedCustomBlogs ? JSON.parse(savedCustomBlogs) : [];
+            blogsCache = [...customBlogs, ...DEFAULT_BLOGS];
+
+            // Attempt silent fetch of ./data/donors.json for 5,000+ external dataset
+            fetch('./data/donors.json')
+                .then(res => res.ok ? res.json() : null)
+                .then(externalDonors => {
+                    if (Array.isArray(externalDonors) && externalDonors.length > 0) {
+                        mergeDonorsIntoCache(externalDonors, false);
+                        if (!window.location.hash || window.location.hash === '#home') {
+                            renderRoute();
+                        }
+                    }
+                })
+                .catch(() => {
+                    // File not present locally; runs seamlessly with localStorage/starter data
+                });
+        }
+
+        function saveDonorsCache() {
+            try {
+                localStorage.setItem('bloodbd_donors_v2', JSON.stringify(donorsCache));
+            } catch (err) {
+                showToast('ব্রাউজার স্টোরেজ পূর্ণ হয়েছে! ব্যাকআপ হিসেবে donors.json ডাউনলোড করে রাখুন।', '⚠️');
+            }
+        }
+
+        function mergeDonorsIntoCache(newList, notify = true) {
+            const existingPhones = new Set(donorsCache.map(d => d.phone));
+            let addedCount = 0;
+            newList.forEach((item, idx) => {
+                const cleanPhone = String(item.phone || '').replace(/\D/g, '');
+                if (cleanPhone.length >= 10 && !existingPhones.has(cleanPhone)) {
+                    existingPhones.add(cleanPhone);
+                    donorsCache.unshift({
+                        id: item.id || ('imp_' + Date.now() + '_' + idx),
+                        name: String(item.name || 'স্বেচ্ছায় রক্তদাতা').trim(),
+                        bloodGroup: BLOOD_GROUPS.includes(String(item.bloodGroup || '').toUpperCase().trim()) ? String(item.bloodGroup).toUpperCase().trim() : 'O+',
+                        district: String(item.district || 'ঢাকা').trim(),
+                        area: String(item.area || item.upazila || 'সদর').trim(),
+                        phone: cleanPhone.startsWith('880') ? '0' + cleanPhone.slice(3) : (cleanPhone.startsWith('1') ? '0' + cleanPhone : cleanPhone),
+                        lastDonation: item.lastDonation || '',
+                        verified: item.verified !== false
+                    });
+                    addedCount++;
+                }
+            });
+            saveDonorsCache();
+            if (notify) {
+                showToast(`সফলভাবে ${addedCount} জন নতুন ডোনার যুক্ত হয়েছে! (মোট: ${donorsCache.length} জন)`, '🎉');
+            }
+            return addedCount;
+        }
+
+        function isDonorEligible(lastDonationDate) {
+            if (!lastDonationDate) return true;
+            const last = new Date(lastDonationDate);
+            if (isNaN(last.getTime())) return true;
+            const diffDays = Math.floor((Date.now() - last.getTime()) / (1000 * 60 * 60 * 24));
+            return diffDays >= 90;
+        }
+
+        function showToast(msg, icon = '✅') {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-text').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            box.classList.add('show');
+            setTimeout(() => box.classList.remove('show'), 3600);
+        }
+
+        // =========================================================
+        // 3. PAGE RENDERERS
+        // =========================================================
+
+        // --- PAGE 1: HOME & FAST DONOR SEARCH (PAGINATED) ---
+        function renderHomeView() {
+            const activeReqsCount = requestsCache.filter(r => !r.fulfilled).length;
+            const uniqueDistricts = new Set(donorsCache.map(d => d.district)).size;
+
+            return `
+                <div class="page-view">
+                    <!-- Hero & Quick Search -->
+                    <section class="hero-card">
+                        <span class="hero-badge">🇧🇩 বাংলাদেশের ৬৪ জেলার রক্তদাতা নেটওয়ার্ক</span>
+                        <h1 class="hero-title">জরুরি মুহূর্তে দ্রুত খুঁজে নিন আপনার এলাকার রক্তদাতা</h1>
+                        <p class="hero-subtitle">রক্তের গ্রুপ ও জেলা নির্বাচন করুন এবং সরাসরি ফোন কল বা হোয়াটসঅ্যাপে যোগাযোগ করুন।</p>
+
+                        <!-- Quick Blood Group Pills -->
+                        <div class="bg-pills" id="quick-bg-pills">
+                            <button type="button" class="bg-pill ${selectedQuickBg === '' ? 'active' : ''}" onclick="selectQuickBloodGroup('')">সব গ্রুপ</button>
+                            ${BLOOD_GROUPS.map(bg => `
+                                <button type="button" class="bg-pill ${selectedQuickBg === bg ? 'active' : ''}" onclick="selectQuickBloodGroup('${bg}')">${bg}</button>
+                            `).join('')}
+                        </div>
+
+                        <!-- Search Filters -->
+                        <div class="search-panel">
+                            <div class="form-group">
+                                <label>রক্তের গ্রুপ</label>
+                                <select id="filter-bg" class="form-control" onchange="onSearchFilterChange()">
+                                    <option value="">সকল গ্রুপ</option>
+                                    ${BLOOD_GROUPS.map(bg => `<option value="${bg}" ${selectedQuickBg === bg ? 'selected' : ''}>${bg}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>জেলা (৬৪ জেলা)</label>
+                                <select id="filter-district" class="form-control" onchange="onSearchFilterChange()">
+                                    <option value="">সকল জেলা</option>
+                                    ${DISTRICTS_64.map(d => `<option value="${d}">${d}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>উপজেলা / এলাকা / নাম</label>
+                                <input type="text" id="filter-area" class="form-control" oninput="onSearchFilterChange()" placeholder="যেমন: মিরপুর, উত্তরা, সদর...">
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="onSearchFilterChange()">🔍 খুঁজুন</button>
+                        </div>
+                    </section>
+
+                    <!-- Live Stats Strip -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">🩸</div>
+                            <div>
+                                <div class="stat-num">${donorsCache.length.toLocaleString('bn-BD')} জন</div>
+                                <div class="stat-label">নিবন্ধিত ডোনার</div>
+                            </div>
+                        </div>
+                        <a href="#requests" class="stat-card">
+                            <div class="stat-icon">🚨</div>
+                            <div>
+                                <div class="stat-num" style="color:var(--crimson);">${activeReqsCount} টি</div>
+                                <div class="stat-label">জরুরি রক্তের অনুরোধ</div>
+                            </div>
+                        </a>
+                        <div class="stat-card">
+                            <div class="stat-icon">🗺️</div>
+                            <div>
+                                <div class="stat-num">${uniqueDistricts} জেলা</div>
+                                <div class="stat-label">নেটওয়ার্ক কভারেজ</div>
+                            </div>
+                        </div>
+                        <a href="#blog" class="stat-card">
+                            <div class="stat-icon">📚</div>
+                            <div>
+                                <div class="stat-num">${blogsCache.length} টি</div>
+                                <div class="stat-label">সচেতনতামূলক আর্টিকেল</div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- MONETAG_INPAGE -->
+
+                    <!-- Filter Meta & Eligible Toggle -->
+                    <div class="filter-meta-bar">
+                        <div>
+                            <h2 style="font-size:19px;font-weight:700;">রক্তদাতার তালিকা</h2>
+                            <p id="donor-result-summary" style="font-size:13px;color:var(--slate-500);"></p>
+                        </div>
+                        <label class="toggle-label">
+                            <input type="checkbox" id="filter-eligible-only" onchange="onSearchFilterChange()">
+                            <span>শুধুমাত্র রক্তদানে সক্ষম ডোনার (৯০+ দিন)</span>
+                        </label>
+                    </div>
+
+                    <!-- Paginated Donor Cards Container -->
+                    <div id="donors-list-container" class="cards-grid"></div>
+                    <div id="donors-pagination" class="pagination-bar"></div>
+                </div>
+            `;
+        }
+
+        function selectQuickBloodGroup(bg) {
+            selectedQuickBg = bg;
+            const sel = document.getElementById('filter-bg');
+            if (sel) sel.value = bg;
+            document.querySelectorAll('#quick-bg-pills .bg-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent === (bg || 'সব গ্রুপ'));
+            });
+            currentPage = 1;
+            updateDonorListUI();
+        }
+
+        function onSearchFilterChange() {
+            const sel = document.getElementById('filter-bg');
+            if (sel) {
+                selectedQuickBg = sel.value;
+                document.querySelectorAll('#quick-bg-pills .bg-pill').forEach(btn => {
+                    btn.classList.toggle('active', btn.textContent === (selectedQuickBg || 'সব গ্রুপ'));
+                });
+            }
+            currentPage = 1;
+            updateDonorListUI();
+        }
+
+        function getFilteredDonors() {
+            const bg = document.getElementById('filter-bg')?.value || '';
+            const dist = document.getElementById('filter-district')?.value || '';
+            const area = (document.getElementById('filter-area')?.value || '').trim().toLowerCase();
+            const eligibleOnly = document.getElementById('filter-eligible-only')?.checked || false;
+
+            return donorsCache.filter(d => {
+                if (bg && d.bloodGroup !== bg) return false;
+                if (dist && d.district !== dist) return false;
+                if (eligibleOnly && !isDonorEligible(d.lastDonation)) return false;
+                if (area) {
+                    const hay = `${d.name} ${d.area} ${d.district} ${d.phone}`.toLowerCase();
+                    if (!hay.includes(area)) return false;
+                }
+                return true;
+            });
+        }
+
+        function updateDonorListUI() {
+            const container = document.getElementById('donors-list-container');
+            const summary = document.getElementById('donor-result-summary');
+            const pagBox = document.getElementById('donors-pagination');
+            if (!container) return;
+
+            const filtered = getFilteredDonors();
+            const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+            const pageItems = filtered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+            if (summary) {
+                summary.textContent = `মোট ${filtered.length} জন ডোনার পাওয়া গেছে (পৃষ্ঠা ${currentPage}/${totalPages})`;
+            }
+
+            if (pageItems.length === 0) {
+                container.innerHTML = `
+                    <div class="card" style="grid-column:1/-1;text-align:center;padding:36px 20px;">
+                        <div style="font-size:36px;margin-bottom:8px;">🔍</div>
+                        <h3 style="font-size:18px;font-weight:700;">এই মুহূর্তে কোনো ডোনার পাওয়া যায়নি</h3>
+                        <p style="font-size:14px;color:var(--slate-500);margin:6px 0 16px;">অন্য জেলা বা রক্তের গ্রুপ দিয়ে খুঁজুন অথবা জরুরি রক্তের অনুরোধ পোস্ট করুন।</p>
+                        <div><a href="#requests" class="btn btn-primary">🚨 জরুরি অনুরোধ পোস্ট করুন</a></div>
+                    </div>
+                `;
+                pagBox.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = pageItems.map(d => {
+                const eligible = isDonorEligible(d.lastDonation);
+                const waPhone = d.phone.startsWith('0') ? '88' + d.phone : d.phone;
+                const waText = encodeURIComponent(`আসসালামু আলাইকুম ${d.name}, Blood BD ওয়েবসাইট থেকে আপনার নম্বর পেয়েছি। জরুরি প্রয়োজনে ${d.bloodGroup} রক্তের জন্য যোগাযোগ করছি।`);
+                return `
+                    <div class="card">
+                        <div>
+                            <div class="donor-header">
+                                <div class="blood-badge">${d.bloodGroup}</div>
+                                <div>
+                                    <div class="donor-name">
+                                        <span>${d.name}</span>
+                                        ${d.verified ? '<span class="verified-tag">✓ ভেরিফায়েড</span>' : ''}
+                                    </div>
+                                    <div class="donor-loc">📍 ${d.area}, ${d.district}</div>
+                                </div>
+                            </div>
+                            <div class="donor-tags">
+                                ${eligible
+                                    ? '<span class="tag-ready">● রক্তদানে সক্ষম</span>'
+                                    : '<span class="tag-wait">⏳ ৯০ দিন পূর্ণ হয়নি</span>'
+                                }
+                                <span class="tag-date">শেষ দান: ${d.lastDonation || 'নতুন ডোনার'}</span>
+                            </div>
+                        </div>
+                        <div class="donor-actions">
+                            <a href="tel:${d.phone}" class="btn btn-primary btn-sm">📞 কল (${d.phone})</a>
+                            <a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" class="btn btn-emerald btn-sm">💬 WhatsApp</a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Render Fast Pagination Controls
+            if (totalPages <= 1) {
+                pagBox.innerHTML = '';
+                return;
+            }
+
+            let pagHtml = `<button class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="goToDonorPage(${currentPage - 1})">← পূর্ববর্তী</button>`;
+            const startPage = Math.max(1, currentPage - 2);
+            const endPage = Math.min(totalPages, currentPage + 2);
+            for (let p = startPage; p <= endPage; p++) {
+                pagHtml += `<button class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goToDonorPage(${p})">${p}</button>`;
+            }
+            pagHtml += `<button class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="goToDonorPage(${currentPage + 1})">পরবর্তী →</button>`;
+            pagBox.innerHTML = pagHtml;
+        }
+
+        function goToDonorPage(p) {
+            currentPage = p;
+            updateDonorListUI();
+            const listEl = document.getElementById('donors-list-container');
+            if (listEl) listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // --- PAGE 2: EMERGENCY BLOOD REQUESTS (#requests) ---
+        let reqFilterBg = '';
+
+        function renderRequestsView() {
+            const filteredReqs = requestsCache.filter(r => !reqFilterBg || r.bloodGroup === reqFilterBg);
+
+            return `
+                <div class="page-view">
+                    <h1 class="section-title">জরুরি রক্তের অনুরোধ (Emergency Requests)</h1>
+                    <p class="section-desc">রোগীর জন্য জরুরি রক্ত প্রয়োজন হলে ফর্ম পূরণ করে পোস্ট করুন এবং ফেসবুক ও হোয়াটসঅ্যাপে শেয়ার করুন।</p>
+
+                    <div class="two-col-layout">
+                        <!-- Emergency Request Form -->
+                        <div class="card">
+                            <h2 style="font-size:17px;font-weight:700;color:var(--crimson);margin-bottom:14px;">🚨 নতুন রক্তের অনুরোধ পোস্ট করুন</h2>
+                            <form onsubmit="submitNewRequest(event)" style="display:flex;flex-direction:column;gap:12px;">
+                                <div class="form-group">
+                                    <label>রোগীর নাম ও সমস্যা *</label>
+                                    <input type="text" id="req-patient" required class="form-control" placeholder="যেমন: করিম সাহেব (অপারেশন / ডেঙ্গু)">
+                                </div>
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                                    <div class="form-group">
+                                        <label>রক্তের গ্রুপ *</label>
+                                        <select id="req-bg" required class="form-control">
+                                            ${BLOOD_GROUPS.map(bg => `<option value="${bg}">${bg}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>কত ব্যাগ প্রয়োজন *</label>
+                                        <input type="number" id="req-bags" min="1" max="10" value="1" required class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>হাসপাতালের নাম *</label>
+                                    <input type="text" id="req-hospital" required class="form-control" placeholder="যেমন: ঢাকা মেডিকেল কলেজ হাসপাতাল">
+                                </div>
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                                    <div class="form-group">
+                                        <label>জেলা *</label>
+                                        <select id="req-district" required class="form-control">
+                                            ${DISTRICTS_64.map(d => `<option value="${d}">${d}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>এলাকা / থানা *</label>
+                                        <input type="text" id="req-area" required class="form-control" placeholder="যেমন: শাহবাগ">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>কখন প্রয়োজন *</label>
+                                    <input type="text" id="req-when" required class="form-control" placeholder="যেমন: আজ বিকাল ৫টার মধ্যে (অতি জরুরি)">
+                                </div>
+                                <div class="form-group">
+                                    <label>যোগাযোগের মোবাইল নম্বর *</label>
+                                    <input type="tel" id="req-phone" required pattern="01[0-9]{9}" class="form-control" placeholder="01XXXXXXXXX">
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">অনুরোধ পোস্ট করুন</button>
+                            </form>
+                        </div>
+
+                        <!-- Live Emergency Feed -->
+                        <div>
+                            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+                                <h2 style="font-size:18px;font-weight:700;">চলমান অনুরোধসমূহ (${filteredReqs.length} টি)</h2>
+                                <select class="form-control" style="width:auto;" onchange="reqFilterBg=this.value;renderRoute();">
+                                    <option value="">সব রক্তের গ্রুপ</option>
+                                    ${BLOOD_GROUPS.map(bg => `<option value="${bg}" ${reqFilterBg === bg ? 'selected' : ''}>${bg}</option>`).join('')}
+                                </select>
+                            </div>
+
+                            <div style="display:flex;flex-direction:column;gap:14px;">
+                                ${filteredReqs.map(r => `
+                                    <div class="card" style="${r.fulfilled ? 'opacity:0.7;background:#F8FAFC;' : 'border-left:4px solid var(--crimson);'}">
+                                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                                            <div style="display:flex;align-items:center;gap:8px;">
+                                                <span style="background:var(--crimson);color:#fff;font-weight:700;padding:4px 10px;border-radius:8px;font-size:16px;">${r.bloodGroup}</span>
+                                                <span style="font-weight:700;font-size:13px;background:var(--slate-100);padding:4px 8px;border-radius:6px;">${r.bags} ব্যাগ</span>
+                                            </div>
+                                            ${r.fulfilled
+                                                ? '<span class="tag-ready">✓ রক্ত পাওয়া গেছে</span>'
+                                                : `<span class="tag-wait">⏰ ${r.whenNeeded}</span>`
+                                            }
+                                        </div>
+                                        <h3 style="font-size:16px;font-weight:700;margin-bottom:4px;">${r.patientName}</h3>
+                                        <p style="font-size:13px;color:var(--slate-600);margin-bottom:12px;">🏥 ${r.hospital} • 📍 ${r.area}, ${r.district}</p>
+                                        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                                            <a href="tel:${r.phone}" class="btn btn-primary btn-sm">📞 কল করুন (${r.phone})</a>
+                                            <button onclick="shareRequestWhatsApp('${r.id}')" class="btn btn-emerald btn-sm">WhatsApp শেয়ার</button>
+                                            <button onclick="shareRequestFacebook('${r.id}')" class="btn btn-blue btn-sm">Facebook শেয়ার</button>
+                                            ${!r.fulfilled ? `<button onclick="toggleRequestFulfilled('${r.id}')" class="btn btn-outline btn-sm">✓ রক্ত পাওয়া গেছে</button>` : ''}
+                                        </div>
+                                    </div>
+                                `).join('') || '<div class="card">কোনো জরুরি অনুরোধ পাওয়া যায়নি।</div>'}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function submitNewRequest(e) {
+            e.preventDefault();
+            const req = {
+                id: 'r_' + Date.now(),
+                patientName: document.getElementById('req-patient').value.trim(),
+                bloodGroup: document.getElementById('req-bg').value,
+                bags: document.getElementById('req-bags').value,
+                hospital: document.getElementById('req-hospital').value.trim(),
+                district: document.getElementById('req-district').value,
+                area: document.getElementById('req-area').value.trim(),
+                whenNeeded: document.getElementById('req-when').value.trim(),
+                phone: document.getElementById('req-phone').value.trim(),
+                fulfilled: false,
+                createdAt: 'এইমাত্র'
+            };
+            requestsCache.unshift(req);
+            localStorage.setItem('bloodbd_requests_v2', JSON.stringify(requestsCache));
+            showToast('জরুরি রক্তের অনুরোধ পোস্ট করা হয়েছে!', '🚨');
+            renderRoute();
+        }
+
+        function toggleRequestFulfilled(id) {
+            requestsCache = requestsCache.map(r => r.id === id ? { ...r, fulfilled: true } : r);
+            localStorage.setItem('bloodbd_requests_v2', JSON.stringify(requestsCache));
+            showToast('আলহামদুলিল্লাহ! অনুরোধটি সম্পন্ন হিসেবে চিহ্নিত হয়েছে।', '✅');
+            renderRoute();
+        }
+
+        function formatRequestShareMessage(r) {
+            return `🚨 জরুরি রক্তের অনুরোধ 🚨\nরোগী: ${r.patientName}\nরক্তের গ্রুপ: ${r.bloodGroup} (${r.bags} ব্যাগ)\nহাসপাতাল: ${r.hospital}, ${r.area}, ${r.district}\nকখন প্রয়োজন: ${r.whenNeeded}\nযোগাযোগ: ${r.phone}\n\nশেয়ার করে জীবন বাঁচান — Blood BD (${window.location.origin + window.location.pathname}#requests)`;
+        }
+
+        function shareRequestWhatsApp(id) {
+            const r = requestsCache.find(x => x.id === id);
+            if (!r) return;
+            window.open(`https://wa.me/?text=${encodeURIComponent(formatRequestShareMessage(r))}`, '_blank');
+        }
+
+        function shareRequestFacebook(id) {
+            const r = requestsCache.find(x => x.id === id);
+            if (!r) return;
+            const msg = formatRequestShareMessage(r);
+            const ta = document.createElement('textarea');
+            ta.value = msg;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('জরুরি পোস্টের লেখাটি কপি হয়েছে! ফেসবুকে পেস্ট করে শেয়ার করুন।', '📋');
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // --- PAGE 3: DONOR REGISTRATION + OTP + PROFILE UPDATE (#register) ---
+        function renderRegisterView() {
+            return `
+                <div class="page-view" style="max-width:640px;margin:0 auto;">
+                    <h1 class="section-title">ডোনার নিবন্ধন ও প্রোফাইল আপডেট</h1>
+                    <p class="section-desc">স্বেচ্ছায় রক্তদাতা হিসেবে নাম যুক্ত করুন অথবা আগের প্রোফাইলের তথ্য আপডেট করুন।</p>
+
+                    <div class="tab-bar">
+                        <button class="tab-btn ${regTab === 'new' ? 'active' : ''}" onclick="regTab='new';renderRoute();">➕ নতুন ডোনার রেজিস্ট্রেশন</button>
+                        <button class="tab-btn ${regTab === 'update' ? 'active' : ''}" onclick="regTab='update';renderRoute();">🔄 ডোনার প্রোফাইল আপডেট</button>
+                    </div>
+
+                    ${regTab === 'new' ? `
+                        <div class="card">
+                            <form onsubmit="startOtpRegistration(event)" style="display:flex;flex-direction:column;gap:14px;">
+                                <div class="form-group">
+                                    <label>পূর্ণ নাম *</label>
+                                    <input type="text" id="reg-name" required class="form-control" placeholder="যেমন: মোঃ রফিকুল ইসলাম">
+                                </div>
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                                    <div class="form-group">
+                                        <label>মোবাইল নম্বর (OTP যাবে) *</label>
+                                        <input type="tel" id="reg-phone" required pattern="01[0-9]{9}" class="form-control" placeholder="01XXXXXXXXX">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>রক্তের গ্রুপ *</label>
+                                        <select id="reg-bg" required class="form-control">
+                                            ${BLOOD_GROUPS.map(bg => `<option value="${bg}">${bg}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                                    <div class="form-group">
+                                        <label>জেলা *</label>
+                                        <select id="reg-district" required class="form-control">
+                                            ${DISTRICTS_64.map(d => `<option value="${d}">${d}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>উপজেলা / এলাকা *</label>
+                                        <input type="text" id="reg-area" required class="form-control" placeholder="যেমন: মিরপুর, উত্তরা, সদর...">
+                                    </div>
+                                </div>
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                                    <div class="form-group">
+                                        <label>জন্মতারিখ (১৮+ বছর) *</label>
+                                        <input type="date" id="reg-dob" required class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>সর্বশেষ রক্তদানের তারিখ (ঐচ্ছিক)</label>
+                                        <input type="date" id="reg-last-date" class="form-control">
+                                    </div>
+                                </div>
+                                <div style="background:var(--emerald-bg);color:var(--emerald);padding:10px 12px;border-radius:8px;font-size:13px;font-weight:600;">
+                                    🔒 স্প্যাম ও ভুয়া অ্যাকাউন্ট রোধে মোবাইল নম্বরে ৪ সংখ্যার OTP ভেরিফিকেশন করা হবে।
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">OTP পাঠান ও নিবন্ধন সম্পন্ন করুন</button>
+                            </form>
+                        </div>
+                    ` : `
+                        <div class="card">
+                            <h3 style="font-size:17px;font-weight:700;margin-bottom:6px;">আপনার শেষ রক্তদানের তারিখ আপডেট করুন</h3>
+                            <p style="font-size:13px;color:var(--slate-500);margin-bottom:14px;">নিবন্ধিত মোবাইল নম্বরটি দিয়ে আপনার সর্বশেষ রক্তদানের তারিখ বা এলাকা আপডেট করুন।</p>
+                            <form onsubmit="updateExistingDonorProfile(event)" style="display:flex;flex-direction:column;gap:14px;">
+                                <div class="form-group">
+                                    <label>নিবন্ধিত মোবাইল নম্বর *</label>
+                                    <input type="tel" id="upd-phone" required pattern="01[0-9]{9}" class="form-control" placeholder="01XXXXXXXXX">
+                                </div>
+                                <div class="form-group">
+                                    <label>সর্বশেষ রক্তদানের তারিখ *</label>
+                                    <input type="date" id="upd-last-date" required class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>নতুন এলাকা / ঠিকানা (পরিবর্তন হলে লিখুন)</label>
+                                    <input type="text" id="upd-area" class="form-control" placeholder="ঐচ্ছিক">
+                                </div>
+                                <button type="submit" class="btn btn-dark btn-block">তথ্য আপডেট করুন</button>
+                            </form>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function startOtpRegistration(e) {
+            e.preventDefault();
+            const dobVal = document.getElementById('reg-dob').value;
+            const birthDate = new Date(dobVal);
+            const age = Math.floor((Date.now() - birthDate.getTime()) / (1000 * 60 * 60 * 24 * 365.25));
+            if (age < 18) {
+                showToast('দুঃখিত! রক্তদানের জন্য ন্যূনতম বয়স ১৮ বছর হতে হবে।', '⚠️');
+                return;
+            }
+
+            const phone = document.getElementById('reg-phone').value.trim();
+            if (donorsCache.some(d => d.phone === phone)) {
+                showToast('এই মোবাইল নম্বরটি ইতিমধ্যে নিবন্ধিত আছে! প্রোফাইল আপডেট ট্যাব ব্যবহার করুন।', 'ℹ️');
+                return;
+            }
+
+            pendingRegDonor = {
+                id: 'd_' + Date.now(),
+                name: document.getElementById('reg-name').value.trim(),
+                phone: phone,
+                bloodGroup: document.getElementById('reg-bg').value,
+                district: document.getElementById('reg-district').value,
+                area: document.getElementById('reg-area').value.trim(),
+                dob: dobVal,
+                lastDonation: document.getElementById('reg-last-date').value || '',
+                verified: true
+            };
+
+            activeOtpCode = Math.floor(1000 + Math.random() * 9000).toString();
+            document.getElementById('otp-phone-label').textContent = phone;
+            document.getElementById('otp-code-preview').textContent = activeOtpCode;
+            document.getElementById('otp-user-input').value = '';
+            document.getElementById('otp-err-msg').style.display = 'none';
+            document.getElementById('otp-modal').classList.add('open');
+        }
+
+        function closeOtpModal() {
+            document.getElementById('otp-modal').classList.remove('open');
+        }
+
+        function confirmOtpRegistration() {
+            const val = document.getElementById('otp-user-input').value.trim();
+            if (val !== activeOtpCode) {
+                document.getElementById('otp-err-msg').style.display = 'block';
+                return;
+            }
+            donorsCache.unshift(pendingRegDonor);
+            saveDonorsCache();
+            closeOtpModal();
+            showToast('অভিনন্দন! আপনার ডোনার প্রোফাইল সফলভাবে যুক্ত হয়েছে।', '🎉');
+            window.location.hash = '#home';
+        }
+
+        function updateExistingDonorProfile(e) {
+            e.preventDefault();
+            const phone = document.getElementById('upd-phone').value.trim();
+            const lastDate = document.getElementById('upd-last-date').value;
+            const newArea = document.getElementById('upd-area').value.trim();
+
+            const idx = donorsCache.findIndex(d => d.phone === phone);
+            if (idx === -1) {
+                showToast('এই মোবাইল নম্বরে কোনো ডোনার খুঁজে পাওয়া যায়নি!', '❌');
+                return;
+            }
+            donorsCache[idx].lastDonation = lastDate;
+            if (newArea) donorsCache[idx].area = newArea;
+            saveDonorsCache();
+            showToast('আপনার ডোনার প্রোফাইল সফলভাবে আপডেট হয়েছে!', '✅');
+            window.location.hash = '#home';
+        }
+
+        // --- PAGE 4: BLOOD BANKS & AMBULANCE DIRECTORY (#blood-banks) ---
+        function renderBloodBanksView() {
+            return `
+                <div class="page-view">
+                    <!-- 999 Quick Banner -->
+                    <div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:var(--radius-md);padding:16px;margin-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+                        <div>
+                            <strong style="color:var(--crimson);font-size:16px;">🚑 জাতীয় জরুরি অ্যাম্বুলেন্স ও পুলিশ সেবা: ৯৯৯</strong>
+                            <p style="font-size:13px;color:var(--slate-600);">যেকোনো জরুরি মুহূর্তে টোল-ফ্রি কল করুন।</p>
+                        </div>
+                        <a href="tel:999" class="btn btn-primary">📞 ৯৯৯-এ কল করুন</a>
+                    </div>
+
+                    <h1 class="section-title">ব্লাড ব্যাংক, হাসপাতাল ও অ্যাম্বুলেন্স ডিরেক্টরি</h1>
+                    <p class="section-desc">দেশের প্রধান ব্লাড ব্যাংক ও জরুরি অ্যাম্বুলেন্স সার্ভিসের ঠিকানা ও ফোন নম্বর।</p>
+
+                    <div class="search-panel" style="margin-bottom:20px;grid-template-columns:1fr 1fr 1.5fr;">
+                        <div class="form-group">
+                            <label>জেলা</label>
+                            <select id="bb-district" class="form-control" onchange="filterBloodBanks()">
+                                <option value="">সকল জেলা</option>
+                                <option value="সারা বাংলাদেশ">সারা বাংলাদেশ</option>
+                                ${DISTRICTS_64.map(d => `<option value="${d}">${d}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>সেবার ধরন</label>
+                            <select id="bb-type" class="form-control" onchange="filterBloodBanks()">
+                                <option value="">সকল সেবা</option>
+                                <option value="ব্লাড ব্যাংক">ব্লাড ব্যাংক</option>
+                                <option value="হাসপাতাল ব্লাড ব্যাংক">হাসপাতাল ব্লাড ব্যাংক</option>
+                                <option value="অ্যাম্বুলেন্স">অ্যাম্বুলেন্স</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>নাম বা ঠিকানা খুঁজুন</label>
+                            <input type="text" id="bb-query" class="form-control" oninput="filterBloodBanks()" placeholder="যেমন: কোয়ান্টাম, সন্ধানী, ঢাকা...">
+                        </div>
+                    </div>
+
+                    <div id="bb-cards-grid" class="cards-grid">
+                        ${renderBloodBankCards(BLOOD_BANKS)}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderBloodBankCards(list) {
+            if (!list.length) return '<div class="card" style="grid-column:1/-1;text-align:center;">কোনো তথ্য পাওয়া যায়নি।</div>';
+            return list.map(b => `
+                <div class="card">
+                    <div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                            <span class="tag-ready">${b.type}</span>
+                            <span style="font-size:12px;color:var(--slate-500);">📍 ${b.district}</span>
+                        </div>
+                        <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">${b.name}</h3>
+                        <p style="font-size:13px;color:var(--slate-600);margin-bottom:14px;">${b.address}</p>
+                    </div>
+                    <a href="tel:${b.phone}" class="btn btn-dark btn-block btn-sm">📞 কল করুন: ${b.phone}</a>
+                </div>
+            `).join('');
+        }
+
+        function filterBloodBanks() {
+            const dist = document.getElementById('bb-district')?.value || '';
+            const type = document.getElementById('bb-type')?.value || '';
+            const q = (document.getElementById('bb-query')?.value || '').trim().toLowerCase();
+            const res = BLOOD_BANKS.filter(b => (!dist || b.district === dist) && (!type || b.type === type) && (!q || b.name.toLowerCase().includes(q) || b.address.toLowerCase().includes(q)));
+            document.getElementById('bb-cards-grid').innerHTML = renderBloodBankCards(res);
+        }
+
+        // --- PAGE 5: ELIGIBILITY QUIZ & GUIDELINES (#eligibility) ---
+        function renderEligibilityView() {
+            return `
+                <div class="page-view" style="max-width:900px;margin:0 auto;">
+                    <h1 class="section-title">রক্তদানের যোগ্যতা যাচাই ও গাইডলাইন</h1>
+                    <p class="section-desc">নিচের কুইজটির মাধ্যমে এখনই যাচাই করুন আপনি আজ রক্তদান করতে পারবেন কি না।</p>
+
+                    <!-- Interactive Self-Check Quiz -->
+                    <div class="card" style="margin-bottom:24px;border:2px solid var(--crimson-border);">
+                        <h2 style="font-size:18px;font-weight:700;color:var(--crimson);margin-bottom:14px;">🩺 রক্তদানের যোগ্যতা যাচাই কুইজ</h2>
+                        <form onsubmit="evaluateEligibilityQuiz(event)" style="display:grid;grid-template-columns:1fr;gap:14px;">
+                            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px;">
+                                <div class="form-group">
+                                    <label>১. আপনার বয়স কি ১৮ থেকে ৬০ বছরের মধ্যে?</label>
+                                    <select id="q-age" class="form-control">
+                                        <option value="yes">হ্যাঁ (১৮ - ৬০ বছর)</option>
+                                        <option value="no">না (১৮-এর কম বা ৬০-এর বেশি)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>২. আপনার ওজন কি কমপক্ষে ৪৮ কেজি?</label>
+                                    <select id="q-weight" class="form-control">
+                                        <option value="yes">হ্যাঁ (৪৮ কেজি বা বেশি)</option>
+                                        <option value="no">না (৪৮ কেজির কম)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>৩. শেষ রক্তদানের পর কি ৩ মাস (৯০ দিন) পার হয়েছে?</label>
+                                    <select id="q-gap" class="form-control">
+                                        <option value="yes">হ্যাঁ / আগে কখনো রক্ত দেইনি</option>
+                                        <option value="no">না (৯০ দিন পূর্ণ হয়নি)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>৪. বর্তমানে কি কোনো জ্বর, সর্দি বা অ্যান্টিবায়োটিক চলছে?</label>
+                                    <select id="q-sick" class="form-control">
+                                        <option value="no">না, আমি সম্পূর্ণ সুস্থ</option>
+                                        <option value="yes">হ্যাঁ, অসুস্থ বা ওষুধ চলছে</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="max-width:260px;">যোগ্যতা যাচাই করুন</button>
+                        </form>
+                        <div id="quiz-result-box" style="display:none;margin-top:16px;padding:14px;border-radius:10px;font-size:14px;font-weight:600;"></div>
+                    </div>
+
+                    <!-- Before & After Guidelines -->
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:16px;margin-bottom:24px;">
+                        <div class="card">
+                            <h3 style="font-size:17px;font-weight:700;color:var(--emerald);margin-bottom:10px;">🥗 রক্তদানের আগে করণীয়</h3>
+                            <ul style="margin-left:18px;font-size:14px;display:flex;flex-direction:column;gap:6px;">
+                                <li>রক্তদানের ২-৩ ঘণ্টা আগে পুষ্টিকর খাবার খেয়ে নিন।</li>
+                                <li>কমপক্ষে ২ গ্লাস বিশুদ্ধ পানি বা ফলের রস পান করুন।</li>
+                                <li>আগের রাতে পর্যাপ্ত ঘুম নিশ্চিত করুন।</li>
+                                <li>চর্বিযুক্ত খাবার ও ধূমপান এড়িয়ে চলুন।</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3 style="font-size:17px;font-weight:700;color:var(--crimson);margin-bottom:10px;">🧃 রক্তদানের পরে করণীয়</h3>
+                            <ul style="margin-left:18px;font-size:14px;display:flex;flex-direction:column;gap:6px;">
+                                <li>রক্ত দেওয়ার পর ১০-১৫ মিনিট শুয়ে বিশ্রাম নিন।</li>
+                                <li>ডাবের পানি, জুস বা ওরস্যালাইন পান করুন।</li>
+                                <li>আগামী ২৪ ঘণ্টা ভারী কাজ বা ব্যায়াম করবেন না।</li>
+                                <li>আয়রনসমৃদ্ধ শাকসবজি, ডিম ও খেজুর খান।</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Accordion -->
+                    <div class="card">
+                        <h3 style="font-size:18px;font-weight:700;margin-bottom:12px;">❓ সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ)</h3>
+                        <div style="display:flex;flex-direction:column;gap:10px;">
+                            ${FAQ_LIST.map((f, i) => `
+                                <div style="border-bottom:1px solid var(--slate-100);padding-bottom:10px;">
+                                    <button onclick="document.getElementById('faq-a-${i}').style.display = document.getElementById('faq-a-${i}').style.display === 'block' ? 'none' : 'block'" style="width:100%;text-align:left;background:none;border:none;font-size:15px;font-weight:700;color:var(--slate-900);cursor:pointer;display:flex;justify-content:space-between;">
+                                        <span>${f.q}</span><span>+</span>
+                                    </button>
+                                    <p id="faq-a-${i}" style="display:none;font-size:14px;color:var(--slate-600);margin-top:6px;">${f.a}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function evaluateEligibilityQuiz(e) {
+            e.preventDefault();
+            const okAge = document.getElementById('q-age').value === 'yes';
+            const okWeight = document.getElementById('q-weight').value === 'yes';
+            const okGap = document.getElementById('q-gap').value === 'yes';
+            const noSick = document.getElementById('q-sick').value === 'no';
+            const box = document.getElementById('quiz-result-box');
+            box.style.display = 'block';
+
+            if (okAge && okWeight && okGap && noSick) {
+                box.style.background = 'var(--emerald-bg)';
+                box.style.color = 'var(--emerald)';
+                box.innerHTML = '🎉 অভিনন্দন! প্রাথমিক তথ্য অনুযায়ী আপনি রক্তদানের জন্য সম্পূর্ণ উপযুক্ত। আজই <a href="#register" style="text-decoration:underline;">ডোনার হিসেবে নিবন্ধন করুন</a> অথবা নিকটস্থ ব্লাড ব্যাংকে রক্তদান করুন।';
+            } else {
+                box.style.background = '#FEF2F2';
+                box.style.color = 'var(--crimson)';
+                box.innerHTML = '⚠️ দুঃখিত! আপনার বর্তমান শারীরিক অবস্থা বা সময়ের কারণে এখন রক্তদান না করাই নিরাপদ। পূর্ণ সুস্থতা ও প্রয়োজনীয় বিরতির পর আপনি আবার রক্তদান করতে পারবেন।';
+            }
+        }
+
+        // --- PAGE 6: BLOG LIST & SINGLE ARTICLE VIEW (#blog & #blog/<slug>) ---
+        let blogCatFilter = '';
+
+        function renderBlogListView() {
+            const cats = ['স্বাস্থ্য ও উপকারিতা', 'রোগ ও সচেতনতা', 'রক্তের গ্রুপ', 'গাইডলাইন', 'রোগ ও চিকিৎসা', 'মাতৃস্বাস্থ্য', 'সচেতনতা'];
+            const list = blogsCache.filter(b => !blogCatFilter || b.category === blogCatFilter);
+
+            return `
+                <div class="page-view">
+                    <h1 class="section-title">রক্তদান ও স্বাস্থ্য সচেতনতা ব্লগ (${blogsCache.length}টি আর্টিকেল)</h1>
+                    <p class="section-desc">রক্তদান, থ্যালাসেমিয়া, ডেঙ্গু ও স্বাস্থ্য বিষয়ক বিস্তারিত বাংলা গাইড।</p>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
+                        <button class="tab-btn ${blogCatFilter === '' ? 'active' : ''}" onclick="blogCatFilter='';renderRoute();">সব আর্টিকেল</button>
+                        ${cats.map(c => `<button class="tab-btn ${blogCatFilter === c ? 'active' : ''}" onclick="blogCatFilter='${c}';renderRoute();">${c}</button>`).join('')}
+                    </div>
+
+                    <div class="cards-grid">
+                        ${list.map(b => `
+                            <article class="card">
+                                <div>
+                                    <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px;">
+                                        <span class="tag-ready" style="background:var(--crimson-light);color:var(--crimson);">${b.category}</span>
+                                        <span style="color:var(--slate-500);">⏱ ${b.readTime}</span>
+                                    </div>
+                                    <a href="#blog/${b.slug}">
+                                        <h2 style="font-size:17px;font-weight:700;color:var(--slate-900);margin-bottom:8px;line-height:1.35;">${b.title}</h2>
+                                    </a>
+                                    <p style="font-size:14px;color:var(--slate-600);margin-bottom:14px;">${b.excerpt}</p>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--slate-100);padding-top:10px;">
+                                    <span style="font-size:12px;color:var(--slate-500);">${b.date}</span>
+                                    <a href="#blog/${b.slug}" style="font-size:13px;font-weight:700;color:var(--crimson);">বিস্তারিত পড়ুন →</a>
+                                </div>
+                            </article>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderBlogDetailView(slug) {
+            const art = blogsCache.find(b => b.slug === slug);
+            if (!art) {
+                return `<div class="card" style="text-align:center;padding:40px;"><h2>আর্টিকেলটি পাওয়া যায়নি</h2><a href="#blog" class="btn btn-primary" style="margin-top:12px;">ব্লগে ফিরে যান</a></div>`;
+            }
+            const related = blogsCache.filter(b => b.slug !== slug).slice(0, 3);
+
+            return `
+                <div class="page-view">
+                    <div style="max-width:820px;margin:0 auto 14px;">
+                        <a href="#blog" style="font-size:14px;font-weight:700;color:var(--slate-600);">← সকল আর্টিকেলে ফিরে যান</a>
+                    </div>
+
+                    <article class="article-container">
+                        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px;margin-bottom:12px;">
+                            <span style="background:var(--crimson-light);color:var(--crimson);padding:4px 10px;border-radius:999px;font-weight:700;">${art.category}</span>
+                            <span style="color:var(--slate-500);">📅 ${art.date}</span>
+                            <span style="color:var(--slate-500);">⏱ পড়ার সময়: ${art.readTime}</span>
+                        </div>
+
+                        <h1 style="font-size:26px;font-weight:700;color:var(--slate-900);line-height:1.3;margin-bottom:18px;">${art.title}</h1>
+
+                        <!-- MONETAG_INPAGE -->
+
+                        <div class="article-body">
+                            ${art.body}
+                        </div>
+
+                        <div style="border-top:1px solid var(--slate-200);margin-top:24px;padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+                            <strong style="font-size:14px;">আর্টিকেলটি শেয়ার করে সচেতনতা ছড়িয়ে দিন:</strong>
+                            <div style="display:flex;gap:8px;">
+                                <button onclick="window.open('https://wa.me/?text='+encodeURIComponent('${art.title} - '+window.location.href),'_blank')" class="btn btn-emerald btn-sm">WhatsApp</button>
+                                <button onclick="window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(window.location.href),'_blank')" class="btn btn-blue btn-sm">Facebook</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <div style="max-width:820px;margin:28px auto 0;">
+                        <h3 style="font-size:18px;font-weight:700;margin-bottom:12px;">আরও পড়ুন</h3>
+                        <div class="cards-grid">
+                            ${related.map(r => `
+                                <a href="#blog/${r.slug}" class="card">
+                                    <span style="font-size:11px;font-weight:700;color:var(--crimson);">${r.category}</span>
+                                    <h4 style="font-size:15px;font-weight:700;margin-top:6px;">${r.title}</h4>
+                                </a>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- PAGE 7: ADMIN PANEL WITH 5,000+ BULK IMPORT (#admin) ---
+        let adminDonorQuery = '';
+
+        function renderAdminView() {
+            if (!isAdminAuth) {
+                return `
+                    <div class="page-view" style="max-width:400px;margin:30px auto;">
+                        <div class="card" style="text-align:center;padding:28px;">
+                            <div style="font-size:36px;margin-bottom:8px;">🔐</div>
+                            <h1 style="font-size:22px;font-weight:700;margin-bottom:6px;">অ্যাডমিন প্যানেল লগইন</h1>
+                            <p style="font-size:13px;color:var(--slate-500);margin-bottom:14px;">ডোনার ডাটাবেজ ও বাল্ক ইমপোর্ট পরিচালনার জন্য পিন দিন।</p>
+                            <div style="background:#EFF6FF;color:#1E40AF;font-size:13px;padding:8px;border-radius:8px;margin-bottom:14px;">
+                                ডিফল্ট পিন: <strong>1234</strong>
+                            </div>
+                            <form onsubmit="loginAdmin(event)" style="display:flex;flex-direction:column;gap:12px;">
+                                <input type="password" id="admin-pin-input" required class="form-control" placeholder="পিন কোড লিখুন (1234)" style="text-align:center;font-size:18px;letter-spacing:4px;">
+                                <button type="submit" class="btn btn-dark btn-block">লগইন করুন</button>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const filteredAdminDonors = donorsCache.filter(d => {
+                if (!adminDonorQuery) return true;
+                const q = adminDonorQuery.toLowerCase();
+                return d.name.toLowerCase().includes(q) || d.phone.includes(q) || d.district.toLowerCase().includes(q);
+            }).slice(0, 50);
+
+            return `
+                <div class="page-view">
+                    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+                        <div>
+                            <h1 class="section-title">অ্যাডমিন ড্যাশবোর্ড</h1>
+                            <p style="font-size:13px;color:var(--slate-500);">মোট ডোনার: <strong>${donorsCache.length} জন</strong> | জরুরি অনুরোধ: <strong>${requestsCache.length} টি</strong> | ব্লগ: <strong>${blogsCache.length} টি</strong></p>
+                        </div>
+                        <button onclick="logoutAdmin()" class="btn btn-primary btn-sm">লগআউট</button>
+                    </div>
+
+                    <div class="tab-bar">
+                        <button class="tab-btn ${adminTab === 'donors' ? 'active' : ''}" onclick="adminTab='donors';renderRoute();">👥 ডোনার ম্যানেজমেন্ট</button>
+                        <button class="tab-btn ${adminTab === 'import' ? 'active' : ''}" onclick="adminTab='import';renderRoute();">📥 বাল্ক ইমপোর্ট (CSV / JSON) ও ব্যাকআপ</button>
+                        <button class="tab-btn ${adminTab === 'requests' ? 'active' : ''}" onclick="adminTab='requests';renderRoute();">🚨 জরুরি অনুরোধ মনিটর</button>
+                        <button class="tab-btn ${adminTab === 'blog' ? 'active' : ''}" onclick="adminTab='blog';renderRoute();">✍️ নতুন ব্লগ পোস্ট</button>
+                    </div>
+
+                    ${adminTab === 'donors' ? `
+                        <div class="card" style="margin-bottom:16px;">
+                            <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;">
+                                <input type="text" class="form-control" style="max-width:340px;" value="${adminDonorQuery}" oninput="adminDonorQuery=this.value;renderRoute();" placeholder="নাম, ফোন বা জেলা দিয়ে খুঁজুন...">
+                                <span style="font-size:12px;color:var(--slate-500);">সর্বশেষ ৫০ জন ডোনার দেখানো হচ্ছে</span>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>নাম ও ফোন</th>
+                                        <th>গ্রুপ</th>
+                                        <th>জেলা ও এলাকা</th>
+                                        <th>স্ট্যাটাস</th>
+                                        <th>অ্যাকশন</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${filteredAdminDonors.map(d => `
+                                        <tr>
+                                            <td><strong>${d.name}</strong><br><span style="color:var(--slate-500);">${d.phone}</span></td>
+                                            <td style="font-weight:700;color:var(--crimson);">${d.bloodGroup}</td>
+                                            <td>${d.area}, ${d.district}</td>
+                                            <td>${d.verified ? '<span class="verified-tag">ভেরিফায়েড</span>' : 'আনভেরিফায়েড'}</td>
+                                            <td style="white-space:nowrap;">
+                                                <button class="btn btn-outline btn-sm" onclick="adminToggleVerify('${d.id}')">${d.verified ? 'আনভেরিফাই' : 'ভেরিফাই'}</button>
+                                                <button class="btn btn-primary btn-sm" onclick="adminDeleteDonor('${d.id}')">ডিলিট</button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    ` : ''}
+
+                    ${adminTab === 'import' ? `
+                        <div class="two-col-layout">
+                            <div class="card">
+                                <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;">📤 ৫,০০০+ ডোনার বাল্ক ইমপোর্ট (CSV / JSON)</h3>
+                                <p style="font-size:13px;color:var(--slate-600);margin-bottom:14px;">
+                                    donatebloodbd.com বা Excel/Google Sheets থেকে পাওয়া ডোনারদের <strong>.csv</strong> বা <strong>.json</strong> ফাইল আপলোড করুন অথবা নিচে পেস্ট করুন।<br>
+                                    <em>CSV কলাম ফরম্যাট:</em> <code>name, bloodGroup, district, area, phone, lastDonation</code>
+                                </p>
+                                <div class="form-group" style="margin-bottom:12px;">
+                                    <label>১. CSV অথবা JSON ফাইল নির্বাচন করুন</label>
+                                    <input type="file" accept=".csv,.json,.txt" class="form-control" onchange="handleImportFileUpload(event)">
+                                </div>
+                                <div class="form-group" style="margin-bottom:12px;">
+                                    <label>২. অথবা সরাসরি CSV / JSON টেক্সট পেস্ট করুন</label>
+                                    <textarea id="bulk-paste-area" rows="6" class="form-control" placeholder="মোঃ করিম, O+, ঢাকা, মিরপুর, 01711000099, 2026-06-10&#10;ফাতেমা আক্তার, A+, চট্টগ্রাম, আগ্রাবাদ, 01811000088, 2026-07-05"></textarea>
+                                </div>
+                                <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                                    <button type="button" class="btn btn-dark" onclick="previewBulkPaste()">প্রিভিউ দেখুন</button>
+                                    <button type="button" class="btn btn-primary" id="confirm-import-btn" onclick="executeBulkImport()">ইমপোর্ট সম্পন্ন করুন</button>
+                                </div>
+                                <p id="import-preview-msg" style="margin-top:10px;font-size:13px;font-weight:700;color:var(--emerald);"></p>
+                            </div>
+
+                            <div class="card">
+                                <h3 style="font-size:17px;font-weight:700;margin-bottom:8px;">💾 ডাটাবেজ ব্যাকআপ ও GitHub হোস্টিং</h3>
+                                <p style="font-size:13px;color:var(--slate-600);margin-bottom:14px;">
+                                    আপনার বর্তমান <strong>${donorsCache.length} জন</strong> ডোনারের সম্পূর্ণ তালিকা <code>donors.json</code> ফাইল হিসেবে ডাউনলোড করুন। হোস্টিংয়ে <code>/data/donors.json</code> ফোল্ডারে রাখলে সব ভিজিটর অটোমেটিক ৫,০০০+ ডোনার দেখতে পাবেন।
+                                </p>
+                                <button type="button" class="btn btn-emerald btn-block" onclick="downloadDonorsJson()">⬇️ donors.json ডাউনলোড করুন</button>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${adminTab === 'requests' ? `
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>রোগী ও হাসপাতাল</th>
+                                        <th>গ্রুপ</th>
+                                        <th>ফোন</th>
+                                        <th>স্ট্যাটাস</th>
+                                        <th>অ্যাকশন</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${requestsCache.map(r => `
+                                        <tr>
+                                            <td><strong>${r.patientName}</strong><br><span style="color:var(--slate-500);">${r.hospital}, ${r.district}</span></td>
+                                            <td style="font-weight:700;color:var(--crimson);">${r.bloodGroup} (${r.bags})</td>
+                                            <td>${r.phone}</td>
+                                            <td>${r.fulfilled ? '<span class="tag-ready">সম্পন্ন</span>' : '<span class="tag-wait">সক্রিয়</span>'}</td>
+                                            <td style="white-space:nowrap;">
+                                                ${!r.fulfilled ? `<button class="btn btn-emerald btn-sm" onclick="toggleRequestFulfilled('${r.id}')">সম্পন্ন</button>` : ''}
+                                                <button class="btn btn-primary btn-sm" onclick="adminDeleteRequest('${r.id}')">ডিলিট</button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    ` : ''}
+
+                    ${adminTab === 'blog' ? `
+                        <div class="card" style="max-width:680px;">
+                            <h3 style="font-size:18px;font-weight:700;margin-bottom:12px;">✍️ নতুন বাংলা ব্লগ আর্টিকেল প্রকাশ করুন</h3>
+                            <form onsubmit="publishNewBlogPost(event)" style="display:flex;flex-direction:column;gap:12px;">
+                                <div class="form-group">
+                                    <label>আর্টিকেলের শিরোনাম *</label>
+                                    <input type="text" id="blog-new-title" required class="form-control" placeholder="যেমন: শীতকালে রক্তদানের বিশেষ সতর্কতা">
+                                </div>
+                                <div class="form-group">
+                                    <label>ক্যাটাগরি *</label>
+                                    <select id="blog-new-cat" class="form-control">
+                                        <option value="স্বাস্থ্য ও উপকারিতা">স্বাস্থ্য ও উপকারিতা</option>
+                                        <option value="সচেতনতা">সচেতনতা</option>
+                                        <option value="গাইডলাইন">গাইডলাইন</option>
+                                        <option value="রোগ ও চিকিৎসা">রোগ ও চিকিৎসা</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>সংক্ষিপ্ত সারমর্ম (Excerpt) *</label>
+                                    <textarea id="blog-new-excerpt" rows="2" required class="form-control" placeholder="আর্টিকেলের ২ লাইনের ভূমিকা..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>মূল আর্টিকেল (প্যারাগ্রাফ আকারে লিখুন) *</label>
+                                    <textarea id="blog-new-body" rows="6" required class="form-control" placeholder="বিস্তারিত আর্টিকেল এখানে লিখুন..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">ব্লগ প্রকাশ করুন</button>
+                            </form>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function loginAdmin(e) {
+            e.preventDefault();
+            if (document.getElementById('admin-pin-input').value.trim() === '1234') {
+                isAdminAuth = true;
+                sessionStorage.setItem('bloodbd_admin_auth', '1');
+                showToast('অ্যাডমিন প্যানেলে স্বাগতম!', '🔐');
+                renderRoute();
+            } else {
+                showToast('ভুল পিন কোড! ডিফল্ট পিন: 1234', '❌');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuth = false;
+            sessionStorage.removeItem('bloodbd_admin_auth');
+            renderRoute();
+        }
+
+        function adminToggleVerify(id) {
+            donorsCache = donorsCache.map(d => d.id === id ? { ...d, verified: !d.verified } : d);
+            saveDonorsCache();
+            renderRoute();
+        }
+
+        function adminDeleteDonor(id) {
+            donorsCache = donorsCache.filter(d => d.id !== id);
+            saveDonorsCache();
+            showToast('ডোনার মুছে ফেলা হয়েছে।', '🗑️');
+            renderRoute();
+        }
+
+        function adminDeleteRequest(id) {
+            requestsCache = requestsCache.filter(r => r.id !== id);
+            localStorage.setItem('bloodbd_requests_v2', JSON.stringify(requestsCache));
+            showToast('অনুরোধ মুছে ফেলা হয়েছে।', '🗑️');
+            renderRoute();
+        }
+
+        function parseRawImportText(rawText) {
+            const trimmed = rawText.trim();
+            if (!trimmed) return [];
+            if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+                const parsed = JSON.parse(trimmed);
+                return Array.isArray(parsed) ? parsed : (parsed.donors || []);
+            }
+            // Parse CSV lines
+            const lines = trimmed.split(/\r?\n/).filter(l => l.trim());
+            const result = [];
+            lines.forEach((line, i) => {
+                const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
+                if (i === 0 && (cols[0].toLowerCase() === 'name' || cols[0] === 'নাম')) return;
+                if (cols.length >= 2) {
+                    result.push({
+                        name: cols[0],
+                        bloodGroup: cols[1],
+                        district: cols[2] || 'ঢাকা',
+                        area: cols[3] || 'সদর',
+                        phone: cols[4] || '',
+                        lastDonation: cols[5] || ''
+                    });
+                }
+            });
+            return result;
+        }
+
+        function handleImportFileUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                document.getElementById('bulk-paste-area').value = evt.target.result;
+                previewBulkPaste();
+            };
+            reader.readAsText(file);
+        }
+
+        function previewBulkPaste() {
+            try {
+                const text = document.getElementById('bulk-paste-area').value;
+                parsedImportList = parseRawImportText(text);
+                document.getElementById('import-preview-msg').textContent = `✅ প্রিভিউ প্রস্তুত: ${parsedImportList.length} জন ডোনারের তথ্য পাওয়া গেছে। এখন "ইমপোর্ট সম্পন্ন করুন" বাটনে ক্লিক করুন।`;
+            } catch (err) {
+                document.getElementById('import-preview-msg').textContent = '❌ ফাইল বা টেক্সটের ফরম্যাট সঠিক নয়!';
+            }
+        }
+
+        function executeBulkImport() {
+            const text = document.getElementById('bulk-paste-area').value;
+            if (!text.trim()) {
+                showToast('অনুগ্রহ করে আগে ফাইল আপলোড বা টেক্সট পেস্ট করুন।', '⚠️');
+                return;
+            }
+            try {
+                const list = parseRawImportText(text);
+                mergeDonorsIntoCache(list, true);
+                renderRoute();
+            } catch (err) {
+                showToast('ইমপোর্ট ব্যর্থ হয়েছে! ফরম্যাট যাচাই করুন।', '❌');
+            }
+        }
+
+        function downloadDonorsJson() {
+            const blob = new Blob([JSON.stringify(donorsCache, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'donors.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('donors.json ফাইলটি ডাউনলোড হয়েছে!', '⬇️');
+        }
+
+        function publishNewBlogPost(e) {
+            e.preventDefault();
+            const title = document.getElementById('blog-new-title').value.trim();
+            const cat = document.getElementById('blog-new-cat').value;
+            const excerpt = document.getElementById('blog-new-excerpt').value.trim();
+            const rawBody = document.getElementById('blog-new-body').value.trim();
+
+            const htmlBody = rawBody.split(/\n+/).map(p => `<p>${p}</p>`).join('');
+            const newPost = {
+                slug: 'post-' + Date.now(),
+                title,
+                category: cat,
+                readTime: '৪ মিনিট',
+                date: 'আজ',
+                excerpt,
+                body: htmlBody
+            };
+
+            const savedCustom = JSON.parse(localStorage.getItem('bloodbd_custom_blogs') || '[]');
+            savedCustom.unshift(newPost);
+            localStorage.setItem('bloodbd_custom_blogs', JSON.stringify(savedCustom));
+            blogsCache.unshift(newPost);
+            showToast('নতুন ব্লগ আর্টিকেল প্রকাশিত হয়েছে!', '🎉');
+            window.location.hash = '#blog';
+        }
+
+        // =========================================================
+        // 4. HASH ROUTER & INITIALIZATION
+        // =========================================================
+        function renderRoute() {
+            const hash = window.location.hash || '#home';
+            const root = document.getElementById('app-root');
+            document.getElementById('mobile-drawer').classList.remove('open');
+
+            let activeKey = 'home';
+
+            if (hash.startsWith('#blog/')) {
+                const slug = hash.replace('#blog/', '');
+                root.innerHTML = renderBlogDetailView(slug);
+                activeKey = 'blog';
+            } else if (hash === '#requests') {
+                root.innerHTML = renderRequestsView();
+                activeKey = 'requests';
+            } else if (hash === '#register') {
+                root.innerHTML = renderRegisterView();
+                activeKey = 'register';
+            } else if (hash === '#blood-banks') {
+                root.innerHTML = renderBloodBanksView();
+                activeKey = 'blood-banks';
+            } else if (hash === '#eligibility') {
+                root.innerHTML = renderEligibilityView();
+                activeKey = 'eligibility';
+            } else if (hash === '#blog') {
+                root.innerHTML = renderBlogListView();
+                activeKey = 'blog';
+            } else if (hash === '#admin') {
+                root.innerHTML = renderAdminView();
+                activeKey = 'admin';
+            } else {
+                root.innerHTML = renderHomeView();
+                updateDonorListUI();
+                activeKey = 'home';
+            }
+
+            // Update Active Navigation States
+            document.querySelectorAll('#desktop-nav .nav-link').forEach(el => {
+                el.classList.toggle('active', el.dataset.route === activeKey);
+            });
+            document.querySelectorAll('#mobile-bottom-bar .bottom-tab').forEach(el => {
+                el.classList.toggle('active', el.dataset.tab === activeKey);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.getElementById('mobile-menu-toggle').addEventListener('click', () => {
+            document.getElementById('mobile-drawer').classList.toggle('open');
+        });
+
+        window.addEventListener('hashchange', renderRoute);
+        window.addEventListener('load', () => {
+            loadInitialStore();
+            renderRoute();
+        });
+    </script>
+</body>
+</html>
