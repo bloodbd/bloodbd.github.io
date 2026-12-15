@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="জরুরি রক্তের প্রয়োজনে রোগীর তথ্য পোস্ট করুন এবং হোয়াটসঅ্যাপ ও ফেসবুকে শেয়ার করুন।" />
+  <title>জরুরি রক্তের অনুরোধ - Blood BD</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c81e1e'/%3E%3Cpath d='M32 12C32 12 17 29.5 17 40a15 15 0 0 0 30 0C47 29.5 32 12 32 12z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main>
+
+    <section class="section">
+      <div class="container">
+        <h1 class="section-title" style="margin-bottom:18px;">🚨 জরুরি রক্তের অনুরোধ পোস্ট ও তালিকা</h1>
+        <div class="two-col">
+          <div>
+            <h3 style="margin-bottom:12px;" id="reqCountTitle">চলমান জরুরি অনুরোধসমূহ</h3>
+            <div class="req-grid" id="emergencyReqsList" style="grid-template-columns:1fr;"></div>
+            <div class="ad-box" data-ad-slot="native"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="card">
+              <h3 style="margin-bottom:6px;color:var(--primary);">নতুন জরুরি অনুরোধ ফর্ম</h3>
+              <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">সঠিক তথ্য দিয়ে ফর্ম পূরণ করুন এবং সাথে সাথে হোয়াটসঅ্যাপ ও ফেসবুকে শেয়ার করুন।</p>
+              <form onsubmit="submitBloodRequest(event)" class="form-grid">
+                <div class="field full">
+                  <label>রোগীর নাম ও সমস্যা *</label>
+                  <input type="text" id="reqPatient" required placeholder="যেমন: রহিম উদ্দিন (হার্ট অপারেশন)" />
+                </div>
+                <div class="field">
+                  <label>রক্তের গ্রুপ *</label>
+                  <select id="reqGroup" required></select>
+                </div>
+                <div class="field">
+                  <label>কত ব্যাগ লাগবে *</label>
+                  <input type="number" id="reqBags" min="1" max="10" value="1" required />
+                </div>
+                <div class="field">
+                  <label>জেলা *</label>
+                  <select id="reqDistrict" required></select>
+                </div>
+                <div class="field">
+                  <label>কখন লাগবে *</label>
+                  <input type="text" id="reqWhen" required placeholder="যেমন: আজ রাত ৮টার মধ্যে" />
+                </div>
+                <div class="field full">
+                  <label>হাসপাতালের নাম ও ঠিকানা *</label>
+                  <input type="text" id="reqHospital" required placeholder="যেমন: ঢাকা মেডিকেল কলেজ, ওয়ার্ড ১০২" />
+                </div>
+                <div class="field full">
+                  <label>যোগাযোগের মোবাইল নম্বর *</label>
+                  <input type="tel" id="reqPhone" required pattern="01[3-9][0-9]{8}" placeholder="017XXXXXXXX" />
+                </div>
+                <button type="submit" class="btn btn-primary full">🚨 অনুরোধ প্রকাশ করুন</button>
+              </form>
+            </div>
+            <div class="ad-box" data-ad-slot="rect"></div>
+            <div class="ad-box" data-ad-slot="sky300"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/donors-data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+
+    renderChrome('emergency');
+    document.getElementById('reqGroup').innerHTML = groupOptionsHtml('', false);
+    document.getElementById('reqDistrict').innerHTML = districtOptionsHtml();
+
+    function renderReqs() {
+      const reqs = getRequests();
+      document.getElementById('reqCountTitle').textContent = `চলমান জরুরি অনুরোধসমূহ (${reqs.length})`;
+      let html = '';
+      reqs.forEach((r, i) => {
+        html += renderRequestCard(r);
+        if (i === 1) {
+          html += `<div class="ad-box" data-ad-slot="rect"></div>`;
+        }
+      });
+      const listEl = document.getElementById('emergencyReqsList');
+      listEl.innerHTML = html;
+      renderAllAds(listEl);
+    }
+
+    function submitBloodRequest(e) {
+      e.preventDefault();
+      const dist = document.getElementById('reqDistrict').value;
+      const newReq = {
+        id: Date.now(),
+        patient: document.getElementById('reqPatient').value.trim(),
+        group: document.getElementById('reqGroup').value,
+        bags: document.getElementById('reqBags').value,
+        district: dist,
+        districtBn: (window.DISTRICTS_64 && window.DISTRICTS_64[dist]) || dist,
+        when: document.getElementById('reqWhen').value.trim(),
+        hospital: document.getElementById('reqHospital').value.trim(),
+        phone: document.getElementById('reqPhone').value.trim(),
+        createdAt: 'এইমাত্র'
+      };
+      const reqs = getRequests();
+      reqs.unshift(newReq);
+      saveRequests(reqs);
+      e.target.reset();
+      showToast('জরুরি রক্তের অনুরোধ সফলভাবে প্রকাশিত হয়েছে!');
+      renderReqs();
+    }
+
+    renderReqs();
+
+  </script>
+</body>
+</html>

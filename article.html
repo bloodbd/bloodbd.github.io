@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="রক্তদান ও স্বাস্থ্য সচেতনতা বিষয়ক বিস্তারিত বাংলা আর্টিকেল।" />
+  <title>রক্তদান সচেতনতা আর্টিকেল - Blood BD</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c81e1e'/%3E%3Cpath d='M32 12C32 12 17 29.5 17 40a15 15 0 0 0 30 0C47 29.5 32 12 32 12z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main>
+
+    <section class="section">
+      <div class="container">
+        <div style="margin-bottom:12px;">
+          <a href="blog.html" class="btn btn-outline btn-sm">← সব আর্টিকেলে ফিরুন</a>
+        </div>
+        <div class="article-layout">
+          <article class="article-body" id="singleArticleRoot"></article>
+          <aside class="article-sidebar">
+            <div class="ad-box" data-ad-slot="rect"></div>
+            <div class="card">
+              <h3 style="font-size:16px;margin-bottom:10px;color:var(--primary);">🩸 জরুরি রক্ত প্রয়োজন?</h3>
+              <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px;">৬৪ জেলার ৫,২০০+ রক্তদাতার সরাসরি ফোন নম্বর খুঁজুন।</p>
+              <a href="search.html" class="btn btn-primary btn-sm" style="width:100%;">রক্তদাতা খুঁজুন</a>
+            </div>
+            <div class="ad-box" data-ad-slot="sky600"></div>
+            <div class="ad-box" data-ad-slot="sky300"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/blog-data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+
+    renderChrome('blog');
+    const idParam = new URLSearchParams(window.location.search).get('id') || '1';
+    const idx = window.BLOG_ARTICLES.findIndex(x => String(x.id) === String(idParam));
+    const art = idx >= 0 ? window.BLOG_ARTICLES[idx] : window.BLOG_ARTICLES[0];
+    const realIdx = idx >= 0 ? idx : 0;
+    const prev = realIdx > 0 ? window.BLOG_ARTICLES[realIdx - 1] : null;
+    const next = realIdx < window.BLOG_ARTICLES.length - 1 ? window.BLOG_ARTICLES[realIdx + 1] : null;
+
+    document.title = `${art.title} | Blood BD`;
+
+    // Place 4 distinct ads between the 5 parts of every article!
+    const partAds = ['rect', 'native', 'midbanner', 'rect'];
+    let sectionsHtml = '';
+    art.sections.forEach((s, sIdx) => {
+      sectionsHtml += `
+        <h2>${escapeHtml(s.h)}</h2>
+        <p>${escapeHtml(s.p)}</p>
+      `;
+      if (sIdx < partAds.length) {
+        sectionsHtml += `<div class="ad-box" data-ad-slot="${partAds[sIdx]}"></div>`;
+      }
+    });
+
+    const shareUrl = encodeURIComponent(window.location.href);
+    const shareText = encodeURIComponent(art.title);
+
+    const root = document.getElementById('singleArticleRoot');
+    root.innerHTML = `
+      <span class="blog-cat">${escapeHtml(art.cat)} • ${escapeHtml(art.time)}</span>
+      <h1>${escapeHtml(art.title)}</h1>
+      <p style="font-weight:600;color:#475569;border-bottom:1px solid var(--border);padding-bottom:14px;">${escapeHtml(art.summary)}</p>
+
+      ${sectionsHtml}
+
+      <div style="border-top:1px solid var(--border);margin-top:20px;padding-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div style="display:flex;gap:8px;">
+          <a href="https://wa.me/?text=${shareText}%20${shareUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">WhatsApp শেয়ার</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}" target="_blank" rel="noopener" class="btn btn-fb btn-sm">Facebook শেয়ার</a>
+        </div>
+        <a href="register.html" class="btn btn-primary btn-sm">🩸 রক্তদাতা হিসেবে যুক্ত হোন</a>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap;">
+        ${prev ? `<a href="article.html?id=${prev.id}" class="btn btn-outline btn-sm">← পূর্ববর্তী: ${escapeHtml(prev.title.slice(0, 30))}...</a>` : '<span></span>'}
+        ${next ? `<a href="article.html?id=${next.id}" class="btn btn-outline btn-sm">পরবর্তী: ${escapeHtml(next.title.slice(0, 30))}... →</a>` : '<span></span>'}
+      </div>
+    `;
+    renderAllAds(document);
+
+  </script>
+</body>
+</html>

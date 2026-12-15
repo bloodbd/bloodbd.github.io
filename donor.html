@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="নিবন্ধিত রক্তদাতার বিস্তারিত তথ্য, রক্তের গ্রুপ ও সরাসরি যোগাযোগের নম্বর।" />
+  <title>রক্তদাতার প্রোফাইল - Blood BD</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c81e1e'/%3E%3Cpath d='M32 12C32 12 17 29.5 17 40a15 15 0 0 0 30 0C47 29.5 32 12 32 12z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main>
+
+    <section class="section">
+      <div class="container" id="donorDetailContainer"></div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/donors-data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+
+    renderChrome('search');
+    const id = new URLSearchParams(window.location.search).get('id');
+    const all = getAllDonors();
+    const d = all.find(x => String(x.id) === String(id)) || all[0];
+    const box = document.getElementById('donorDetailContainer');
+
+    if (!d) {
+      box.innerHTML = `<div class="card"><h2>রক্তদাতা খুঁজে পাওয়া যায়নি</h2><a href="search.html" class="btn btn-primary" style="margin-top:12px;">তালিকায় ফিরে যান</a></div>`;
+    } else {
+      document.title = `${d.name} (${d.group}) - ${d.districtBn} রক্তদাতা | Blood BD`;
+      const shareUrl = encodeURIComponent(window.location.href);
+      const waMsg = encodeURIComponent(`আসসালামু আলাইকুম ${d.name}, Blood BD ওয়েবসাইট থেকে আপনার তথ্য পেলাম। আমাদের জরুরিভাবে ${d.group} রক্তের প্রয়োজন। আপনি কি সাহায্য করতে পারবেন?`);
+      const related = all.filter(x => x.id !== d.id && x.group === d.group && x.district === d.district).slice(0, 6);
+
+      box.innerHTML = `
+        <a href="search.html" class="btn btn-outline btn-sm" style="margin-bottom:14px;">← সকল রক্তদাতা তালিকায় ফিরুন</a>
+        <div class="card" style="max-width:740px;margin:0 auto 20px;padding:22px;">
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px;">
+            <div class="blood-badge" style="width:72px;height:72px;font-size:24px;">${escapeHtml(d.group)}</div>
+            <div>
+              <span class="status-tag ${d.available ? 'status-avail' : 'status-busy'}">${d.available ? '✔ রক্তদানে প্রস্তুত (Available)' : '⏳ সাময়িক বিরতিতে'}</span>
+              <h1 style="font-size:24px;margin-top:4px;">${escapeHtml(d.name)}</h1>
+              <p style="color:var(--muted);">নিবন্ধিত স্বেচ্ছাসেবী রক্তদাতা • আইডি #${d.id}</p>
+            </div>
+          </div>
+
+          <div class="ad-box" data-ad-slot="rect"></div>
+
+          <div class="table-wrap" style="margin-bottom:18px;">
+            <table>
+              <tr><th>রক্তের গ্রুপ</th><td><strong style="color:var(--primary);font-size:17px;">${escapeHtml(d.group)}</strong></td></tr>
+              <tr><th>মোবাইল নম্বর</th><td><strong>${escapeHtml(d.phone)}</strong></td></tr>
+              <tr><th>জেলা</th><td>${escapeHtml(d.districtBn)} (${escapeHtml(d.district)})</td></tr>
+              <tr><th>এলাকা / উপজেলা</th><td>${escapeHtml(d.area || d.district)}</td></tr>
+              ${d.address ? `<tr><th>বিস্তারিত ঠিকানা</th><td>${escapeHtml(d.address)}</td></tr>` : ''}
+              ${d.lastDonate ? `<tr><th>সর্বশেষ রক্তদান</th><td>${escapeHtml(d.lastDonate)}</td></tr>` : ''}
+            </table>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="tel:${escapeHtml(d.phone)}" class="btn btn-primary">📞 সরাসরি কল করুন (${escapeHtml(d.phone)})</a>
+            <a href="https://wa.me/88${escapeHtml(d.phone)}?text=${waMsg}" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp মেসেজ</a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}" target="_blank" rel="noopener" class="btn btn-fb">শেয়ার করুন</a>
+          </div>
+        </div>
+
+        <div class="ad-box" data-ad-slot="native"></div>
+
+        ${related.length > 0 ? `
+          <h3 class="section-title" style="margin-bottom:14px;">${escapeHtml(d.districtBn)} জেলার আরও ${escapeHtml(d.group)} রক্তদাতা</h3>
+          <div class="donor-grid">${related.map(renderDonorCard).join('')}</div>
+        ` : ''}
+
+        <div class="ad-box" data-ad-slot="rect"></div>
+      `;
+      renderAllAds(box);
+    }
+
+  </script>
+</body>
+</html>

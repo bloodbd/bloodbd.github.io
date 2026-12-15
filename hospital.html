@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="হাসপাতালের সকল চিকিৎসা সেবা, নিজস্ব ব্লাড ব্যাংক ও জরুরি অ্যাম্বুলেন্স তথ্য।" />
+  <title>হাসপাতাল ও ব্লাড ব্যাংক বিস্তারিত - Blood BD</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c81e1e'/%3E%3Cpath d='M32 12C32 12 17 29.5 17 40a15 15 0 0 0 30 0C47 29.5 32 12 32 12z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main>
+
+    <section class="section">
+      <div class="container" id="hospitalDetailBox"></div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/donors-data.js"></script>
+  <script src="assets/hospitals-data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+
+    renderChrome('hospitals');
+    const id = new URLSearchParams(window.location.search).get('id');
+    const h = window.HOSPITALS.find(x => String(x.id) === String(id)) || window.HOSPITALS[0];
+    const box = document.getElementById('hospitalDetailBox');
+
+    if (!h) {
+      box.innerHTML = `<div class="card"><h2>প্রতিষ্ঠানটি খুঁজে পাওয়া যায়নি</h2><a href="hospitals.html" class="btn btn-primary" style="margin-top:12px;">ফিরে যান</a></div>`;
+    } else {
+      document.title = `${h.name} - সেবাসমূহ, ঠিকানা ও জরুরি নম্বর | Blood BD`;
+      const callNum = h.emergencyPhone || h.phone;
+      const shareText = encodeURIComponent(`🏥 ${h.name}
+ধরন: ${h.category}
+ঠিকানা: ${h.area}, ${h.districtBn}
+ফোন: ${h.phone}
+সেবাসমূহ: ${h.services.join(', ')}`);
+      const districtDonors = getAllDonors().filter(d => d.district === h.district).slice(0, 6);
+      const otherHospitals = window.HOSPITALS.filter(x => x.id !== h.id && (x.district === h.district || x.division === h.division)).slice(0, 3);
+
+      box.innerHTML = `
+        <a href="hospitals.html" class="btn btn-outline btn-sm" style="margin-bottom:14px;">← হাসপাতাল ও ব্লাড ব্যাংক তালিকায় ফিরুন</a>
+        <div class="card" style="max-width:820px;margin:0 auto 20px;padding:22px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <span class="blog-cat" style="margin-bottom:0;">${escapeHtml(h.category)}</span>
+            <span style="font-weight:700;color:var(--muted);">📍 ${escapeHtml(h.districtBn)} জেলা • ${escapeHtml(h.division)} বিভাগ</span>
+          </div>
+          <h1 style="font-size:24px;margin-bottom:10px;color:#0f172a;">${escapeHtml(h.name)}</h1>
+          <p style="color:#334155;margin-bottom:14px;">${escapeHtml(h.details)}</p>
+
+          <div class="ad-box" data-ad-slot="rect"></div>
+
+          <div class="table-wrap" style="margin-bottom:18px;">
+            <table>
+              <tr><th style="width:190px;">পূর্ণ ঠিকানা</th><td>${escapeHtml(h.area)}, ${escapeHtml(h.districtBn)} (${escapeHtml(h.district)})</td></tr>
+              <tr><th>সাধারণ ফোন নম্বর</th><td><strong>${escapeHtml(h.phone)}</strong></td></tr>
+              <tr><th>জরুরি হটলাইন / ডেস্ক</th><td><strong style="color:var(--primary);">${escapeHtml(callNum)}</strong></td></tr>
+              <tr><th>নিজস্ব ব্লাড ব্যাংক</th><td>${h.hasBloodBank ? '<span class="status-tag status-avail">✔ হ্যাঁ, ব্লাড ব্যাংক / রক্ত পরিসঞ্চালন সুবিধা আছে</span>' : '<span class="status-tag status-busy">নিজস্ব ব্লাড ব্যাংক নেই (নিচ থেকে ডোনার খুঁজুন)</span>'}</td></tr>
+              <tr><th>২৪/৭ অ্যাম্বুলেন্স সেবা</th><td>${h.hasAmbulance ? '<span class="status-tag status-avail">✔ হ্যাঁ, ২৪/৭ অ্যাম্বুলেন্স সুবিধা আছে</span>' : '<span class="status-tag status-busy">আলাদা অ্যাম্বুলেন্স নেই (৯৯৯ কল করুন)</span>'}</td></tr>
+            </table>
+          </div>
+
+          <h3 style="font-size:17px;margin-bottom:10px;color:#0f172a;">🩺 এই প্রতিষ্ঠানে যেসব চিকিৎসা ও জরুরি সেবা পাওয়া যায়:</h3>
+          <div class="facility-row" style="margin-bottom:20px;">
+            ${h.services.map(s => `<span class="fac-badge fac-srv" style="font-size:13px;padding:5px 11px;">✔ ${escapeHtml(s)}</span>`).join('')}
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="tel:${escapeHtml(callNum.replace(/[^0-9+]/g, ''))}" class="btn btn-primary">📞 জরুরি কল করুন (${escapeHtml(callNum)})</a>
+            ${h.phone !== callNum ? `<a href="tel:${escapeHtml(h.phone.replace(/[^0-9+]/g, ''))}" class="btn btn-blue">📞 রিসিপশন (${escapeHtml(h.phone)})</a>` : ''}
+            <a href="https://wa.me/?text=${shareText}" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 তথ্য শেয়ার করুন</a>
+          </div>
+        </div>
+
+        <div class="ad-box" data-ad-slot="native"></div>
+
+        ${districtDonors.length > 0 ? `
+          <div style="margin-bottom:24px;">
+            <div class="section-head">
+              <h3 class="section-title">🩸 ${escapeHtml(h.districtBn)} জেলার সক্রিয় রক্তদাতাবৃন্দ</h3>
+              <a href="search.html?district=${encodeURIComponent(h.district)}" class="btn btn-outline btn-sm">এই জেলার সব ডোনার দেখুন →</a>
+            </div>
+            <div class="donor-grid">${districtDonors.map(renderDonorCard).join('')}</div>
+          </div>
+        ` : ''}
+
+        <div class="ad-box" data-ad-slot="midbanner"></div>
+
+        ${otherHospitals.length > 0 ? `
+          <div>
+            <h3 class="section-title" style="margin-bottom:14px;">🏥 কাছাকাছি আরও হাসপাতাল ও জরুরি সেবা</h3>
+            <div class="donor-grid">${otherHospitals.map(renderHospitalCard).join('')}</div>
+          </div>
+        ` : ''}
+      `;
+      renderAllAds(box);
+    }
+
+  </script>
+</body>
+</html>

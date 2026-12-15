@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="বাংলাদেশের ৬৪ জেলার সকল সরকারি ও বেসরকারি হাসপাতাল, ব্লাড ব্যাংক ও ২৪/৭ অ্যাম্বুলেন্স সার্ভিসের পূর্ণাঙ্গ তালিকা ও সেবার বিবরণ।" />
+  <title>বাংলাদেশের সকল হাসপাতাল, ব্লাড ব্যাংক ও অ্যাম্বুলেন্স সার্ভিস - Blood BD</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c81e1e'/%3E%3Cpath d='M32 12C32 12 17 29.5 17 40a15 15 0 0 0 30 0C47 29.5 32 12 32 12z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h1 class="section-title">🏥 বাংলাদেশের ৬৪ জেলার হাসপাতাল, ব্লাড ব্যাংক ও অ্যাম্বুলেন্স</h1>
+          <span id="hospCount" style="font-weight:700;color:var(--primary);"></span>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div class="hosp-search-grid">
+            <div class="field">
+              <label>বিভাগ (৮ বিভাগ)</label>
+              <select id="hDiv" onchange="runHospFilter(1)"></select>
+            </div>
+            <div class="field">
+              <label>জেলা (৬৪ জেলা)</label>
+              <select id="hDist" onchange="runHospFilter(1)"></select>
+            </div>
+            <div class="field">
+              <label>প্রতিষ্ঠানের ধরন</label>
+              <select id="hCat" onchange="runHospFilter(1)"></select>
+            </div>
+            <div class="field">
+              <label>কোন সেবা প্রয়োজন?</label>
+              <select id="hSrv" onchange="runHospFilter(1)"></select>
+            </div>
+            <div class="field">
+              <label>হাসপাতাল বা এলাকার নাম</label>
+              <input type="text" id="hQuery" placeholder="যেমন: হৃদরোগ, কোয়ান্টাম, মিরপুর..." onkeyup="if(event.key==='Enter') runHospFilter(1)" />
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;">
+            <div class="bg-pills" id="hospCatPills" style="margin-top:0;"></div>
+            <button class="btn btn-outline btn-sm" onclick="resetHosp()">ফিল্টার রিসেট</button>
+          </div>
+        </div>
+
+        <div class="ad-box" data-ad-slot="midbanner"></div>
+        <div id="hospResultsArea"></div>
+        <div class="ad-box" data-ad-slot="rect"></div>
+      </div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/donors-data.js"></script>
+  <script src="assets/hospitals-data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+
+    renderChrome('hospitals');
+    const params = new URLSearchParams(window.location.search);
+    const categories = ['সরকারি মেডিকেল কলেজ', 'বিশেষায়িত হাসপাতাল', 'বেসরকারি হাসপাতাল', 'জেলা সদর হাসপাতাল', 'ব্লাড ব্যাংক', 'অ্যাম্বুলেন্স সার্ভিস'];
+    const serviceFilters = [
+      { val: '', label: 'সকল চিকিৎসা ও জরুরি সেবা' },
+      { val: 'blood_bank', label: '🩸 নিজস্ব ব্লাড ব্যাংক আছে' },
+      { val: 'ambulance', label: '🚑 ২৪/৭ অ্যাম্বুলেন্স সুবিধা আছে' },
+      { val: 'আইসিইউ', label: 'আইসিইউ (ICU)' },
+      { val: 'সিসিইউ', label: 'সিসিইউ / হৃদরোগ (CCU)' },
+      { val: 'এনআইসিইউ', label: 'নবজাতক ও শিশু (NICU)' },
+      { val: 'ডায়ালাইসিস', label: 'কিডনি ও ডায়ালাইসিস' },
+      { val: 'ক্যান্সার', label: 'ক্যান্সার চিকিৎসা' },
+      { val: 'বার্ন', label: 'বার্ন ও প্লাস্টিক সার্জারি' },
+      { val: 'নিউরো', label: 'নিউরোলজি / স্ট্রোক' }
+    ];
+
+    document.getElementById('hDiv').innerHTML = `<option value="">সকল বিভাগ</option>` + window.DIVISIONS_8.map(dv => `<option value="${dv}">${dv} বিভাগ</option>`).join('');
+    document.getElementById('hDist').innerHTML = districtOptionsHtml(params.get('district') || '');
+    const initCat = params.get('category') || '';
+    document.getElementById('hCat').innerHTML = `<option value="">সকল ধরন</option>` + categories.map(c => `<option value="${c}" ${initCat === c ? 'selected' : ''}>${c}</option>`).join('');
+    document.getElementById('hSrv').innerHTML = serviceFilters.map(sf => `<option value="${sf.val}">${sf.label}</option>`).join('');
+
+    function setCat(c) {
+      document.getElementById('hCat').value = c;
+      runHospFilter(1);
+    }
+
+    function resetHosp() {
+      document.getElementById('hDiv').value = '';
+      document.getElementById('hDist').value = '';
+      document.getElementById('hCat').value = '';
+      document.getElementById('hSrv').value = '';
+      document.getElementById('hQuery').value = '';
+      runHospFilter(1);
+    }
+
+    function runHospFilter(page = 1) {
+      const div = document.getElementById('hDiv').value;
+      const dist = document.getElementById('hDist').value;
+      const cat = document.getElementById('hCat').value;
+      const srv = document.getElementById('hSrv').value;
+      const q = document.getElementById('hQuery').value.trim().toLowerCase();
+
+      document.getElementById('hospCatPills').innerHTML =
+        `<button class="bg-pill ${cat === '' ? 'active' : ''}" onclick="setCat('')">সব</button>` +
+        categories.map(c => `<button class="bg-pill ${cat === c ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`).join('');
+
+      const filtered = window.HOSPITALS.filter(h => {
+        if (div && h.division !== div) return false;
+        if (dist && h.district !== dist) return false;
+        if (cat && h.category !== cat) return false;
+        if (srv) {
+          if (srv === 'blood_bank' && !h.hasBloodBank) return false;
+          else if (srv === 'ambulance' && !h.hasAmbulance) return false;
+          else if (srv !== 'blood_bank' && srv !== 'ambulance') {
+            if (!h.services.join(' ').toLowerCase().includes(srv.toLowerCase())) return false;
+          }
+        }
+        if (q) {
+          const hay = `${h.name} ${h.category} ${h.division} ${h.district} ${h.districtBn} ${h.area} ${h.services.join(' ')} ${h.details}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('hospCount').textContent = `মোট তালিকাভুক্ত: ${filtered.length.toLocaleString('bn-BD')} টি প্রতিষ্ঠান`;
+
+      const perPage = 15;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (page > totalPages) page = totalPages;
+      const pageItems = filtered.slice((page - 1) * perPage, page * perPage);
+
+      const area = document.getElementById('hospResultsArea');
+      if (pageItems.length === 0) {
+        area.innerHTML = `<div class="card" style="text-align:center;padding:30px;"><h3>এই ফিল্টারে কোনো প্রতিষ্ঠান পাওয়া যায়নি</h3><button class="btn btn-primary" style="margin-top:12px;" onclick="resetHosp()">সব তালিকা দেখুন</button></div>`;
+        return;
+      }
+
+      let gridHtml = '';
+      pageItems.forEach((h, idx) => {
+        gridHtml += renderHospitalCard(h);
+        if (idx === 5) {
+          gridHtml += `<div class="ad-grid-span"><div class="ad-box" data-ad-slot="rect"></div></div>`;
+        } else if (idx === 11) {
+          gridHtml += `<div class="ad-grid-span"><div class="ad-box" data-ad-slot="native"></div></div>`;
+        }
+      });
+
+      let pagHtml = '';
+      if (totalPages > 1) {
+        pagHtml += `<button class="page-btn" ${page === 1 ? 'disabled' : ''} onclick="goHospPage(${page - 1})">← পূর্ববর্তী</button>`;
+        for (let p = 1; p <= totalPages; p++) {
+          pagHtml += `<button class="page-btn ${p === page ? 'active' : ''}" onclick="goHospPage(${p})">${p}</button>`;
+        }
+        pagHtml += `<button class="page-btn" ${page === totalPages ? 'disabled' : ''} onclick="goHospPage(${page + 1})">পরবর্তী →</button>`;
+      }
+
+      area.innerHTML = `
+        <div class="donor-grid">${gridHtml}</div>
+        <div class="pagination">${pagHtml}</div>
+      `;
+      renderAllAds(area);
+    }
+
+    function goHospPage(p) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      runHospFilter(p);
+    }
+
+    runHospFilter(1);
+
+  </script>
+</body>
+</html>

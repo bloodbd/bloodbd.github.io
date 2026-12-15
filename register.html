@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Blood BD-তে স্বেচ্ছাসেবী রক্তদাতা হিসেবে নিবন্ধন করুন এবং মুমূর্ষু রোগীদের জীবন বাঁচাতে এগিয়ে আসুন।" />
+  <title>নতুন রক্তদাতা রেজিস্ট্রেশন - Blood BD</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c81e1e'/%3E%3Cpath d='M32 12C32 12 17 29.5 17 40a15 15 0 0 0 30 0C47 29.5 32 12 32 12z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main>
+
+    <section class="section">
+      <div class="container">
+        <h1 class="section-title" style="margin-bottom:18px;">🩸 স্বেচ্ছাসেবী রক্তদাতা হিসেবে নিবন্ধন করুন</h1>
+        <div class="two-col">
+          <div class="card">
+            <form onsubmit="submitDonorRegistration(event)" class="form-grid">
+              <div class="field full">
+                <label>আপনার পূর্ণ নাম *</label>
+                <input type="text" id="regName" required placeholder="যেমন: তানভীর হাসান" />
+              </div>
+              <div class="field">
+                <label>মোবাইল নম্বর (১১ ডিজিট) *</label>
+                <input type="tel" id="regPhone" required pattern="01[3-9][0-9]{8}" placeholder="017XXXXXXXX" />
+              </div>
+              <div class="field">
+                <label>রক্তের গ্রুপ *</label>
+                <select id="regGroup" required></select>
+              </div>
+              <div class="field">
+                <label>জেলা *</label>
+                <select id="regDistrict" required></select>
+              </div>
+              <div class="field">
+                <label>উপজেলা / এলাকা *</label>
+                <input type="text" id="regArea" required placeholder="যেমন: ধানমন্ডি / সদর" />
+              </div>
+              <div class="field">
+                <label>জন্মতারিখ (অবশ্যই ১৮+ হতে হবে) *</label>
+                <input type="date" id="regDob" required />
+              </div>
+              <div class="field">
+                <label>সর্বশেষ রক্তদানের তারিখ (ঐচ্ছিক)</label>
+                <input type="date" id="regLastDonate" />
+              </div>
+              <div class="field full">
+                <label>বিস্তারিত ঠিকানা (ঐচ্ছিক)</label>
+                <input type="text" id="regAddress" placeholder="বাসা/রোড নম্বর বা পরিচিত স্থান" />
+              </div>
+              <button type="submit" class="btn btn-primary full">🩸 ডোনার হিসেবে নিবন্ধন সম্পন্ন করুন</button>
+            </form>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="card" style="background:var(--primary-light);border-color:#fecaca;">
+              <h3 style="color:var(--primary);margin-bottom:10px;">রক্তদাতা হওয়ার নিয়ম ও সুবিধা</h3>
+              <ul style="margin-left:18px;color:#334155;font-size:14.5px;">
+                <li style="margin-bottom:8px;">১৮ থেকে ৬০ বছর বয়সী এবং কমপক্ষে ৪৫ কেজি ওজনের যেকোনো সুস্থ মানুষ রক্তদান করতে পারবেন।</li>
+                <li style="margin-bottom:8px;">নিবন্ধন করার সাথে সাথেই আপনার প্রোফাইল ডোনার তালিকায় যুক্ত হয়ে যাবে।</li>
+                <li style="margin-bottom:8px;">আপনার এলাকার মুমূর্ষু রোগীরা সরাসরি ফোন বা হোয়াটসঅ্যাপে আপনার সাথে যোগাযোগ করতে পারবেন।</li>
+                <li>প্রতি ১২০ দিন (৪ মাস) পরপর রক্তদান সম্পূর্ণ নিরাপদ ও স্বাস্থ্যসম্মত।</li>
+              </ul>
+            </div>
+            <div class="ad-box" data-ad-slot="rect"></div>
+          </div>
+        </div>
+        <div class="ad-box" data-ad-slot="native"></div>
+      </div>
+    </section>
+
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/donors-data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+
+    renderChrome('register');
+    document.getElementById('regGroup').innerHTML = groupOptionsHtml('', false);
+    document.getElementById('regDistrict').innerHTML = districtOptionsHtml();
+
+    function submitDonorRegistration(e) {
+      e.preventDefault();
+      const dob = new Date(document.getElementById('regDob').value);
+      const age = (Date.now() - dob.getTime()) / (1000 * 60 * 60 * 24 * 365.25);
+      if (age < 18) {
+        showToast('দুঃখিত, রক্তদাতা হতে হলে বয়স কমপক্ষে ১৮ বছর হতে হবে।');
+        return;
+      }
+      const phone = document.getElementById('regPhone').value.trim();
+      const all = getAllDonors();
+      if (all.some(d => d.phone === phone)) {
+        showToast('এই মোবাইল নম্বরটি ইতিমধ্যে নিবন্ধিত আছে!');
+        return;
+      }
+      const dist = document.getElementById('regDistrict').value;
+      const lastDonate = document.getElementById('regLastDonate').value;
+      let isAvail = true;
+      if (lastDonate) {
+        const diffDays = (Date.now() - new Date(lastDonate).getTime()) / (1000 * 60 * 60 * 24);
+        if (diffDays < 120) isAvail = false;
+      }
+
+      const donorObj = {
+        id: Date.now(),
+        name: document.getElementById('regName').value.trim(),
+        phone: phone,
+        group: document.getElementById('regGroup').value,
+        district: dist,
+        districtBn: (window.DISTRICTS_64 && window.DISTRICTS_64[dist]) || dist,
+        area: document.getElementById('regArea').value.trim(),
+        address: document.getElementById('regAddress').value.trim(),
+        lastDonate: lastDonate,
+        available: isAvail
+      };
+
+      const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_DONORS) || '[]');
+      custom.unshift(donorObj);
+      localStorage.setItem(STORAGE_KEYS.CUSTOM_DONORS, JSON.stringify(custom));
+      showToast('অভিনন্দন! আপনার ডোনার প্রোফাইল সফলভাবে যুক্ত হয়েছে।');
+      setTimeout(() => {
+        window.location.href = `donor.html?id=${donorObj.id}`;
+      }, 700);
+    }
+
+  </script>
+</body>
+</html>
