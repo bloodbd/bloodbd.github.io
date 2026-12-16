@@ -92,6 +92,7 @@ function mountNativeAd(el) {
 }
 
 function renderAllAds(rootEl = document) {
+  if (window.NO_ADS_PAGE) return;
   const slots = rootEl.querySelectorAll('[data-ad-slot]');
   slots.forEach(el => {
     if (el.dataset.adLoaded === '1') return;
@@ -111,6 +112,7 @@ function renderAllAds(rootEl = document) {
 }
 
 function initMonetagScripts() {
+  if (window.NO_ADS_PAGE) return;
   if (window._MONETAG_LOADED) return;
   window._MONETAG_LOADED = true;
 
@@ -121,13 +123,7 @@ function initMonetagScripts() {
   sPush.async = true;
   document.head.appendChild(sPush);
 
-  // 2. Monetag In-Page Push
-  (function(s){
-    s.dataset.zone = '12496658';
-    s.src = 'https://nap5k.com/tag.min.js';
-  })([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
-
-  // 3. Monetag Vignette Banner
+  // 2. Monetag Vignette Banner
   (function(s){
     s.dataset.zone = '12496680';
     s.src = 'https://n6wxm.com/vignette.min.js';
@@ -159,6 +155,11 @@ function toggleMobileMenu() {
 }
 
 function renderChrome(activePage) {
+  const isAdminPage = activePage === 'admin' || window.location.pathname.toLowerCase().endsWith('admin.html');
+  if (isAdminPage) {
+    window.NO_ADS_PAGE = true;
+  }
+
   const headerEl = document.getElementById('site-header');
   if (headerEl) {
     headerEl.innerHTML = `
@@ -179,16 +180,18 @@ function renderChrome(activePage) {
           </nav>
         </div>
       </header>
-      <div class="side-rail side-rail-left"><div class="ad-box" data-ad-slot="rail600"></div></div>
-      <div class="side-rail side-rail-right"><div class="ad-box" data-ad-slot="rail300"></div></div>
-      <div class="container"><div class="ad-box" data-ad-slot="leaderboard"></div></div>
+      ${isAdminPage ? '' : `
+        <div class="side-rail side-rail-left"><div class="ad-box" data-ad-slot="rail600"></div></div>
+        <div class="side-rail side-rail-right"><div class="ad-box" data-ad-slot="rail300"></div></div>
+        <div class="container"><div class="ad-box" data-ad-slot="leaderboard"></div></div>
+      `}
     `;
   }
 
   const footerEl = document.getElementById('site-footer');
   if (footerEl) {
     footerEl.innerHTML = `
-      <div class="container"><div class="ad-box" data-ad-slot="leaderboard"></div></div>
+      ${isAdminPage ? '' : `<div class="container"><div class="ad-box" data-ad-slot="leaderboard"></div></div>`}
       <footer>
         <div class="container">
           <div class="footer-grid">
