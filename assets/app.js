@@ -116,14 +116,7 @@ function initMonetagScripts() {
   if (window._MONETAG_LOADED) return;
   window._MONETAG_LOADED = true;
 
-  // 1. Monetag Push Notifications
-  const sPush = document.createElement('script');
-  sPush.src = 'https://5gvci.com/act/files/tag.min.js?z=12496603';
-  sPush.setAttribute('data-cfasync', 'false');
-  sPush.async = true;
-  document.head.appendChild(sPush);
-
-  // 2. Monetag Vignette Banner
+  // Monetag Vignette Banner only (Push & In-Page Push disabled)
   (function(s){
     s.dataset.zone = '12496680';
     s.src = 'https://n6wxm.com/vignette.min.js';
