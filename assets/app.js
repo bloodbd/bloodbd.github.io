@@ -6,7 +6,13 @@ window.STORAGE_KEYS = {
   OVERRIDES: 'bloodbd_donor_overrides_v1',
   DELETED_IDS: 'bloodbd_deleted_ids_v1',
   REQUESTS: 'bloodbd_requests_v1',
-  ADMIN_PASS: 'bloodbd_admin_pass_v1'
+  ADMIN_PASS: 'bloodbd_admin_pass_v1',
+  CUSTOM_ADMINS: 'bloodbd_custom_admins_v1',
+  ADMIN_OVERRIDES: 'bloodbd_admin_overrides_v1',
+  DELETED_ADMIN_IDS: 'bloodbd_deleted_admin_ids_v1',
+  CUSTOM_ARTICLES: 'bloodbd_custom_articles_v1',
+  ARTICLE_OVERRIDES: 'bloodbd_article_overrides_v1',
+  DELETED_ARTICLE_IDS: 'bloodbd_deleted_article_ids_v1'
 };
 
 window.DEFAULT_ADMIN_PASS = 'BloodBD#2026';
@@ -34,22 +40,11 @@ function pickUnitForSlot(slotType) {
     if (vw >= 500) return window.ADSTERRA_UNITS.b468x60;
     return window.ADSTERRA_UNITS.b320x50;
   }
-  if (slotType === 'rect') {
-    // 300x250 fits cleanly on 360px+ phones, tablets & desktops without clipping
-    return window.ADSTERRA_UNITS.b300x250;
-  }
-  if (slotType === 'sky600') {
-    return vw >= 1024 ? window.ADSTERRA_UNITS.b160x600 : null;
-  }
-  if (slotType === 'sky300') {
-    return vw >= 1024 ? window.ADSTERRA_UNITS.b160x300 : null;
-  }
-  if (slotType === 'rail600') {
-    return vw >= 1480 ? window.ADSTERRA_UNITS.b160x600 : null;
-  }
-  if (slotType === 'rail300') {
-    return vw >= 1480 ? window.ADSTERRA_UNITS.b160x300 : null;
-  }
+  if (slotType === 'rect') return window.ADSTERRA_UNITS.b300x250;
+  if (slotType === 'sky600') return vw >= 1024 ? window.ADSTERRA_UNITS.b160x600 : null;
+  if (slotType === 'sky300') return vw >= 1024 ? window.ADSTERRA_UNITS.b160x300 : null;
+  if (slotType === 'rail600') return vw >= 1480 ? window.ADSTERRA_UNITS.b160x600 : null;
+  if (slotType === 'rail300') return vw >= 1480 ? window.ADSTERRA_UNITS.b160x300 : null;
   return window.ADSTERRA_UNITS.b300x250;
 }
 
@@ -85,7 +80,6 @@ function mountNativeAd(el) {
     el.appendChild(sTag);
     el.appendChild(cDiv);
   } else {
-    // Fallback for any secondary native placeholder on the same page
     const unit = pickUnitForSlot('rect');
     if (unit) el.appendChild(buildAdIframe(unit));
   }
@@ -123,9 +117,28 @@ function initMonetagScripts() {
   })([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')));
 }
 
+// =========================================================
+// HELPERS & SAFE ESCAPING
+// =========================================================
 function escapeHtml(str) {
-  if (!str) return '';
+  if (str === null || str === undefined) return '';
   return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+}
+
+function sanitizeImageSrc(src) {
+  const s = String(src || '').trim();
+  if (!s) return 'assets/l3.jpg';
+  if (/^(https?:\/\/|assets\/|data:image\/(png|jpeg|jpg|webp|gif);base64,)/i.test(s)) return s;
+  return 'assets/l3.jpg';
+}
+
+function safeJsonParse(key, fallback) {
+  try {
+    const val = localStorage.getItem(key);
+    return val ? JSON.parse(val) : fallback;
+  } catch (e) {
+    return fallback;
+  }
 }
 
 function showToast(msg) {
@@ -147,6 +160,129 @@ function toggleMobileMenu() {
   if (nav) nav.classList.toggle('open');
 }
 
+function formatBn(n) {
+  return Number(n || 0).toLocaleString('bn-BD');
+}
+
+// =========================================================
+// DYNAMIC DONORS, ADMINS & ARTICLES STORES
+// =========================================================
+function getAllDonors() {
+  if (window._CACHED_DONORS) return window._CACHED_DONORS;
+  const overrides = safeJsonParse(STORAGE_KEYS.OVERRIDES, {});
+  const deleted = new Set(safeJsonParse(STORAGE_KEYS.DELETED_IDS, []));
+  const custom = safeJsonParse(STORAGE_KEYS.CUSTOM_DONORS, []);
+  const raw = window.EMBEDDED_DONORS || [];
+  const d64 = window.DISTRICTS_64 || {};
+
+  const base = [];
+  for (let i = 0; i < raw.length; i++) {
+    const r = raw[i];
+    if (deleted.has(r[0])) continue;
+    const ov = overrides[r[0]] || {};
+    const dist = ov.district || r[4];
+    base.push({
+      id: r[0],
+      name: ov.name || r[1],
+      group: ov.group || r[2],
+      phone: ov.phone || r[3],
+      district: dist,
+      districtBn: d64[dist] || r[5],
+      area: ov.area || r[6],
+      address: ov.address !== undefined ? ov.address : r[7],
+      available: ov.available !== undefined ? ov.available : (r[8] === 1),
+      lastDonate: ov.lastDonate || ''
+    });
+  }
+  const cleanCustom = custom.filter(d => !deleted.has(d.id)).map(d => {
+    const ov = overrides[d.id] || {};
+    return { ...d, ...ov };
+  });
+  window._CACHED_DONORS = [...cleanCustom, ...base];
+  return window._CACHED_DONORS;
+}
+
+function getAllAdmins() {
+  const baseRaw = Array.isArray(window.EMBEDDED_ADMINS) ? window.EMBEDDED_ADMINS : [
+    {
+      id: 1,
+      name: 'Blood BD প্রধান অ্যাডমিন',
+      role: 'প্রতিষ্ঠাতা ও প্রধান পরিচালক',
+      group: 'O+',
+      district: 'Dhaka',
+      districtBn: 'ঢাকা',
+      phone: '',
+      whatsapp: '',
+      email: '',
+      photo: 'assets/l3.jpg',
+      bio: 'লগইন করার পর এই প্রোফাইলটি এডিট করে আপনার আসল নাম, ছবি ও যোগাযোগের তথ্য যুক্ত করুন।'
+    }
+  ];
+  const overrides = safeJsonParse(STORAGE_KEYS.ADMIN_OVERRIDES, {});
+  const deleted = new Set(safeJsonParse(STORAGE_KEYS.DELETED_ADMIN_IDS, []));
+  const custom = safeJsonParse(STORAGE_KEYS.CUSTOM_ADMINS, []);
+
+  const mergedBase = baseRaw
+    .filter(a => !deleted.has(a.id))
+    .map(a => ({ ...a, ...(overrides[a.id] || {}) }));
+  const mergedCustom = custom
+    .filter(a => !deleted.has(a.id))
+    .map(a => ({ ...a, ...(overrides[a.id] || {}) }));
+
+  return [...mergedBase, ...mergedCustom];
+}
+
+function getAllArticles() {
+  const baseRaw = Array.isArray(window.BLOG_ARTICLES) ? window.BLOG_ARTICLES : [];
+  const overrides = safeJsonParse(STORAGE_KEYS.ARTICLE_OVERRIDES, {});
+  const deleted = new Set(safeJsonParse(STORAGE_KEYS.DELETED_ARTICLE_IDS, []));
+  const custom = safeJsonParse(STORAGE_KEYS.CUSTOM_ARTICLES, []);
+
+  const mergedCustom = custom
+    .filter(b => !deleted.has(b.id))
+    .map(b => ({ ...b, ...(overrides[b.id] || {}) }));
+  const mergedBase = baseRaw
+    .filter(b => !deleted.has(b.id))
+    .map(b => ({ ...b, ...(overrides[b.id] || {}) }));
+
+  return [...mergedCustom, ...mergedBase];
+}
+
+function updateDynamicCounts() {
+  const hasDonorData = Array.isArray(window.EMBEDDED_DONORS) || localStorage.getItem(STORAGE_KEYS.CUSTOM_DONORS);
+  if (hasDonorData) {
+    const donors = getAllDonors();
+    const total = donors.length;
+    const avail = donors.filter(d => d.available).length;
+    const totalStr = formatBn(total);
+    const availStr = formatBn(avail);
+
+    document.querySelectorAll('[data-donor-count]').forEach(el => {
+      el.textContent = totalStr;
+    });
+    document.querySelectorAll('[data-donor-avail]').forEach(el => {
+      el.textContent = availStr;
+    });
+    const heroTotal = document.getElementById('heroTotalDonors');
+    if (heroTotal) heroTotal.textContent = totalStr;
+    const statTotal = document.getElementById('statTotal');
+    if (statTotal) statTotal.textContent = totalStr;
+    const statAvail = document.getElementById('statAvail');
+    if (statAvail) statAvail.textContent = availStr;
+  }
+
+  const hasBlogData = Array.isArray(window.BLOG_ARTICLES) || localStorage.getItem(STORAGE_KEYS.CUSTOM_ARTICLES);
+  if (hasBlogData) {
+    const artTotalStr = formatBn(getAllArticles().length);
+    document.querySelectorAll('[data-article-count]').forEach(el => {
+      el.textContent = artTotalStr;
+    });
+  }
+}
+
+// =========================================================
+// HEADER & FOOTER CHROME (ADMIN IN TOP MENU ONLY, LOGOS)
+// =========================================================
 function renderChrome(activePage) {
   const isAdminPage = activePage === 'admin' || window.location.pathname.toLowerCase().endsWith('admin.html');
   if (isAdminPage) {
@@ -159,7 +295,7 @@ function renderChrome(activePage) {
       <header>
         <div class="container nav-wrap">
           <a href="index.html" class="brand">
-            <span class="brand-drop">🩸</span>
+            <img src="assets/l3.jpg" alt="Blood BD" class="brand-logo-img" />
             <span>Blood BD</span>
           </a>
           <button class="mobile-toggle" onclick="toggleMobileMenu()">☰ মেনু</button>
@@ -169,6 +305,7 @@ function renderChrome(activePage) {
             <a href="emergency.html" class="nav-btn ${activePage === 'emergency' ? 'active' : ''}">জরুরি অনুরোধ</a>
             <a href="hospitals.html" class="nav-btn ${activePage === 'hospitals' ? 'active' : ''}">হাসপাতাল ও ব্লাড ব্যাংক</a>
             <a href="blog.html" class="nav-btn ${activePage === 'blog' ? 'active' : ''}">ব্লগ</a>
+            <a href="admin.html" class="nav-btn ${activePage === 'admin' ? 'active' : ''}">অ্যাডমিন</a>
             <a href="register.html" class="nav-cta">+ ডোনার হোন</a>
           </nav>
         </div>
@@ -181,6 +318,7 @@ function renderChrome(activePage) {
     `;
   }
 
+  const donorCountText = (Array.isArray(window.EMBEDDED_DONORS)) ? formatBn(getAllDonors().length) : '';
   const footerEl = document.getElementById('site-footer');
   if (footerEl) {
     footerEl.innerHTML = `
@@ -189,25 +327,26 @@ function renderChrome(activePage) {
         <div class="container">
           <div class="footer-grid">
             <div>
-              <h4>🩸 Blood BD</h4>
-              <p style="font-size:14px;color:#94a3b8;">বাংলাদেশের ৬৪ জেলার স্বেচ্ছাসেবী রক্তদাতা, সকল সরকারি-বেসরকারি হাসপাতাল, ব্লাড ব্যাংক এবং ২৪/৭ জরুরি অ্যাম্বুলেন্স সেবার পূর্ণাঙ্গ ও দ্রুতগতির প্ল্যাটফর্ম।</p>
+              <a href="index.html" class="footer-brand">
+                <img src="assets/l1.jpg" alt="Blood BD Logo" class="footer-logo-img" />
+              </a>
+              <p style="font-size:14px;color:#94a3b8;margin-top:8px;">বাংলাদেশের ৬৪ জেলার স্বেচ্ছাসেবী রক্তদাতা, সকল সরকারি-বেসরকারি হাসপাতাল, ব্লাড ব্যাংক এবং ২৪/৭ জরুরি অ্যাম্বুলেন্স সেবার পূর্ণাঙ্গ ও দ্রুতগতির প্ল্যাটফর্ম।</p>
             </div>
             <div>
               <h4>জরুরি ডিরেক্টরি</h4>
               <ul class="footer-links">
-                <li><a href="search.html">রক্তদাতা অনুসন্ধান (৫,২০০+)</a></li>
+                <li><a href="search.html">রক্তদাতা অনুসন্ধান${donorCountText ? ` (<span data-donor-count>${donorCountText}</span>)` : ''}</a></li>
                 <li><a href="hospitals.html">৬৪ জেলার হাসপাতাল, ব্লাড ব্যাংক ও অ্যাম্বুলেন্স</a></li>
                 <li><a href="emergency.html">জরুরি রক্তের অনুরোধ পোস্ট করুন</a></li>
                 <li><a href="register.html">নতুন রক্তদাতা রেজিস্ট্রেশন</a></li>
               </ul>
             </div>
             <div>
-              <h4>সচেতনতা ও নিয়ন্ত্রণ</h4>
+              <h4>সচেতনতা ও তথ্য</h4>
               <ul class="footer-links">
                 <li><a href="blog.html">রক্তদান বিষয়ক স্বাস্থ্য ব্লগ</a></li>
                 <li><a href="article.html?id=1">নিয়মিত রক্তদানের উপকারিতা</a></li>
                 <li><a href="article.html?id=2">কোন গ্রুপ কাকে রক্ত দিতে পারবে?</a></li>
-                <li><a href="admin.html" style="color:#fca5a5;font-weight:700;">⚙️ অ্যাডমিন প্যানেল</a></li>
               </ul>
             </div>
           </div>
@@ -219,38 +358,9 @@ function renderChrome(activePage) {
     `;
   }
 
+  updateDynamicCounts();
   renderAllAds(document);
   initMonetagScripts();
-}
-
-function getAllDonors() {
-  if (window._CACHED_DONORS) return window._CACHED_DONORS;
-  const overrides = JSON.parse(localStorage.getItem(STORAGE_KEYS.OVERRIDES) || '{}');
-  const deleted = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.DELETED_IDS) || '[]'));
-  const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_DONORS) || '[]');
-  const raw = window.EMBEDDED_DONORS || [];
-  const d64 = window.DISTRICTS_64 || {};
-
-  const base = [];
-  for (let i = 0; i < raw.length; i++) {
-    const r = raw[i];
-    if (deleted.has(r[0])) continue;
-    const ov = overrides[r[0]] || {};
-    base.push({
-      id: r[0],
-      name: ov.name || r[1],
-      group: ov.group || r[2],
-      phone: ov.phone || r[3],
-      district: ov.district || r[4],
-      districtBn: d64[ov.district || r[4]] || r[5],
-      area: ov.area || r[6],
-      address: ov.address !== undefined ? ov.address : r[7],
-      available: ov.available !== undefined ? ov.available : (r[8] === 1),
-      lastDonate: ov.lastDonate || ''
-    });
-  }
-  window._CACHED_DONORS = [...custom.filter(d => !deleted.has(d.id)), ...base];
-  return window._CACHED_DONORS;
 }
 
 function getRequests() {
@@ -295,7 +405,7 @@ function getRequests() {
     ];
     localStorage.setItem(STORAGE_KEYS.REQUESTS, JSON.stringify(initialReqs));
   }
-  return JSON.parse(localStorage.getItem(STORAGE_KEYS.REQUESTS) || '[]');
+  return safeJsonParse(STORAGE_KEYS.REQUESTS, []);
 }
 
 function saveRequests(reqs) {
@@ -307,7 +417,7 @@ function districtOptionsHtml(selected = '') {
   const keys = Object.keys(d64).sort();
   let html = `<option value="">সকল জেলা (৬৪ জেলা)</option>`;
   for (const k of keys) {
-    html += `<option value="${k}" ${selected === k ? 'selected' : ''}>${d64[k]} (${k})</option>`;
+    html += `<option value="${escapeHtml(k)}" ${selected === k ? 'selected' : ''}>${escapeHtml(d64[k])} (${escapeHtml(k)})</option>`;
   }
   return html;
 }
@@ -345,6 +455,31 @@ function renderDonorCard(d) {
   `;
 }
 
+function renderAdminCard(a) {
+  const imgSrc = sanitizeImageSrc(a.photo);
+  const phoneClean = String(a.phone || '').replace(/[^0-9+]/g, '');
+  const waClean = String(a.whatsapp || a.phone || '').replace(/[^0-9]/g, '');
+  const waNum = waClean.startsWith('01') ? '88' + waClean : waClean;
+  return `
+    <div class="admin-team-card">
+      <div class="admin-avatar-wrap">
+        <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(a.name)}" class="admin-avatar" onerror="this.onerror=null;this.src='assets/l3.jpg';" />
+        ${a.group ? `<span class="admin-bg-badge">${escapeHtml(a.group)}</span>` : ''}
+      </div>
+      <h3 class="admin-card-name">${escapeHtml(a.name)}</h3>
+      <div class="admin-card-role">${escapeHtml(a.role || 'অ্যাডমিন')}</div>
+      ${a.districtBn || a.district ? `<div class="donor-meta">📍 ${escapeHtml(a.districtBn || a.district)}</div>` : ''}
+      ${a.phone ? `<div class="donor-meta">📞 <strong>${escapeHtml(a.phone)}</strong></div>` : ''}
+      ${a.email ? `<div class="donor-meta">✉️ ${escapeHtml(a.email)}</div>` : ''}
+      ${a.bio ? `<p class="admin-card-bio">${escapeHtml(a.bio)}</p>` : ''}
+      <div class="admin-card-actions">
+        ${phoneClean ? `<a href="tel:${escapeHtml(phoneClean)}" class="btn btn-primary btn-sm">📞 কল</a>` : ''}
+        ${waNum ? `<a href="https://wa.me/${escapeHtml(waNum)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">💬 WhatsApp</a>` : ''}
+      </div>
+    </div>
+  `;
+}
+
 function renderHospitalCard(h) {
   const catColor = h.category === 'ব্লাড ব্যাংক' ? 'background:#fee2e2;color:#b91c1c;'
     : h.category === 'অ্যাম্বুলেন্স সার্ভিস' ? 'background:#dbeafe;color:#1d4ed8;'
@@ -353,7 +488,6 @@ function renderHospitalCard(h) {
   const shownServices = h.services.slice(0, 4);
   const extraCount = h.services.length - shownServices.length;
   const callNum = h.emergencyPhone || h.phone;
-
   return `
     <div class="donor-card">
       <div>
@@ -404,7 +538,7 @@ function renderBlogCard(b) {
   return `
     <article class="blog-card">
       <div>
-        <span class="blog-cat">${escapeHtml(b.cat)} • ${escapeHtml(b.time)}</span>
+        <span class="blog-cat">${escapeHtml(b.cat)} • ${escapeHtml(b.time || '৫ মিনিট পাঠ')}</span>
         <a href="article.html?id=${b.id}" style="display:block;font-size:17px;font-weight:800;line-height:1.4;margin-bottom:8px;color:#0f172a;">${escapeHtml(b.title)}</a>
         <p style="font-size:14px;color:var(--muted);">${escapeHtml(b.summary)}</p>
       </div>
