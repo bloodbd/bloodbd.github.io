@@ -3,10 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Blood BD - বাংলাদেশের ৬৪ জেলার ৫,২০০+ রক্তদাতার ডাটাবেস, সকল সরকারি ও বেসরকারি হাসপাতাল, ব্লাড ব্যাংক ও ২৪/৭ অ্যাম্বুলেন্স ডিরেক্টরি।" />
+  <meta name="description" content="Blood BD - বাংলাদেশের ৬৪ জেলার নিবন্ধিত রক্তদাতার ডাটাবেস, সকল সরকারি ও বেসরকারি হাসপাতাল, ব্লাড ব্যাংক ও ২৪/৭ অ্যাম্বুলেন্স ডিরেক্টরি।" />
   <title>Blood BD - বাংলাদেশের ৬৪ জেলার রক্তদাতা, হাসপাতাল, ব্লাড ব্যাংক ও অ্যাম্বুলেন্স</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c81e1e'/%3E%3Cpath d='M32 12C32 12 17 29.5 17 40a15 15 0 0 0 30 0C47 29.5 32 12 32 12z' fill='%23ffffff'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <meta property="og:image" content="https://bloodbd.github.io/assets/logo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://bloodbd.github.io/assets/logo.jpg" />
+  <link rel="stylesheet" href="assets/style.css?v=4" />
 </head>
 <body>
   <div id="site-header"></div>
@@ -15,10 +19,10 @@
     <section class="hero">
       <div class="container">
         <h1>জরুরি মুহূর্তে রক্তদাতা ও হাসপাতাল খুঁজুন, জীবন বাঁচান</h1>
-        <p>বাংলাদেশের ৬৪ জেলার <strong id="heroTotalDonors">৫,২১৪+</strong> নিবন্ধিত রক্তদাতা এবং <strong>৬৪ জেলার সকল সরকারি-বেসরকারি হাসপাতাল, ব্লাড ব্যাংক ও ২৪/৭ অ্যাম্বুলেন্স</strong> সেবা এক ঠিকানায়।</p>
+        <p>বাংলাদেশের ৬৪ জেলার <strong id="heroTotalDonors" class="js-donor-count">...</strong> জন নিবন্ধিত রক্তদাতা এবং <strong>৬৪ জেলার সকল সরকারি-বেসরকারি হাসপাতাল, ব্লাড ব্যাংক ও ২৪/৭ অ্যাম্বুলেন্স</strong> সেবা এক ঠিকানায়।</p>
         <div class="stats-strip">
-          <div class="stat-pill"><strong id="statTotal">৫,২১৪+</strong><span>মোট রক্তদাতা</span></div>
-          <div class="stat-pill"><strong id="statAvail">৫,২১৪+</strong><span>রক্তদানে প্রস্তুত</span></div>
+          <div class="stat-pill"><strong id="statTotal" class="js-donor-count">...</strong><span>মোট রক্তদাতা</span></div>
+          <div class="stat-pill"><strong id="statAvail" class="js-avail-donor-count">...</strong><span>রক্তদানে প্রস্তুত</span></div>
           <div class="stat-pill"><strong>৬৪ জেলা</strong><span>হাসপাতাল ও ব্লাড ব্যাংক</span></div>
           <div class="stat-pill"><strong>২৪/৭</strong><span>জরুরি অ্যাম্বুলেন্স সেবা</span></div>
         </div>
@@ -105,18 +109,14 @@
 
   </main>
   <div id="site-footer"></div>
-  <script src="assets/donors-data.js"></script>
-  <script src="assets/hospitals-data.js"></script>
-  <script src="assets/blog-data.js"></script>
-  <script src="assets/app.js?v=3"></script>
+  <script src="assets/donors-data.js?v=4"></script>
+  <script src="assets/hospitals-data.js?v=4"></script>
+  <script src="assets/blog-data.js?v=4"></script>
+  <script src="assets/app.js?v=4"></script>
   <script>
 
     renderChrome('home');
     const donors = getAllDonors();
-    const avail = donors.filter(d => d.available).length;
-    document.getElementById('heroTotalDonors').textContent = donors.length.toLocaleString('bn-BD') + '+';
-    document.getElementById('statTotal').textContent = donors.length.toLocaleString('bn-BD') + '+';
-    document.getElementById('statAvail').textContent = avail.toLocaleString('bn-BD') + '+';
     document.getElementById('homeGroup').innerHTML = groupOptionsHtml();
     document.getElementById('homeDistrict').innerHTML = districtOptionsHtml();
     document.getElementById('homeBgPills').innerHTML = '<span style="font-size:13px;font-weight:700;color:#475569;align-self:center;">দ্রুত গ্রুপ:</span>' +
@@ -125,7 +125,7 @@
     const featHosp = [0, 1, 13, 28, 34, 51].map(i => window.HOSPITALS[i]).filter(Boolean);
     document.getElementById('homeHospitalsGrid').innerHTML = featHosp.map(renderHospitalCard).join('');
     document.getElementById('homeDonorsGrid').innerHTML = donors.slice(0, 6).map(renderDonorCard).join('');
-    document.getElementById('homeBlogsGrid').innerHTML = window.BLOG_ARTICLES.slice(0, 6).map(renderBlogCard).join('');
+    document.getElementById('homeBlogsGrid').innerHTML = getAllArticles().slice(0, 6).map(renderBlogCard).join('');
     renderAllAds(document);
 
   </script>
