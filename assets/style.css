@@ -682,8 +682,7 @@ footer {
   height: 48px;
   border-radius: 12px;
   object-fit: contain;
-  background: #000;
-  border: 1px solid #1e293b;
+  background: transparent;
   display: block;
   flex-shrink: 0;
 }
