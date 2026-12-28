@@ -300,9 +300,10 @@ function renderChrome(activePage) {
         <div class="container">
           <div class="footer-grid">
             <div>
-              <a href="index.html" class="footer-brand-link" aria-label="Blood BD">
-                <img src="assets/l1.jpg" alt="Blood BD" class="footer-logo" onerror="this.style.display='none';" />
-              </a>
+              <div class="footer-brand">
+                <img src="assets/l2.jpg" alt="Blood BD" class="footer-logo" onerror="this.style.display='none';" />
+                <span>Blood BD</span>
+              </div>
               <p style="font-size:14px;color:#94a3b8;">বাংলাদেশের ৬৪ জেলার স্বেচ্ছাসেবী রক্তদাতা, সকল সরকারি-বেসরকারি হাসপাতাল, ব্লাড ব্যাংক এবং ২৪/৭ জরুরি অ্যাম্বুলেন্স সেবার পূর্ণাঙ্গ ও দ্রুতগতির প্ল্যাটফর্ম।</p>
             </div>
             <div>
