@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://bloodbd.github.io/assets/l4.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://bloodbd.github.io/assets/l4.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=7" />
+  <link rel="stylesheet" href="assets/style.css?v=8" />
 </head>
 <body>
   <div id="site-header"></div>
@@ -260,7 +260,7 @@
                   <label>ছবি আপলোড করুন (অথবা নিচে ছবির লিংক দিন)</label>
                   <div class="photo-preview-row">
                     <img id="admPhotoPreview" src="${safeUrl(ADMIN_PHOTO_DATA, true) || window.DEFAULT_AVATAR_SVG}" alt="Preview" class="photo-preview-img" />
-                    <div style="flex:1;min-width:190px;">
+                    <div class="photo-input-col">
                       <input type="file" id="admPhotoFile" accept="image/*" onchange="handleAdminPhotoSelect(event)" style="margin-bottom:6px;" />
                       <input type="text" id="admPhotoUrl" placeholder="অথবা ছবির লিংক (যেমন: assets/admin1.jpg)" oninput="handleAdminPhotoUrl(this.value)" />
                     </div>
@@ -324,7 +324,7 @@
         }
 
         box.innerHTML = `
-          <div class="two-col" style="grid-template-columns:minmax(0,1.25fr) minmax(0,0.75fr);">
+          <div class="two-col articles-col">
             <div class="card">
               <h3 style="margin-bottom:8px;color:var(--primary);">📝 নতুন ব্লগ আর্টিকেল যোগ করুন</h3>
               <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">আর্টিকেল ৪–৬টি পার্টে লিখলে <code>article.html</code> পেজে প্রতিটি পার্টের মাঝে স্বয়ংক্রিয়ভাবে Adsterra বিজ্ঞাপন যুক্ত হবে।</p>
@@ -398,7 +398,7 @@
         box.innerHTML = `
           <div class="card" style="margin-bottom:18px;">
             <h3 style="margin-bottom:10px;color:var(--primary);">➕ দ্রুত নতুন রক্তদাতা যোগ করুন</h3>
-            <form onsubmit="submitDonorFromAdmin(event)" class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));">
+            <form onsubmit="submitDonorFromAdmin(event)" class="form-grid donor-quick-grid">
               <div class="field"><label>নাম *</label><input type="text" id="adRegName" required placeholder="পূর্ণ নাম" /></div>
               <div class="field"><label>গ্রুপ *</label><select id="adRegGroup" required>${groupOptionsHtml('', false)}</select></div>
               <div class="field"><label>মোবাইল (১১ ডিজিট) *</label><input type="tel" id="adRegPhone" required pattern="01[3-9][0-9]{8}" placeholder="017XXXXXXXX" /></div>
@@ -411,7 +411,7 @@
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
               <h3>🩸 রক্তদাতা ব্যবস্থাপনা (মোট: ${donors.length.toLocaleString('bn-BD')} জন)</h3>
-              <input type="text" id="adminDonorSearch" placeholder="নাম, মোবাইল বা জেলা দিয়ে খুঁজুন..." style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:8px;min-width:240px;" onkeyup="filterAdminDonors()" />
+              <input type="text" id="adminDonorSearch" placeholder="নাম, মোবাইল বা জেলা দিয়ে খুঁজুন..." class="admin-donor-search" onkeyup="filterAdminDonors()" />
             </div>
             <div class="table-wrap">
               <table>
