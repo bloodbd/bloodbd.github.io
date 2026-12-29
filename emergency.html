@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://bloodbd.github.io/assets/l4.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://bloodbd.github.io/assets/l4.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=6" />
+  <link rel="stylesheet" href="assets/style.css?v=7" />
 </head>
 <body>
   <div id="site-header"></div>
@@ -70,8 +70,9 @@
 
   </main>
   <div id="site-footer"></div>
-  <script src="assets/donors-data.js?v=6"></script>
-  <script src="assets/app.js?v=6"></script>
+  <script src="assets/donors-data.js?v=7"></script>
+  <script src="assets/sheet-config.js?v=7"></script>
+  <script src="assets/app.js?v=7"></script>
   <script>
 
     renderChrome('emergency');
@@ -82,25 +83,30 @@
       const reqs = getRequests();
       document.getElementById('reqCountTitle').textContent = `চলমান জরুরি অনুরোধসমূহ (${reqs.length})`;
       let html = '';
-      reqs.forEach((r, i) => {
-        html += renderRequestCard(r);
-        if (i === 1) {
-          html += `<div class="ad-box" data-ad-slot="rect"></div>`;
-        }
-      });
+      if (reqs.length === 0) {
+        html = `<div class="card" style="text-align:center;color:var(--muted);">এই মুহূর্তে কোনো চলমান জরুরি রক্তের অনুরোধ নেই। পাশে ফর্ম পূরণ করে নতুন অনুরোধ পোস্ট করুন।</div>`;
+      } else {
+        reqs.forEach((r, i) => {
+          html += renderRequestCard(r);
+          if (i === 1) {
+            html += `<div class="ad-box" data-ad-slot="rect"></div>`;
+          }
+        });
+      }
       const listEl = document.getElementById('emergencyReqsList');
       listEl.innerHTML = html;
       renderAllAds(listEl);
     }
 
-    function submitBloodRequest(e) {
+    async function submitBloodRequest(e) {
       e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
       const dist = document.getElementById('reqDistrict').value;
       const newReq = {
-        id: Date.now(),
+        id: String(Date.now()),
         patient: document.getElementById('reqPatient').value.trim(),
         group: document.getElementById('reqGroup').value,
-        bags: document.getElementById('reqBags').value,
+        bags: Number(document.getElementById('reqBags').value) || 1,
         district: dist,
         districtBn: (window.DISTRICTS_64 && window.DISTRICTS_64[dist]) || dist,
         when: document.getElementById('reqWhen').value.trim(),
@@ -108,15 +114,47 @@
         phone: document.getElementById('reqPhone').value.trim(),
         createdAt: 'এইমাত্র'
       };
+
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '⏳ প্রকাশ হচ্ছে...';
+
+      if (isSheetEnabled()) {
+        try {
+          const resp = await sheetPost({ action: 'addRequest', request: newReq });
+          if (!resp.ok) {
+            showToast('প্রকাশ করা যায়নি: ' + (resp.error || 'আবার চেষ্টা করুন'));
+            btn.disabled = false;
+            btn.textContent = origText;
+            return;
+          }
+          if (resp.data) saveSheetCache(resp.data);
+          e.target.reset();
+          btn.disabled = false;
+          btn.textContent = origText;
+          showToast('জরুরি রক্তের অনুরোধ সব ডিভাইসে স্থায়ীভাবে প্রকাশিত হয়েছে!');
+          renderReqs();
+          return;
+        } catch (err) {
+          showToast('ইন্টারনেট বা সার্ভার সমস্যা! আবার চেষ্টা করুন।');
+          btn.disabled = false;
+          btn.textContent = origText;
+          return;
+        }
+      }
+
       const reqs = getRequests();
       reqs.unshift(newReq);
       saveRequests(reqs);
       e.target.reset();
+      btn.disabled = false;
+      btn.textContent = origText;
       showToast('জরুরি রক্তের অনুরোধ সফলভাবে প্রকাশিত হয়েছে!');
       renderReqs();
     }
 
     renderReqs();
+    onSheetSynced((changed) => { if (changed) renderReqs(); });
 
   </script>
 </body>

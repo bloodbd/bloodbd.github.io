@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://bloodbd.github.io/assets/l4.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://bloodbd.github.io/assets/l4.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=6" />
+  <link rel="stylesheet" href="assets/style.css?v=7" />
 </head>
 <body>
   <div id="site-header"></div>
@@ -76,16 +76,18 @@
 
   </main>
   <div id="site-footer"></div>
-  <script src="assets/donors-data.js?v=6"></script>
-  <script src="assets/app.js?v=6"></script>
+  <script src="assets/donors-data.js?v=7"></script>
+  <script src="assets/sheet-config.js?v=7"></script>
+  <script src="assets/app.js?v=7"></script>
   <script>
 
     renderChrome('register');
     document.getElementById('regGroup').innerHTML = groupOptionsHtml('', false);
     document.getElementById('regDistrict').innerHTML = districtOptionsHtml();
 
-    function submitDonorRegistration(e) {
+    async function submitDonorRegistration(e) {
       e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
       const dob = new Date(document.getElementById('regDob').value);
       const age = (Date.now() - dob.getTime()) / (1000 * 60 * 60 * 24 * 365.25);
       if (age < 18) {
@@ -94,7 +96,7 @@
       }
       const phone = document.getElementById('regPhone').value.trim();
       const all = getAllDonors();
-      if (all.some(d => d.phone === phone)) {
+      if (all.some(d => String(d.phone) === phone)) {
         showToast('এই মোবাইল নম্বরটি ইতিমধ্যে নিবন্ধিত আছে!');
         return;
       }
@@ -107,7 +109,7 @@
       }
 
       const donorObj = {
-        id: Date.now(),
+        id: String(Date.now()),
         name: document.getElementById('regName').value.trim(),
         phone: phone,
         group: document.getElementById('regGroup').value,
@@ -119,13 +121,36 @@
         available: isAvail
       };
 
-      const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_DONORS) || '[]');
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '⏳ নিবন্ধন সেভ হচ্ছে...';
+
+      if (isSheetEnabled()) {
+        try {
+          const resp = await sheetPost({ action: 'addDonor', donor: donorObj });
+          if (!resp.ok) {
+            showToast(resp.error === 'DUPLICATE_PHONE' ? 'এই মোবাইল নম্বরটি ইতিমধ্যে নিবন্ধিত আছে!' : ('সেভ করা যায়নি: ' + (resp.error || 'আবার চেষ্টা করুন')));
+            btn.disabled = false;
+            btn.textContent = origText;
+            return;
+          }
+          if (resp.data) saveSheetCache(resp.data);
+          showToast('অভিনন্দন! আপনার ডোনার প্রোফাইল সব ডিভাইসের জন্য স্থায়ীভাবে যুক্ত হয়েছে।');
+          setTimeout(() => { window.location.href = `donor.html?id=${encodeURIComponent(donorObj.id)}`; }, 700);
+          return;
+        } catch (err) {
+          showToast('ইন্টারনেট বা সার্ভার সমস্যা! দয়া করে একটু পর আবার চেষ্টা করুন।');
+          btn.disabled = false;
+          btn.textContent = origText;
+          return;
+        }
+      }
+
+      const custom = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CUSTOM_DONORS), []);
       custom.unshift(donorObj);
       localStorage.setItem(STORAGE_KEYS.CUSTOM_DONORS, JSON.stringify(custom));
       showToast('অভিনন্দন! আপনার ডোনার প্রোফাইল সফলভাবে যুক্ত হয়েছে।');
-      setTimeout(() => {
-        window.location.href = `donor.html?id=${donorObj.id}`;
-      }, 700);
+      setTimeout(() => { window.location.href = `donor.html?id=${encodeURIComponent(donorObj.id)}`; }, 700);
     }
 
   </script>

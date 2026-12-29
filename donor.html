@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://bloodbd.github.io/assets/l4.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://bloodbd.github.io/assets/l4.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=6" />
+  <link rel="stylesheet" href="assets/style.css?v=7" />
 </head>
 <body>
   <div id="site-header"></div>
@@ -22,23 +22,30 @@
 
   </main>
   <div id="site-footer"></div>
-  <script src="assets/donors-data.js?v=6"></script>
-  <script src="assets/app.js?v=6"></script>
+  <script src="assets/donors-data.js?v=7"></script>
+  <script src="assets/sheet-config.js?v=7"></script>
+  <script src="assets/app.js?v=7"></script>
   <script>
 
     renderChrome('search');
-    const id = new URLSearchParams(window.location.search).get('id');
-    const all = getAllDonors();
-    const d = all.find(x => String(x.id) === String(id)) || all[0];
-    const box = document.getElementById('donorDetailContainer');
+    const donorIdParam = new URLSearchParams(window.location.search).get('id');
+    function renderDonorProfile() {
+      const id = donorIdParam;
+      const all = getAllDonors();
+      const d = id ? all.find(x => String(x.id) === String(id)) : all[0];
+      const box = document.getElementById('donorDetailContainer');
 
-    if (!d) {
-      box.innerHTML = `<div class="card"><h2>রক্তদাতা খুঁজে পাওয়া যায়নি</h2><a href="search.html" class="btn btn-primary" style="margin-top:12px;">তালিকায় ফিরে যান</a></div>`;
-    } else {
+      window._DONOR_FOUND = Boolean(d);
+      if (!d) {
+        box.innerHTML = isSheetEnabled() && window._SHEET_STATE.status === 'loading'
+          ? `<div class="card" style="text-align:center;padding:28px;">⏳ রক্তদাতার তথ্য লোড হচ্ছে...</div>`
+          : `<div class="card"><h2>রক্তদাতা খুঁজে পাওয়া যায়নি</h2><a href="search.html" class="btn btn-primary" style="margin-top:12px;">তালিকায় ফিরে যান</a></div>`;
+        return;
+      }
       document.title = `${d.name} (${d.group}) - ${d.districtBn} রক্তদাতা | Blood BD`;
       const shareUrl = encodeURIComponent(window.location.href);
       const waMsg = encodeURIComponent(`আসসালামু আলাইকুম ${d.name}, Blood BD ওয়েবসাইট থেকে আপনার তথ্য পেলাম। আমাদের জরুরিভাবে ${d.group} রক্তের প্রয়োজন। আপনি কি সাহায্য করতে পারবেন?`);
-      const related = all.filter(x => x.id !== d.id && x.group === d.group && x.district === d.district).slice(0, 6);
+      const related = all.filter(x => String(x.id) !== String(d.id) && x.group === d.group && x.district === d.district).slice(0, 6);
 
       box.innerHTML = `
         <a href="search.html" class="btn btn-outline btn-sm" style="margin-bottom:14px;">← সকল রক্তদাতা তালিকায় ফিরুন</a>
@@ -48,7 +55,7 @@
             <div>
               <span class="status-tag ${d.available ? 'status-avail' : 'status-busy'}">${d.available ? '✔ রক্তদানে প্রস্তুত (Available)' : '⏳ সাময়িক বিরতিতে'}</span>
               <h1 style="font-size:24px;margin-top:4px;">${escapeHtml(d.name)}</h1>
-              <p style="color:var(--muted);">নিবন্ধিত স্বেচ্ছাসেবী রক্তদাতা • আইডি #${d.id}</p>
+              <p style="color:var(--muted);">নিবন্ধিত স্বেচ্ছাসেবী রক্তদাতা • আইডি #${escapeHtml(d.id)}</p>
             </div>
           </div>
 
@@ -83,6 +90,8 @@
       `;
       renderAllAds(box);
     }
+    renderDonorProfile();
+    onSheetSynced((changed) => { if (changed || !window._DONOR_FOUND) renderDonorProfile(); });
 
   </script>
 </body>

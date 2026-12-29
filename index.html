@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://bloodbd.github.io/assets/l4.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://bloodbd.github.io/assets/l4.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=6" />
+  <link rel="stylesheet" href="assets/style.css?v=7" />
 </head>
 <body>
   <div id="site-header"></div>
@@ -109,23 +109,31 @@
 
   </main>
   <div id="site-footer"></div>
-  <script src="assets/donors-data.js?v=6"></script>
-  <script src="assets/hospitals-data.js?v=6"></script>
-  <script src="assets/blog-data.js?v=6"></script>
-  <script src="assets/app.js?v=6"></script>
+  <script src="assets/donors-data.js?v=7"></script>
+  <script src="assets/hospitals-data.js?v=7"></script>
+  <script src="assets/blog-data.js?v=7"></script>
+  <script src="assets/sheet-config.js?v=7"></script>
+  <script src="assets/app.js?v=7"></script>
   <script>
 
     renderChrome('home');
-    const donors = getAllDonors();
     document.getElementById('homeGroup').innerHTML = groupOptionsHtml();
     document.getElementById('homeDistrict').innerHTML = districtOptionsHtml();
     document.getElementById('homeBgPills').innerHTML = '<span style="font-size:13px;font-weight:700;color:#475569;align-self:center;">দ্রুত গ্রুপ:</span>' +
       window.BLOOD_GROUPS.map(g => `<a href="search.html?group=${encodeURIComponent(g)}" class="bg-pill">${g}</a>`).join('');
-    document.getElementById('homeReqsGrid').innerHTML = getRequests().slice(0, 3).map(renderRequestCard).join('');
     const featHosp = [0, 1, 13, 28, 34, 51].map(i => window.HOSPITALS[i]).filter(Boolean);
     document.getElementById('homeHospitalsGrid').innerHTML = featHosp.map(renderHospitalCard).join('');
-    document.getElementById('homeDonorsGrid').innerHTML = donors.slice(0, 6).map(renderDonorCard).join('');
-    document.getElementById('homeBlogsGrid').innerHTML = getAllArticles().slice(0, 6).map(renderBlogCard).join('');
+
+    function renderHomeDynamic() {
+      const reqs = getRequests();
+      document.getElementById('homeReqsGrid').innerHTML = reqs.length
+        ? reqs.slice(0, 3).map(renderRequestCard).join('')
+        : `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">এই মুহূর্তে কোনো চলমান জরুরি রক্তের অনুরোধ নেই। নতুন অনুরোধ করতে উপরের বাটনে ক্লিক করুন।</div>`;
+      document.getElementById('homeDonorsGrid').innerHTML = getAllDonors().slice(0, 6).map(renderDonorCard).join('');
+      document.getElementById('homeBlogsGrid').innerHTML = getAllArticles().slice(0, 6).map(renderBlogCard).join('');
+    }
+    renderHomeDynamic();
+    onSheetSynced((changed) => { if (changed) renderHomeDynamic(); });
     renderAllAds(document);
 
   </script>

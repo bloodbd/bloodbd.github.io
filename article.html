@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://bloodbd.github.io/assets/l4.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://bloodbd.github.io/assets/l4.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=6" />
+  <link rel="stylesheet" href="assets/style.css?v=7" />
 </head>
 <body>
   <div id="site-header"></div>
@@ -39,24 +39,31 @@
 
   </main>
   <div id="site-footer"></div>
-  <script src="assets/donors-data.js?v=6"></script>
-  <script src="assets/blog-data.js?v=6"></script>
-  <script src="assets/app.js?v=6"></script>
+  <script src="assets/donors-data.js?v=7"></script>
+  <script src="assets/blog-data.js?v=7"></script>
+  <script src="assets/sheet-config.js?v=7"></script>
+  <script src="assets/app.js?v=7"></script>
   <script>
 
     renderChrome('blog');
-    const allArts = getAllArticles();
-    const idParam = new URLSearchParams(window.location.search).get('id') || (allArts[0] ? String(allArts[0].id) : '1');
-    const idx = allArts.findIndex(x => String(x.id) === String(idParam));
-    const art = idx >= 0 ? allArts[idx] : allArts[0];
-    const realIdx = idx >= 0 ? idx : 0;
-    const prev = realIdx > 0 ? allArts[realIdx - 1] : null;
-    const next = realIdx < allArts.length - 1 ? allArts[realIdx + 1] : null;
+    const artIdParam = new URLSearchParams(window.location.search).get('id');
+    function renderSingleArticle() {
+      const allArts = getAllArticles();
+      const idParam = artIdParam || (allArts[0] ? String(allArts[0].id) : '1');
+      const idx = allArts.findIndex(x => String(x.id) === String(idParam));
+      const art = idx >= 0 ? allArts[idx] : (artIdParam ? null : allArts[0]);
+      const realIdx = idx >= 0 ? idx : 0;
+      const prev = idx >= 0 && realIdx > 0 ? allArts[realIdx - 1] : null;
+      const next = idx >= 0 && realIdx < allArts.length - 1 ? allArts[realIdx + 1] : null;
 
-    const root = document.getElementById('singleArticleRoot');
-    if (!art) {
-      root.innerHTML = '<h2>কোনো আর্টিকেল পাওয়া যায়নি</h2><a href="blog.html" class="btn btn-primary" style="margin-top:12px;">ব্লগে ফিরে যান</a>';
-    } else {
+      const root = document.getElementById('singleArticleRoot');
+      window._ARTICLE_FOUND = Boolean(art);
+      if (!art) {
+        root.innerHTML = isSheetEnabled() && window._SHEET_STATE.status === 'loading'
+          ? '<p style="text-align:center;padding:24px;">⏳ আর্টিকেল লোড হচ্ছে...</p>'
+          : '<h2>কোনো আর্টিকেল পাওয়া যায়নি</h2><a href="blog.html" class="btn btn-primary" style="margin-top:12px;">ব্লগে ফিরে যান</a>';
+        return;
+      }
       document.title = `${art.title} | Blood BD`;
 
       const partAds = ['rect', 'native', 'midbanner', 'rect', 'midbanner'];
@@ -94,8 +101,11 @@
           ${next ? `<a href="article.html?id=${encodeURIComponent(next.id)}" class="btn btn-outline btn-sm">পরবর্তী: ${escapeHtml(next.title.slice(0, 30))}... →</a>` : '<span></span>'}
         </div>
       `;
+      renderAllAds(root);
     }
+    renderSingleArticle();
     renderAllAds(document);
+    onSheetSynced((changed) => { if (changed || !window._ARTICLE_FOUND) renderSingleArticle(); });
 
   </script>
 </body>

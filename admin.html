@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://bloodbd.github.io/assets/l4.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://bloodbd.github.io/assets/l4.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=6" />
+  <link rel="stylesheet" href="assets/style.css?v=7" />
 </head>
 <body>
   <div id="site-header"></div>
@@ -25,11 +25,12 @@
 
   </main>
   <div id="site-footer"></div>
-  <script src="assets/donors-data.js?v=6"></script>
-  <script src="assets/hospitals-data.js?v=6"></script>
-  <script src="assets/blog-data.js?v=6"></script>
-  <script src="assets/admins-data.js?v=6"></script>
-  <script src="assets/app.js?v=6"></script>
+  <script src="assets/donors-data.js?v=7"></script>
+  <script src="assets/hospitals-data.js?v=7"></script>
+  <script src="assets/blog-data.js?v=7"></script>
+  <script src="assets/admins-data.js?v=7"></script>
+  <script src="assets/sheet-config.js?v=7"></script>
+  <script src="assets/app.js?v=7"></script>
   <script>
 
     window.NO_ADS_PAGE = true;
@@ -45,6 +46,63 @@
       return localStorage.getItem(STORAGE_KEYS.ADMIN_PASS) || window.DEFAULT_ADMIN_PASS;
     }
 
+    function getSessionAdminKey() {
+      return sessionStorage.getItem('bloodbd_admin_key') || getAdminPass();
+    }
+
+    function renderSheetStatusHtml() {
+      const st = window._SHEET_STATE || {};
+      if (!isSheetEnabled()) {
+        return `
+          <div class="sheet-status-bar warn">
+            <span>🟡 <strong>Google Sheet এখনো যুক্ত হয়নি।</strong> আপাতত নতুন তথ্য শুধু এই ব্রাউজারে সেভ হবে। সব ডিভাইসে অটো-সেভ চালু করতে <code>assets/sheet-config.js</code> ফাইলে আপনার Apps Script Web App URL বসান।</span>
+          </div>
+        `;
+      }
+      if (st.status === 'loading') {
+        return `
+          <div class="sheet-status-bar">
+            <span>⏳ <strong>Google Sheet-এর সাথে সংযুক্ত হচ্ছে...</strong> সর্বশেষ ডাটা আনা হচ্ছে।</span>
+          </div>
+        `;
+      }
+      if (st.status === 'error') {
+        return `
+          <div class="sheet-status-bar err">
+            <span>🔴 <strong>Google Sheet সংযোগে সমস্যা:</strong> ${escapeHtml(st.lastError || 'নেটওয়ার্ক বা Deploy সেটিংস চেক করুন')}।</span>
+            <button class="btn btn-outline btn-sm" onclick="manualRefreshSheet()">🔄 আবার চেষ্টা করুন</button>
+          </div>
+        `;
+      }
+      const legacyCount = countLegacyItems();
+      return `
+        <div class="sheet-status-bar ok">
+          <span>🟢 <strong>Google Sheet অটো-সেভ চালু আছে</strong>${st.lastSyncedAt ? ' • সর্বশেষ সিঙ্ক: ' + escapeHtml(st.lastSyncedAt) : ''} (সব ডিভাইসে স্বয়ংক্রিয়ভাবে দেখাবে)</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${legacyCount > 0 ? `<button class="btn btn-success btn-sm" id="migrateBtn" onclick="migrateLocalToSheet()">⬆️ পুরোনো লোকাল ডাটা Sheet-এ পাঠান (${legacyCount})</button>` : ''}
+            <button class="btn btn-outline btn-sm" onclick="manualRefreshSheet()">🔄 রিফ্রেশ</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function countLegacyItems() {
+      const leg = readLocalLegacyData();
+      return (leg.customAdmins.length || 0)
+        + (leg.customDonors.length || 0)
+        + (leg.customArticles.length || 0)
+        + (leg.requests.length || 0)
+        + Object.keys(leg.donorOverrides || {}).length
+        + (leg.donorDeleted.length || 0);
+    }
+
+    async function manualRefreshSheet() {
+      showToast('Google Sheet থেকে ডাটা রিফ্রেশ হচ্ছে...');
+      const ok = await syncFromSheet(true);
+      if (ok) showToast('সর্বশেষ ডাটা লোড হয়েছে!');
+      else showToast('Google Sheet থেকে ডাটা আনা যায়নি।');
+    }
+
     function renderPublicAdmins() {
       const box = document.getElementById('publicAdminsRoot');
       const admins = getAllAdmins();
@@ -55,7 +113,7 @@
           <div class="card" style="text-align:center;padding:30px;">
             <img src="assets/l4.jpg" alt="Blood BD" class="admin-login-logo" data-fallbacks="assets/l4.jpeg,assets/l4.JPG,assets/l4.JPEG" onerror="tryNextImg(this)" />
             <h3 style="margin-bottom:6px;color:#0f172a;">Blood BD টিম</h3>
-            <p style="color:var(--muted);font-size:14.5px;max-width:520px;margin:0 auto;">এখনো কোনো অ্যাডমিন প্রোফাইল যুক্ত করা হয়নি। নিচে অ্যাডমিন লগইন করে নাম, ছবি, পদবি ও বিস্তারিত তথ্যসহ অ্যাডমিন যুক্ত করুন।</p>
+            <p style="color:var(--muted);font-size:14.5px;max-width:520px;margin:0 auto;">${isSheetEnabled() && window._SHEET_STATE.status === 'loading' ? '⏳ Google Sheet থেকে অ্যাডমিন তালিকা লোড হচ্ছে...' : 'এখনো কোনো অ্যাডমিন প্রোফাইল যুক্ত করা হয়নি। নিচে অ্যাডমিন লগইন করে নাম, ছবি, পদবি ও বিস্তারিত তথ্যসহ অ্যাডমিন যুক্ত করুন।'}</p>
           </div>
         `;
       } else {
@@ -84,7 +142,7 @@
                 <label>অ্যাডমিন পাসওয়ার্ড</label>
                 <input type="password" id="adminPassInput" placeholder="••••••••••••" onkeyup="if(event.key==='Enter') handleAdminLogin()" />
               </div>
-              <button class="btn btn-primary" style="width:100%;" onclick="handleAdminLogin()">লগইন করুন</button>
+              <button class="btn btn-primary" id="loginBtn" style="width:100%;" onclick="handleAdminLogin()">লগইন করুন</button>
             </div>
           </div>
         `;
@@ -110,9 +168,17 @@
             </div>
           </div>
 
-          <div class="sync-note">
-            💡 <strong>সব ভিজিটরের জন্য স্থায়ীভাবে সেভ করার নিয়ম:</strong> আপনার যেকোনো পরিবর্তন সাথে সাথেই এই ব্রাউজারে সেভ হয়ে যাবে। তবে সব মোবাইল ও কম্পিউটারের ভিজিটরকে দেখাতে চাইলে উপরের বাটন থেকে <strong>donors-data.js</strong>, <strong>admins-data.js</strong> বা <strong>blog-data.js</strong> ডাউনলোড করে GitHub রিপোজিটরির <strong>assets/</strong> ফোল্ডারে রিপ্লেস করে দিন।
-          </div>
+          <div id="sheetStatusMount">${renderSheetStatusHtml()}</div>
+
+          ${isSheetEnabled() ? `
+            <div class="sync-note">
+              💡 <strong>অটো-সেভ মোড চালু:</strong> এখন অ্যাডমিন, রক্তদাতা, ব্লগ আর্টিকেল বা জরুরি অনুরোধ যা-ই যোগ/পরিবর্তন/মুছবেন, সবকিছু সরাসরি আপনার Google Sheet-এ সেভ হয়ে যাবে এবং সব ডিভাইসে দেখাবে। উপরের <strong>⬇️ ডাউনলোড</strong> বাটনগুলো শুধু ব্যাকআপ নেওয়ার জন্য রাখা হয়েছে।
+            </div>
+          ` : `
+            <div class="sync-note">
+              💡 <strong>সব ভিজিটরের জন্য স্থায়ীভাবে সেভ করার নিয়ম:</strong> Google Sheet যুক্ত না থাকলে পরিবর্তন শুধু এই ব্রাউজারে সেভ থাকে। অটো-সেভ চালু করতে <code>assets/sheet-config.js</code>-এ URL বসান, অথবা উপরের বাটন থেকে <strong>donors-data.js</strong>, <strong>admins-data.js</strong> বা <strong>blog-data.js</strong> ডাউনলোড করে GitHub-এর <strong>assets/</strong> ফোল্ডারে রিপ্লেস করুন।
+            </div>
+          `}
 
           <div class="admin-stats-strip">
             <div class="card" style="text-align:center;"><strong style="font-size:21px;color:var(--primary);">${donors.length.toLocaleString('bn-BD')}</strong><div style="font-size:12.5px;">মোট রক্তদাতা</div></div>
@@ -364,22 +430,24 @@
         box.innerHTML = `
           <div class="card">
             <h3 style="margin-bottom:10px;">🚨 জরুরি রক্তের অনুরোধ মনিটরিং (${reqs.length})</h3>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>রোগী</th><th>গ্রুপ</th><th>হাসপাতাল</th><th>মোবাইল</th><th>অ্যাকশন</th></tr></thead>
-                <tbody>
-                  ${reqs.map(r => `
-                    <tr>
-                      <td>${escapeHtml(r.patient)}</td>
-                      <td><strong>${escapeHtml(r.group)}</strong></td>
-                      <td>${escapeHtml(r.hospital)}</td>
-                      <td>${escapeHtml(r.phone)}</td>
-                      <td><button class="btn btn-primary btn-sm" onclick="deleteRequestAdmin(${r.id})">মুছুন</button></td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
+            ${reqs.length === 0 ? `<p style="color:var(--muted);font-size:14px;">কোনো চলমান জরুরি অনুরোধ নেই।</p>` : `
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>রোগী</th><th>গ্রুপ</th><th>হাসপাতাল</th><th>মোবাইল</th><th>অ্যাকশন</th></tr></thead>
+                  <tbody>
+                    ${reqs.map(r => `
+                      <tr>
+                        <td>${escapeHtml(r.patient)}</td>
+                        <td><strong>${escapeHtml(r.group)}</strong></td>
+                        <td>${escapeHtml(r.hospital)}</td>
+                        <td>${escapeHtml(r.phone)}</td>
+                        <td><button class="btn btn-primary btn-sm" onclick="deleteRequestAdmin('${escapeHtml(String(r.id))}')">মুছুন</button></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
           </div>
         `;
         return;
@@ -389,14 +457,32 @@
         box.innerHTML = `
           <div class="card" style="max-width:520px;">
             <h3 style="margin-bottom:10px;">🔑 অ্যাডমিন পাসওয়ার্ড পরিবর্তন</h3>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">${isSheetEnabled() ? 'পাসওয়ার্ড পরিবর্তন করলে তা Google Sheet সার্ভারেও আপডেট হবে এবং সব ডিভাইসে কার্যকর হবে।' : 'Google Sheet যুক্ত না থাকায় পাসওয়ার্ড শুধু এই ব্রাউজারে পরিবর্তন হবে।'}</p>
             <div class="field" style="margin-bottom:12px;">
               <label>নতুন পাসওয়ার্ড লিখুন (কমপক্ষে ৬ অক্ষর)</label>
               <input type="password" id="newAdminPass" placeholder="নতুন পাসওয়ার্ড..." />
             </div>
-            <button class="btn btn-blue" onclick="changeAdminPassword()">পাসওয়ার্ড আপডেট করুন</button>
+            <button class="btn btn-blue" onclick="changeAdminPassword(this)">পাসওয়ার্ড আপডেট করুন</button>
           </div>
         `;
       }
+    }
+
+    // Smart photo compression so base64 data URL ALWAYS fits Google Sheet's 50,000-character cell limit
+    function compressToSheetSafeJpeg(img, maxSize, quality) {
+      const canvas = document.createElement('canvas');
+      let w = img.width;
+      let h = img.height;
+      if (w > h) {
+        if (w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
+      } else {
+        if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
+      }
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      return canvas.toDataURL('image/jpeg', quality);
     }
 
     function handleAdminPhotoSelect(e) {
@@ -406,20 +492,14 @@
       reader.onload = ev => {
         const img = new Image();
         img.onload = () => {
-          const maxSize = 360;
-          const canvas = document.createElement('canvas');
-          let w = img.width;
-          let h = img.height;
-          if (w > h) {
-            if (w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
-          } else {
-            if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
+          let dataUrl = compressToSheetSafeJpeg(img, 240, 0.72);
+          if (dataUrl.length > 42000) dataUrl = compressToSheetSafeJpeg(img, 180, 0.62);
+          if (dataUrl.length > 46000) dataUrl = compressToSheetSafeJpeg(img, 140, 0.55);
+          if (dataUrl.length > 48000) {
+            showToast('ছবিটি অনেক বড়! অনুগ্রহ করে ছোট ছবি দিন অথবা GitHub assets/ ফোল্ডারে আপলোড করে লিংক দিন।');
+            return;
           }
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          ADMIN_PHOTO_DATA = canvas.toDataURL('image/jpeg', 0.8);
+          ADMIN_PHOTO_DATA = dataUrl;
           const prev = document.getElementById('admPhotoPreview');
           if (prev) prev.src = ADMIN_PHOTO_DATA;
           const urlInput = document.getElementById('admPhotoUrl');
@@ -438,8 +518,17 @@
       if (prev) prev.src = clean || window.DEFAULT_AVATAR_SVG;
     }
 
-    function submitAdminForm(e) {
+    function handleSheetAdminError(resp) {
+      if (resp && resp.error === 'BAD_KEY') {
+        showToast('অ্যাডমিন পাসওয়ার্ড মেলেনি! অনুগ্রহ করে লগআউট করে আবার লগইন করুন।');
+      } else {
+        showToast('সেভ করা যায়নি: ' + ((resp && resp.error) || 'আবার চেষ্টা করুন'));
+      }
+    }
+
+    async function submitAdminForm(e) {
       e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
       const dist = document.getElementById('admDistrict').value;
       const urlVal = document.getElementById('admPhotoUrl').value.trim();
       const finalPhoto = urlVal ? safeUrl(urlVal, true) : ADMIN_PHOTO_DATA;
@@ -458,14 +547,50 @@
         photo: finalPhoto || ''
       };
 
-      const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_ADMINS) || '[]');
+      if (isSheetEnabled()) {
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '⏳ সেভ হচ্ছে...';
+        try {
+          let payload;
+          if (EDITING_ADMIN_ID) {
+            const m = getSheetDerivedMaps();
+            const inSheet = (m.data.admins || []).some(x => String(x.id) === String(EDITING_ADMIN_ID));
+            payload = inSheet
+              ? { action: 'updateAdmin', adminKey: getSessionAdminKey(), admin: adminObj }
+              : { action: 'saveChange', adminKey: getSessionAdminKey(), changeType: 'admin_override', targetId: EDITING_ADMIN_ID, valueObj: adminObj };
+          } else {
+            payload = { action: 'addAdmin', adminKey: getSessionAdminKey(), admin: adminObj };
+          }
+          const resp = await sheetPost(payload);
+          if (!resp.ok) {
+            handleSheetAdminError(resp);
+            btn.disabled = false;
+            btn.textContent = orig;
+            return;
+          }
+          if (resp.data) saveSheetCache(resp.data);
+          EDITING_ADMIN_ID = null;
+          ADMIN_PHOTO_DATA = '';
+          showToast(payload.action === 'addAdmin' ? 'নতুন অ্যাডমিন Google Sheet-এ স্থায়ীভাবে যুক্ত হয়েছে!' : 'অ্যাডমিন তথ্য আপডেট হয়েছে!');
+          renderAll();
+          return;
+        } catch (err) {
+          showToast('ইন্টারনেট বা সার্ভার সমস্যা! আবার চেষ্টা করুন।');
+          btn.disabled = false;
+          btn.textContent = orig;
+          return;
+        }
+      }
+
+      const custom = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CUSTOM_ADMINS), []);
       if (EDITING_ADMIN_ID) {
         const cIdx = custom.findIndex(x => String(x.id) === String(EDITING_ADMIN_ID));
         if (cIdx >= 0) {
           custom[cIdx] = adminObj;
           localStorage.setItem(STORAGE_KEYS.CUSTOM_ADMINS, JSON.stringify(custom));
         } else {
-          const ov = JSON.parse(localStorage.getItem(STORAGE_KEYS.ADMIN_OVERRIDES) || '{}');
+          const ov = safeJsonParse(localStorage.getItem(STORAGE_KEYS.ADMIN_OVERRIDES), {});
           ov[EDITING_ADMIN_ID] = adminObj;
           localStorage.setItem(STORAGE_KEYS.ADMIN_OVERRIDES, JSON.stringify(ov));
         }
@@ -513,13 +638,33 @@
       renderAdminPanel();
     }
 
-    function deleteAdminMember(id) {
-      const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_ADMINS) || '[]');
+    async function deleteAdminMember(id) {
+      if (isSheetEnabled()) {
+        try {
+          const m = getSheetDerivedMaps();
+          const inSheet = (m.data.admins || []).some(x => String(x.id) === String(id));
+          const payload = inSheet
+            ? { action: 'deleteAdmin', adminKey: getSessionAdminKey(), id: String(id) }
+            : { action: 'saveChange', adminKey: getSessionAdminKey(), changeType: 'admin_delete', targetId: String(id), valueObj: true };
+          const resp = await sheetPost(payload);
+          if (!resp.ok) { handleSheetAdminError(resp); return; }
+          if (resp.data) saveSheetCache(resp.data);
+          if (String(EDITING_ADMIN_ID) === String(id)) { EDITING_ADMIN_ID = null; ADMIN_PHOTO_DATA = ''; }
+          showToast('অ্যাডমিন Google Sheet থেকে মুছে ফেলা হয়েছে');
+          renderAll();
+          return;
+        } catch (err) {
+          showToast('মুছতে সমস্যা হয়েছে! আবার চেষ্টা করুন।');
+          return;
+        }
+      }
+
+      const custom = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CUSTOM_ADMINS), []);
       const nextCustom = custom.filter(x => String(x.id) !== String(id));
       if (nextCustom.length !== custom.length) {
         localStorage.setItem(STORAGE_KEYS.CUSTOM_ADMINS, JSON.stringify(nextCustom));
       } else {
-        const deleted = JSON.parse(localStorage.getItem(STORAGE_KEYS.DELETED_ADMIN_IDS) || '[]');
+        const deleted = safeJsonParse(localStorage.getItem(STORAGE_KEYS.DELETED_ADMIN_IDS), []);
         if (!deleted.map(String).includes(String(id))) {
           deleted.push(String(id));
           localStorage.setItem(STORAGE_KEYS.DELETED_ADMIN_IDS, JSON.stringify(deleted));
@@ -583,8 +728,9 @@
       }
     }
 
-    function submitArticleForm(e) {
+    async function submitArticleForm(e) {
       e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
       const sections = [];
       for (let i = 1; i <= ARTICLE_PART_COUNT; i++) {
         const h = ((document.getElementById(`artPartH_${i}`) || {}).value || '').trim();
@@ -600,7 +746,7 @@
       const nextId = existingIds.length > 0 ? Math.max(...existingIds) + 1 : 1;
 
       const artObj = {
-        id: nextId,
+        id: String(nextId),
         cat: document.getElementById('artCat').value.trim(),
         time: document.getElementById('artTime').value.trim(),
         title: document.getElementById('artTitle').value.trim(),
@@ -608,7 +754,27 @@
         sections: sections
       };
 
-      const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_ARTICLES) || '[]');
+      if (isSheetEnabled()) {
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '⏳ প্রকাশিত হচ্ছে...';
+        try {
+          const resp = await sheetPost({ action: 'addArticle', adminKey: getSessionAdminKey(), article: artObj });
+          if (!resp.ok) { handleSheetAdminError(resp); btn.disabled = false; btn.textContent = orig; return; }
+          if (resp.data) saveSheetCache(resp.data);
+          ARTICLE_PART_COUNT = 5;
+          showToast('নতুন আর্টিকেল Google Sheet-এ প্রকাশিত হয়েছে!');
+          renderAll();
+          return;
+        } catch (err) {
+          showToast('আর্টিকেল সেভ করা যায়নি! আবার চেষ্টা করুন।');
+          btn.disabled = false;
+          btn.textContent = orig;
+          return;
+        }
+      }
+
+      const custom = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CUSTOM_ARTICLES), []);
       custom.unshift(artObj);
       localStorage.setItem(STORAGE_KEYS.CUSTOM_ARTICLES, JSON.stringify(custom));
       ARTICLE_PART_COUNT = 5;
@@ -616,13 +782,32 @@
       renderAll();
     }
 
-    function deleteArticleAdmin(id) {
-      const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_ARTICLES) || '[]');
+    async function deleteArticleAdmin(id) {
+      if (isSheetEnabled()) {
+        try {
+          const m = getSheetDerivedMaps();
+          const inSheet = (m.data.articles || []).some(x => String(x.id) === String(id));
+          const payload = inSheet
+            ? { action: 'deleteArticle', adminKey: getSessionAdminKey(), id: String(id) }
+            : { action: 'saveChange', adminKey: getSessionAdminKey(), changeType: 'article_delete', targetId: String(id), valueObj: true };
+          const resp = await sheetPost(payload);
+          if (!resp.ok) { handleSheetAdminError(resp); return; }
+          if (resp.data) saveSheetCache(resp.data);
+          showToast('আর্টিকেল Google Sheet থেকে মুছে ফেলা হয়েছে');
+          renderAll();
+          return;
+        } catch (err) {
+          showToast('মুছতে সমস্যা হয়েছে! আবার চেষ্টা করুন।');
+          return;
+        }
+      }
+
+      const custom = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CUSTOM_ARTICLES), []);
       const nextCustom = custom.filter(x => String(x.id) !== String(id));
       if (nextCustom.length !== custom.length) {
         localStorage.setItem(STORAGE_KEYS.CUSTOM_ARTICLES, JSON.stringify(nextCustom));
       } else {
-        const deleted = JSON.parse(localStorage.getItem(STORAGE_KEYS.DELETED_ARTICLE_IDS) || '[]');
+        const deleted = safeJsonParse(localStorage.getItem(STORAGE_KEYS.DELETED_ARTICLE_IDS), []);
         if (!deleted.map(String).includes(String(id))) {
           deleted.push(String(id));
           localStorage.setItem(STORAGE_KEYS.DELETED_ARTICLE_IDS, JSON.stringify(deleted));
@@ -635,30 +820,31 @@
     function renderAdminDonorRow(d) {
       return `
         <tr>
-          <td>#${d.id}</td>
+          <td>#${escapeHtml(String(d.id))}</td>
           <td>${escapeHtml(d.name)}</td>
           <td><strong>${escapeHtml(d.group)}</strong></td>
           <td>${escapeHtml(d.phone)}</td>
           <td>${escapeHtml(d.districtBn)}</td>
           <td>${d.available ? '✔ Available' : '⏳ Busy'}</td>
           <td style="white-space:nowrap;">
-            <button class="btn btn-outline btn-sm" onclick="toggleDonorStatusAdmin(${d.id})">স্ট্যাটাস</button>
-            <button class="btn btn-primary btn-sm" onclick="deleteDonorAdmin(${d.id})">ডিলিট</button>
+            <button class="btn btn-outline btn-sm" onclick="toggleDonorStatusAdmin('${escapeHtml(String(d.id))}')">স্ট্যাটাস</button>
+            <button class="btn btn-primary btn-sm" onclick="deleteDonorAdmin('${escapeHtml(String(d.id))}')">ডিলিট</button>
           </td>
         </tr>
       `;
     }
 
-    function submitDonorFromAdmin(e) {
+    async function submitDonorFromAdmin(e) {
       e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
       const phone = document.getElementById('adRegPhone').value.trim();
-      if (getAllDonors().some(d => d.phone === phone)) {
+      if (getAllDonors().some(d => String(d.phone) === phone)) {
         showToast('এই মোবাইল নম্বরটি ইতিমধ্যে তালিকায় আছে!');
         return;
       }
       const dist = document.getElementById('adRegDist').value;
       const donorObj = {
-        id: Date.now(),
+        id: String(Date.now()),
         name: document.getElementById('adRegName').value.trim(),
         phone: phone,
         group: document.getElementById('adRegGroup').value,
@@ -669,7 +855,32 @@
         lastDonate: '',
         available: true
       };
-      const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_DONORS) || '[]');
+
+      if (isSheetEnabled()) {
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '⏳...';
+        try {
+          const resp = await sheetPost({ action: 'addDonor', donor: donorObj });
+          if (!resp.ok) {
+            showToast(resp.error === 'DUPLICATE_PHONE' ? 'এই মোবাইল নম্বরটি ইতিমধ্যে তালিকায় আছে!' : ('সেভ করা যায়নি: ' + (resp.error || '')));
+            btn.disabled = false;
+            btn.textContent = orig;
+            return;
+          }
+          if (resp.data) saveSheetCache(resp.data);
+          showToast('নতুন রক্তদাতা Google Sheet-এ যুক্ত হয়েছে!');
+          renderAll();
+          return;
+        } catch (err) {
+          showToast('সেভ করা যায়নি! আবার চেষ্টা করুন।');
+          btn.disabled = false;
+          btn.textContent = orig;
+          return;
+        }
+      }
+
+      const custom = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CUSTOM_DONORS), []);
       custom.unshift(donorObj);
       localStorage.setItem(STORAGE_KEYS.CUSTOM_DONORS, JSON.stringify(custom));
       window._CACHED_DONORS = null;
@@ -684,19 +895,59 @@
       document.getElementById('adminDonorTbody').innerHTML = list.map(renderAdminDonorRow).join('');
     }
 
-    function toggleDonorStatusAdmin(id) {
+    async function toggleDonorStatusAdmin(id) {
       const d = getAllDonors().find(x => String(x.id) === String(id));
       if (!d) return;
-      const overrides = JSON.parse(localStorage.getItem(STORAGE_KEYS.OVERRIDES) || '{}');
-      overrides[id] = { ...(overrides[id] || {}), available: !d.available };
+      const nextAvail = !d.available;
+
+      if (isSheetEnabled()) {
+        try {
+          const m = getSheetDerivedMaps();
+          const inSheet = (m.data.donors || []).some(x => String(x.id) === String(id));
+          const payload = inSheet
+            ? { action: 'toggleDonor', adminKey: getSessionAdminKey(), id: String(id), available: nextAvail }
+            : { action: 'saveChange', adminKey: getSessionAdminKey(), changeType: 'donor_override', targetId: String(id), valueObj: { available: nextAvail } };
+          const resp = await sheetPost(payload);
+          if (!resp.ok) { handleSheetAdminError(resp); return; }
+          if (resp.data) saveSheetCache(resp.data);
+          showToast('স্ট্যাটাস Google Sheet-এ আপডেট হয়েছে');
+          renderAll();
+          return;
+        } catch (err) {
+          showToast('আপডেট করতে সমস্যা হয়েছে!');
+          return;
+        }
+      }
+
+      const overrides = safeJsonParse(localStorage.getItem(STORAGE_KEYS.OVERRIDES), {});
+      overrides[id] = { ...(overrides[id] || {}), available: nextAvail };
       localStorage.setItem(STORAGE_KEYS.OVERRIDES, JSON.stringify(overrides));
       window._CACHED_DONORS = null;
       showToast('স্ট্যাটাস আপডেট করা হয়েছে');
       renderAll();
     }
 
-    function deleteDonorAdmin(id) {
-      const deleted = JSON.parse(localStorage.getItem(STORAGE_KEYS.DELETED_IDS) || '[]');
+    async function deleteDonorAdmin(id) {
+      if (isSheetEnabled()) {
+        try {
+          const m = getSheetDerivedMaps();
+          const inSheet = (m.data.donors || []).some(x => String(x.id) === String(id));
+          const payload = inSheet
+            ? { action: 'deleteDonor', adminKey: getSessionAdminKey(), id: String(id) }
+            : { action: 'saveChange', adminKey: getSessionAdminKey(), changeType: 'donor_delete', targetId: String(id), valueObj: true };
+          const resp = await sheetPost(payload);
+          if (!resp.ok) { handleSheetAdminError(resp); return; }
+          if (resp.data) saveSheetCache(resp.data);
+          showToast('রক্তদাতা Google Sheet থেকে মুছে ফেলা হয়েছে');
+          renderAll();
+          return;
+        } catch (err) {
+          showToast('মুছতে সমস্যা হয়েছে!');
+          return;
+        }
+      }
+
+      const deleted = safeJsonParse(localStorage.getItem(STORAGE_KEYS.DELETED_IDS), []);
       if (!deleted.map(String).includes(String(id))) {
         deleted.push(String(id));
         localStorage.setItem(STORAGE_KEYS.DELETED_IDS, JSON.stringify(deleted));
@@ -706,18 +957,116 @@
       renderAll();
     }
 
-    function deleteRequestAdmin(id) {
-      const reqs = getRequests().filter(r => r.id !== id);
+    async function deleteRequestAdmin(id) {
+      if (isSheetEnabled()) {
+        try {
+          const resp = await sheetPost({ action: 'deleteRequest', adminKey: getSessionAdminKey(), id: String(id) });
+          if (!resp.ok) { handleSheetAdminError(resp); return; }
+          if (resp.data) saveSheetCache(resp.data);
+          showToast('জরুরি অনুরোধ Google Sheet থেকে মুছে ফেলা হয়েছে');
+          renderAll();
+          return;
+        } catch (err) {
+          showToast('মুছতে সমস্যা হয়েছে!');
+          return;
+        }
+      }
+      const reqs = getRequests().filter(r => String(r.id) !== String(id));
       saveRequests(reqs);
       showToast('জরুরি অনুরোধ মুছে ফেলা হয়েছে');
       renderAll();
     }
 
-    function handleAdminLogin() {
+    function shrinkBase64IfNeeded(dataUrl) {
+      return new Promise(resolve => {
+        const s = String(dataUrl || '');
+        if (!s.startsWith('data:image/') || s.length <= 44000) { resolve(s); return; }
+        const img = new Image();
+        img.onload = () => {
+          let out = compressToSheetSafeJpeg(img, 220, 0.7);
+          if (out.length > 44000) out = compressToSheetSafeJpeg(img, 160, 0.58);
+          resolve(out.length <= 48000 ? out : '');
+        };
+        img.onerror = () => resolve('');
+        img.src = s;
+      });
+    }
+
+    // 1-Click Migration: pushes existing localStorage items (like Md Kawseruzzaman Lipon!) straight to Google Sheet
+    async function migrateLocalToSheet() {
+      const btn = document.getElementById('migrateBtn');
+      const leg = readLocalLegacyData();
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ পাঠানো হচ্ছে...'; }
+      for (let i = 0; i < (leg.customAdmins || []).length; i++) {
+        leg.customAdmins[i].photo = await shrinkBase64IfNeeded(leg.customAdmins[i].photo);
+      }
+      try {
+        const resp = await sheetPost({
+          action: 'migrateBulk',
+          adminKey: getSessionAdminKey(),
+          payload: leg
+        });
+        if (!resp.ok) {
+          handleSheetAdminError(resp);
+          if (btn) { btn.disabled = false; btn.textContent = '⬆️ পুরোনো লোকাল ডাটা Sheet-এ পাঠান'; }
+          return;
+        }
+        if (resp.data) saveSheetCache(resp.data);
+        localStorage.removeItem(STORAGE_KEYS.CUSTOM_ADMINS);
+        localStorage.removeItem(STORAGE_KEYS.CUSTOM_DONORS);
+        localStorage.removeItem(STORAGE_KEYS.CUSTOM_ARTICLES);
+        localStorage.removeItem(STORAGE_KEYS.REQUESTS);
+        localStorage.removeItem(STORAGE_KEYS.OVERRIDES);
+        localStorage.removeItem(STORAGE_KEYS.DELETED_IDS);
+        localStorage.removeItem(STORAGE_KEYS.ADMIN_OVERRIDES);
+        localStorage.removeItem(STORAGE_KEYS.DELETED_ADMIN_IDS);
+        localStorage.removeItem(STORAGE_KEYS.DELETED_ARTICLE_IDS);
+        showToast(`সফল! ${resp.imported || 0}টি পুরোনো তথ্য Google Sheet-এ পাঠানো হয়েছে।`);
+        renderAll();
+      } catch (err) {
+        showToast('পাঠাতে সমস্যা হয়েছে! আবার চেষ্টা করুন।');
+        if (btn) { btn.disabled = false; btn.textContent = '⬆️ পুরোনো লোকাল ডাটা Sheet-এ পাঠান'; }
+      }
+    }
+
+    async function handleAdminLogin() {
       const val = document.getElementById('adminPassInput').value;
+      const btn = document.getElementById('loginBtn');
+      if (isSheetEnabled()) {
+        btn.disabled = true;
+        btn.textContent = '⏳ যাচাই হচ্ছে...';
+        try {
+          const resp = await sheetPost({ action: 'verifyAdmin', adminKey: val });
+          if (resp && resp.ok) {
+            ADMIN_LOGGED_IN = true;
+            sessionStorage.setItem('bloodbd_admin_session', '1');
+            sessionStorage.setItem('bloodbd_admin_key', val);
+            localStorage.setItem(STORAGE_KEYS.ADMIN_PASS, val);
+            if (resp.data) saveSheetCache(resp.data);
+            renderAll();
+            showToast('সফলভাবে লগইন হয়েছে!');
+            return;
+          } else {
+            btn.disabled = false;
+            btn.textContent = 'লগইন করুন';
+            showToast('ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।');
+            return;
+          }
+        } catch (err) {
+          btn.disabled = false;
+          btn.textContent = 'লগইন করুন';
+          // Offline fallback
+          if (val !== getAdminPass()) {
+            showToast('Google Sheet সংযোগ পাওয়া যায়নি এবং পাসওয়ার্ড মেলেনি।');
+            return;
+          }
+        }
+      }
+
       if (val === getAdminPass()) {
         ADMIN_LOGGED_IN = true;
         sessionStorage.setItem('bloodbd_admin_session', '1');
+        sessionStorage.setItem('bloodbd_admin_key', val);
         renderAdminPanel();
         showToast('সফলভাবে লগইন হয়েছে!');
       } else {
@@ -728,18 +1077,37 @@
     function handleAdminLogout() {
       ADMIN_LOGGED_IN = false;
       sessionStorage.removeItem('bloodbd_admin_session');
+      sessionStorage.removeItem('bloodbd_admin_key');
       EDITING_ADMIN_ID = null;
       ADMIN_PHOTO_DATA = '';
       renderAdminPanel();
     }
 
-    function changeAdminPassword() {
+    async function changeAdminPassword(btn) {
       const np = document.getElementById('newAdminPass').value.trim();
       if (np.length < 6) {
         showToast('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
         return;
       }
+      if (isSheetEnabled()) {
+        btn.disabled = true;
+        try {
+          const resp = await sheetPost({ action: 'changePass', adminKey: getSessionAdminKey(), newPass: np });
+          btn.disabled = false;
+          if (!resp.ok) { handleSheetAdminError(resp); return; }
+          sessionStorage.setItem('bloodbd_admin_key', np);
+          localStorage.setItem(STORAGE_KEYS.ADMIN_PASS, np);
+          document.getElementById('newAdminPass').value = '';
+          showToast('পাসওয়ার্ড Google Sheet সার্ভারে স্থায়ীভাবে আপডেট হয়েছে!');
+          return;
+        } catch (err) {
+          btn.disabled = false;
+          showToast('পাসওয়ার্ড আপডেট করা যায়নি!');
+          return;
+        }
+      }
       localStorage.setItem(STORAGE_KEYS.ADMIN_PASS, np);
+      sessionStorage.setItem('bloodbd_admin_key', np);
       document.getElementById('newAdminPass').value = '';
       showToast('অ্যাডমিন পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!');
     }
@@ -763,21 +1131,21 @@
       ]);
       const content = `window.DISTRICTS_64 = ${JSON.stringify(window.DISTRICTS_64 || {})};\nwindow.EMBEDDED_DONORS = ${JSON.stringify(compact)};\n`;
       downloadTextFile('donors-data.js', content);
-      showToast('donors-data.js ডাউনলোড হয়েছে! assets/ ফোল্ডারে আপলোড করুন।');
+      showToast('donors-data.js ডাউনলোড হয়েছে!');
     }
 
     function exportAdminsDataJs() {
-      const clean = getAllAdmins().map(({ isCustom, ...rest }) => rest);
+      const clean = getAllAdmins().map(({ isCustom, fromSheet, ...rest }) => rest);
       const content = `window.DEFAULT_ADMINS = ${JSON.stringify(clean, null, 2)};\n`;
       downloadTextFile('admins-data.js', content);
-      showToast('admins-data.js ডাউনলোড হয়েছে! assets/ ফোল্ডারে আপলোড করুন।');
+      showToast('admins-data.js ডাউনলোড হয়েছে!');
     }
 
     function exportBlogDataJs() {
-      const clean = getAllArticles().map(({ isCustom, ...rest }) => rest);
+      const clean = getAllArticles().map(({ isCustom, fromSheet, ...rest }) => rest);
       const content = `window.BLOG_ARTICLES = ${JSON.stringify(clean)};\n`;
       downloadTextFile('blog-data.js', content);
-      showToast('blog-data.js ডাউনলোড হয়েছে! assets/ ফোল্ডারে আপলোড করুন।');
+      showToast('blog-data.js ডাউনলোড হয়েছে!');
     }
 
     function renderAll() {
@@ -787,6 +1155,16 @@
     }
 
     renderAll();
+    onSheetSynced((changed) => {
+      renderPublicAdmins();
+      const stMount = document.getElementById('sheetStatusMount');
+      if (stMount) stMount.innerHTML = renderSheetStatusHtml();
+      const activeTag = document.activeElement && document.activeElement.tagName;
+      const isTyping = ADMIN_LOGGED_IN && (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT');
+      if (!isTyping && (changed || !stMount)) {
+        renderAdminPanel();
+      }
+    });
 
   </script>
 </body>

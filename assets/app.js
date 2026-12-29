@@ -11,7 +11,8 @@ window.STORAGE_KEYS = {
   ADMIN_OVERRIDES: 'bloodbd_admin_overrides_v1',
   DELETED_ADMIN_IDS: 'bloodbd_deleted_admin_ids_v1',
   CUSTOM_ARTICLES: 'bloodbd_custom_articles_v1',
-  DELETED_ARTICLE_IDS: 'bloodbd_deleted_article_ids_v1'
+  DELETED_ARTICLE_IDS: 'bloodbd_deleted_article_ids_v1',
+  SHEET_CACHE: 'bloodbd_sheet_cache_v1'
 };
 
 window.DEFAULT_ADMIN_PASS = 'BloodBD#2026';
@@ -177,21 +178,215 @@ function toggleMobileMenu() {
 }
 
 // =========================================================
-// DATA ACCESSORS (DONORS, ARTICLES, ADMINS, REQUESTS)
+// GOOGLE SHEET AUTO-SAVE & SYNC ENGINE
+// =========================================================
+function getSheetApiUrl() {
+  const u = (window.SHEET_API_URL || '').trim();
+  if (!u || !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/i.test(u)) return '';
+  return u;
+}
+
+function isSheetEnabled() {
+  return Boolean(getSheetApiUrl());
+}
+
+window._SHEET_STATE = {
+  status: isSheetEnabled() ? 'loading' : 'disabled', // disabled | loading | ok | error
+  lastError: '',
+  lastSyncedAt: '',
+  hasData: false,
+  data: null,
+  signature: ''
+};
+
+// Load cached Sheet snapshot immediately so pages render with 0ms delay
+(function loadInitialSheetCache() {
+  if (!isSheetEnabled()) return;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.SHEET_CACHE);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.data && typeof parsed.data === 'object') {
+        window._SHEET_STATE.data = parsed.data;
+        window._SHEET_STATE.hasData = true;
+        window._SHEET_STATE.lastSyncedAt = parsed.syncedAt || '';
+        window._SHEET_STATE.signature = JSON.stringify(parsed.data);
+      }
+    }
+  } catch (e) {}
+})();
+
+function saveSheetCache(data) {
+  const clean = {
+    donors: Array.isArray(data.donors) ? data.donors : [],
+    requests: Array.isArray(data.requests) ? data.requests : [],
+    admins: Array.isArray(data.admins) ? data.admins : [],
+    articles: Array.isArray(data.articles) ? data.articles : [],
+    changes: Array.isArray(data.changes) ? data.changes : []
+  };
+  const sig = JSON.stringify(clean);
+  const changed = sig !== window._SHEET_STATE.signature;
+  window._SHEET_STATE.data = clean;
+  window._SHEET_STATE.hasData = true;
+  window._SHEET_STATE.signature = sig;
+  window._SHEET_STATE.status = 'ok';
+  window._SHEET_STATE.lastError = '';
+  window._SHEET_STATE.lastSyncedAt = new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+  window._CACHED_DONORS = null;
+  try {
+    localStorage.setItem(STORAGE_KEYS.SHEET_CACHE, JSON.stringify({
+      data: clean,
+      syncedAt: window._SHEET_STATE.lastSyncedAt
+    }));
+  } catch (e) {}
+  return changed;
+}
+
+function getSheetDerivedMaps() {
+  const d = window._SHEET_STATE.data || { donors: [], requests: [], admins: [], articles: [], changes: [] };
+  const donorOverrides = {};
+  const donorDeleted = new Set();
+  const adminOverrides = {};
+  const adminDeleted = new Set();
+  const articleDeleted = new Set();
+  const requestDeleted = new Set();
+
+  (d.changes || []).forEach(c => {
+    const t = String(c.type || '');
+    const id = String(c.targetId || '');
+    if (!id) return;
+    let val = null;
+    try { val = c.valueJson ? JSON.parse(c.valueJson) : null; } catch (e) {}
+    if (t === 'donor_override' && val && typeof val === 'object') donorOverrides[id] = { ...(donorOverrides[id] || {}), ...val };
+    else if (t === 'donor_delete') donorDeleted.add(id);
+    else if (t === 'admin_override' && val && typeof val === 'object') adminOverrides[id] = val;
+    else if (t === 'admin_delete') adminDeleted.add(id);
+    else if (t === 'article_delete') articleDeleted.add(id);
+    else if (t === 'request_delete') requestDeleted.add(id);
+  });
+
+  return { data: d, donorOverrides, donorDeleted, adminOverrides, adminDeleted, articleDeleted, requestDeleted };
+}
+
+function safeJsonParse(str, fallback) {
+  try {
+    const v = JSON.parse(str);
+    return v === null || v === undefined ? fallback : v;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+window._SHEET_LISTENERS = [];
+function onSheetSynced(fn) {
+  if (typeof fn === 'function') window._SHEET_LISTENERS.push(fn);
+}
+
+function notifySheetListeners(changed) {
+  updateDynamicCounts();
+  window._SHEET_LISTENERS.forEach(fn => {
+    try { fn(changed, window._SHEET_STATE); } catch (e) {}
+  });
+}
+
+async function syncFromSheet(forceNotify = false) {
+  const url = getSheetApiUrl();
+  if (!url) {
+    window._SHEET_STATE.status = 'disabled';
+    return false;
+  }
+  try {
+    const sep = url.includes('?') ? '&' : '?';
+    const res = await fetch(`${url}${sep}action=getAll&t=${Date.now()}`, {
+      method: 'GET',
+      cache: 'no-store',
+      redirect: 'follow'
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    if (!json || json.ok !== true || !json.data) {
+      throw new Error((json && json.error) || 'Invalid Sheet response');
+    }
+    const changed = saveSheetCache(json.data);
+    notifySheetListeners(changed);
+    return true;
+  } catch (err) {
+    window._SHEET_STATE.status = 'error';
+    window._SHEET_STATE.lastError = String((err && err.message) || err || 'Network error');
+    notifySheetListeners(false);
+    return false;
+  }
+}
+
+async function sheetPost(payload) {
+  const url = getSheetApiUrl();
+  if (!url) return { ok: false, error: 'SHEET_DISABLED' };
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload),
+    redirect: 'follow'
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const json = await res.json();
+  return json || { ok: false, error: 'Empty response' };
+}
+
+function readLocalLegacyData() {
+  return {
+    customDonors: safeJsonParse(localStorage.getItem(STORAGE_KEYS.CUSTOM_DONORS), []),
+    donorOverrides: safeJsonParse(localStorage.getItem(STORAGE_KEYS.OVERRIDES), {}),
+    donorDeleted: safeJsonParse(localStorage.getItem(STORAGE_KEYS.DELETED_IDS), []),
+    customAdmins: safeJsonParse(localStorage.getItem(STORAGE_KEYS.CUSTOM_ADMINS), []),
+    adminOverrides: safeJsonParse(localStorage.getItem(STORAGE_KEYS.ADMIN_OVERRIDES), {}),
+    adminDeleted: safeJsonParse(localStorage.getItem(STORAGE_KEYS.DELETED_ADMIN_IDS), []),
+    customArticles: safeJsonParse(localStorage.getItem(STORAGE_KEYS.CUSTOM_ARTICLES), []),
+    articleDeleted: safeJsonParse(localStorage.getItem(STORAGE_KEYS.DELETED_ARTICLE_IDS), []),
+    requests: safeJsonParse(localStorage.getItem(STORAGE_KEYS.REQUESTS), [])
+  };
+}
+
+// =========================================================
+// DATA ACCESSORS (SHEET-FIRST + LOCAL FALLBACK)
 // =========================================================
 function getAllDonors() {
   if (window._CACHED_DONORS) return window._CACHED_DONORS;
-  const overrides = JSON.parse(localStorage.getItem(STORAGE_KEYS.OVERRIDES) || '{}');
-  const deleted = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.DELETED_IDS) || '[]').map(String));
-  const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_DONORS) || '[]');
   const raw = window.EMBEDDED_DONORS || [];
   const d64 = window.DISTRICTS_64 || {};
+  const useSheet = isSheetEnabled() && window._SHEET_STATE.hasData;
+
+  let custom = [];
+  let overrides = {};
+  let deleted = new Set();
+
+  if (useSheet) {
+    const m = getSheetDerivedMaps();
+    custom = (m.data.donors || []).map(d => ({
+      id: String(d.id),
+      name: String(d.name || ''),
+      group: String(d.group || ''),
+      phone: String(d.phone || ''),
+      district: String(d.district || ''),
+      districtBn: d64[d.district] || d.districtBn || String(d.district || ''),
+      area: String(d.area || ''),
+      address: String(d.address || ''),
+      lastDonate: String(d.lastDonate || ''),
+      available: d.available === true || d.available === 1 || String(d.available) === '1' || String(d.available).toLowerCase() === 'true',
+      fromSheet: true
+    }));
+    overrides = m.donorOverrides;
+    deleted = m.donorDeleted;
+  } else {
+    overrides = safeJsonParse(localStorage.getItem(STORAGE_KEYS.OVERRIDES), {});
+    deleted = new Set(safeJsonParse(localStorage.getItem(STORAGE_KEYS.DELETED_IDS), []).map(String));
+    custom = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CUSTOM_DONORS), []);
+  }
 
   const base = [];
   for (let i = 0; i < raw.length; i++) {
     const r = raw[i];
     if (deleted.has(String(r[0]))) continue;
-    const ov = overrides[r[0]] || {};
+    const ov = overrides[String(r[0])] || {};
     base.push({
       id: r[0],
       name: ov.name || r[1],
@@ -201,18 +396,49 @@ function getAllDonors() {
       districtBn: d64[ov.district || r[4]] || r[5],
       area: ov.area || r[6],
       address: ov.address !== undefined ? ov.address : r[7],
-      available: ov.available !== undefined ? ov.available : (r[8] === 1),
-      lastDonate: ov.lastDonate || ''
+      available: ov.available !== undefined ? Boolean(ov.available) : (r[8] === 1),
+      lastDonate: ov.lastDonate || '',
+      fromSheet: false
     });
   }
-  window._CACHED_DONORS = [...custom.filter(d => !deleted.has(String(d.id))), ...base];
+
+  // Deduplicate by phone favoring newest custom donor
+  const seenSheetIds = new Set();
+  const cleanCustom = [];
+  for (const c of custom) {
+    const cid = String(c.id);
+    if (deleted.has(cid) || seenSheetIds.has(cid)) continue;
+    seenSheetIds.add(cid);
+    cleanCustom.push(c);
+  }
+  cleanCustom.reverse();
+
+  window._CACHED_DONORS = [...cleanCustom, ...base];
   return window._CACHED_DONORS;
 }
 
 function getAllArticles() {
-  const deleted = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.DELETED_ARTICLE_IDS) || '[]').map(String));
-  const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_ARTICLES) || '[]');
   const base = window.BLOG_ARTICLES || [];
+  const useSheet = isSheetEnabled() && window._SHEET_STATE.hasData;
+  let custom = [];
+  let deleted = new Set();
+
+  if (useSheet) {
+    const m = getSheetDerivedMaps();
+    custom = (m.data.articles || []).map(a => ({
+      id: String(a.id),
+      cat: String(a.cat || ''),
+      time: String(a.time || ''),
+      title: String(a.title || ''),
+      summary: String(a.summary || ''),
+      sections: Array.isArray(a.sections) ? a.sections : safeJsonParse(a.sectionsJson, []),
+      fromSheet: true
+    })).reverse();
+    deleted = m.articleDeleted;
+  } else {
+    deleted = new Set(safeJsonParse(localStorage.getItem(STORAGE_KEYS.DELETED_ARTICLE_IDS), []).map(String));
+    custom = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CUSTOM_ARTICLES), []);
+  }
 
   const list = [];
   custom.forEach(a => {
@@ -229,20 +455,32 @@ function getAllArticles() {
 }
 
 function getAllAdmins() {
-  const overrides = JSON.parse(localStorage.getItem(STORAGE_KEYS.ADMIN_OVERRIDES) || '{}');
-  const deleted = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.DELETED_ADMIN_IDS) || '[]').map(String));
-  const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_ADMINS) || '[]');
   const base = window.DEFAULT_ADMINS || [];
+  const useSheet = isSheetEnabled() && window._SHEET_STATE.hasData;
+  let custom = [];
+  let overrides = {};
+  let deleted = new Set();
+
+  if (useSheet) {
+    const m = getSheetDerivedMaps();
+    custom = (m.data.admins || []).map(a => ({ ...a, id: String(a.id), fromSheet: true }));
+    overrides = m.adminOverrides;
+    deleted = m.adminDeleted;
+  } else {
+    overrides = safeJsonParse(localStorage.getItem(STORAGE_KEYS.ADMIN_OVERRIDES), {});
+    deleted = new Set(safeJsonParse(localStorage.getItem(STORAGE_KEYS.DELETED_ADMIN_IDS), []).map(String));
+    custom = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CUSTOM_ADMINS), []);
+  }
 
   const merged = [];
   custom.forEach(a => {
     if (deleted.has(String(a.id))) return;
-    const ov = overrides[a.id] || {};
+    const ov = overrides[String(a.id)] || {};
     merged.push({ ...a, ...ov, isCustom: true });
   });
   base.forEach(a => {
     if (deleted.has(String(a.id))) return;
-    const ov = overrides[a.id] || {};
+    const ov = overrides[String(a.id)] || {};
     merged.push({ ...a, ...ov, isCustom: false });
   });
   return merged;
@@ -347,51 +585,65 @@ function renderChrome(activePage) {
   updateDynamicCounts();
   renderAllAds(document);
   initMonetagScripts();
+  if (isSheetEnabled() && !window._SHEET_SYNC_STARTED) {
+    window._SHEET_SYNC_STARTED = true;
+    syncFromSheet(isAdminPage);
+  }
 }
 
-function getRequests() {
-  if (!localStorage.getItem(STORAGE_KEYS.REQUESTS)) {
-    const initialReqs = [
-      {
-        id: 101,
-        patient: 'সাজ্জাদ হোসেন (থ্যালাসেমিয়া)',
-        group: 'O-',
-        bags: 2,
-        hospital: 'ঢাকা মেডিকেল কলেজ হাসপাতাল (ওয়ার্ড ২১২)',
-        district: 'Dhaka',
-        districtBn: 'ঢাকা',
-        phone: '01711223344',
-        when: 'আজ বিকাল ৫টার মধ্যে',
-        createdAt: 'আজ'
-      },
-      {
-        id: 102,
-        patient: 'রাবেয়া খাতুন (সিজারিয়ান অপারেশন)',
-        group: 'B+',
-        bags: 1,
-        hospital: 'চট্টগ্রাম মেডিকেল কলেজ হাসপাতাল',
-        district: 'Chattogram',
-        districtBn: 'চট্টগ্রাম',
-        phone: '01819445566',
-        when: 'আগামীকাল সকাল ৯টা',
-        createdAt: 'আজ'
-      },
-      {
-        id: 103,
-        patient: 'তানভীর আহমেদ (ডেঙ্গু প্লাটিলেট)',
-        group: 'A+',
-        bags: 1,
-        hospital: 'ইবনে সিনা হাসপাতাল, ধানমন্ডি',
-        district: 'Dhaka',
-        districtBn: 'ঢাকা',
-        phone: '01912778899',
-        when: 'জরুরি ভিত্তিতে',
-        createdAt: 'আজ'
-      }
-    ];
-    localStorage.setItem(STORAGE_KEYS.REQUESTS, JSON.stringify(initialReqs));
+window.INITIAL_DEMO_REQUESTS = [
+  {
+    id: '101',
+    patient: 'সাজ্জাদ হোসেন (থ্যালাসেমিয়া)',
+    group: 'O-',
+    bags: 2,
+    hospital: 'ঢাকা মেডিকেল কলেজ হাসপাতাল (ওয়ার্ড ২১২)',
+    district: 'Dhaka',
+    districtBn: 'ঢাকা',
+    phone: '01711223344',
+    when: 'আজ বিকাল ৫টার মধ্যে',
+    createdAt: 'নমুনা অনুরোধ'
+  },
+  {
+    id: '102',
+    patient: 'রাবেয়া খাতুন (সিজারিয়ান অপারেশন)',
+    group: 'B+',
+    bags: 1,
+    hospital: 'চট্টগ্রাম মেডিকেল কলেজ হাসপাতাল',
+    district: 'Chattogram',
+    districtBn: 'চট্টগ্রাম',
+    phone: '01819445566',
+    when: 'আগামীকাল সকাল ৯টা',
+    createdAt: 'নমুনা অনুরোধ'
+  },
+  {
+    id: '103',
+    patient: 'তানভীর আহমেদ (ডেঙ্গু প্লাটিলেট)',
+    group: 'A+',
+    bags: 1,
+    hospital: 'ইবনে সিনা হাসপাতাল, ধানমন্ডি',
+    district: 'Dhaka',
+    districtBn: 'ঢাকা',
+    phone: '01912778899',
+    when: 'জরুরি ভিত্তিতে',
+    createdAt: 'নমুনা অনুরোধ'
   }
-  return JSON.parse(localStorage.getItem(STORAGE_KEYS.REQUESTS) || '[]');
+];
+
+function getRequests() {
+  if (isSheetEnabled() && window._SHEET_STATE.hasData) {
+    const m = getSheetDerivedMaps();
+    const sheetReqs = (m.data.requests || []).map(r => ({
+      ...r,
+      id: String(r.id),
+      bags: Number(r.bags) || 1
+    })).reverse();
+    return sheetReqs;
+  }
+  if (!localStorage.getItem(STORAGE_KEYS.REQUESTS)) {
+    localStorage.setItem(STORAGE_KEYS.REQUESTS, JSON.stringify(window.INITIAL_DEMO_REQUESTS));
+  }
+  return safeJsonParse(localStorage.getItem(STORAGE_KEYS.REQUESTS), []);
 }
 
 function saveRequests(reqs) {
@@ -424,7 +676,7 @@ function renderDonorCard(d) {
       <div class="donor-top">
         <div class="blood-badge">${escapeHtml(d.group)}</div>
         <div style="flex:1;min-width:0;">
-          <a href="donor.html?id=${d.id}" class="donor-name">${escapeHtml(d.name)}</a>
+          <a href="donor.html?id=${encodeURIComponent(d.id)}" class="donor-name">${escapeHtml(d.name)}</a>
           <div class="donor-meta">📍 ${escapeHtml(d.districtBn)} (${escapeHtml(d.district)}) • ${escapeHtml(d.area || d.district)}</div>
           <div class="donor-meta">📞 <strong>${escapeHtml(d.phone)}</strong></div>
           <span class="status-tag ${d.available ? 'status-avail' : 'status-busy'}">
@@ -435,7 +687,7 @@ function renderDonorCard(d) {
       <div class="donor-actions">
         <a href="tel:${escapeHtml(d.phone)}" class="btn btn-primary btn-sm">📞 কল করুন</a>
         <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">💬 WhatsApp</a>
-        <a href="donor.html?id=${d.id}" class="btn btn-outline btn-sm">বিস্তারিত</a>
+        <a href="donor.html?id=${encodeURIComponent(d.id)}" class="btn btn-outline btn-sm">বিস্তারিত</a>
       </div>
     </div>
   `;

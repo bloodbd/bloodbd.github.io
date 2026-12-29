@@ -738,3 +738,38 @@ footer {
   .donor-grid, .req-grid, .blog-grid, .admin-team-grid { grid-template-columns: 1fr; }
   .admin-stats-strip { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Google Sheet Sync Status & Helpers */
+.sheet-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: #334155;
+}
+.sheet-status-bar.ok {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+.sheet-status-bar.warn {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+.sheet-status-bar.err {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
