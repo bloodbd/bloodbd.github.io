@@ -7,9 +7,19 @@
   <title>অ্যাডমিন ও টিম - Blood BD</title>
   <link rel="icon" type="image/png" href="assets/l2.png" />
   <link rel="apple-touch-icon" href="assets/l2.png" />
-  <meta property="og:image" content="https://bloodbd.github.io/assets/l4.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://bloodbd.github.io/assets/l4.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Blood BD" />
+  <meta property="og:url" content="https://bloodbd.github.io/admin.html" />
+  <meta property="og:title" content="অ্যাডমিন ও টিম - Blood BD" />
+  <meta property="og:description" content="Blood BD অ্যাডমিন টিম মেম্বারবৃন্দ এবং অ্যাডমিন কন্ট্রোল প্যানেল।" />
+  <meta property="og:image" content="https://bloodbd.github.io/assets/l2.png" />
+  <meta property="og:image:secure_url" content="https://bloodbd.github.io/assets/l2.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="Blood BD লোগো" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="অ্যাডমিন ও টিম - Blood BD" />
+  <meta name="twitter:description" content="Blood BD অ্যাডমিন টিম মেম্বারবৃন্দ এবং অ্যাডমিন কন্ট্রোল প্যানেল।" />
+  <meta name="twitter:image" content="https://bloodbd.github.io/assets/l2.png" />
   <link rel="stylesheet" href="assets/style.css?v=8" />
 </head>
 <body>
@@ -30,7 +40,7 @@
   <script src="assets/blog-data.js?v=7"></script>
   <script src="assets/admins-data.js?v=7"></script>
   <script src="assets/sheet-config.js?v=7"></script>
-  <script src="assets/app.js?v=7"></script>
+  <script src="assets/app.js?v=8"></script>
   <script>
 
     window.NO_ADS_PAGE = true;
@@ -111,7 +121,7 @@
       if (admins.length === 0) {
         cardsHtml = `
           <div class="card" style="text-align:center;padding:30px;">
-            <img src="assets/l4.jpg" alt="Blood BD" class="admin-login-logo" data-fallbacks="assets/l4.jpeg,assets/l4.JPG,assets/l4.JPEG" onerror="tryNextImg(this)" />
+            <img src="assets/l2.png" alt="Blood BD" class="admin-login-logo" onerror="this.onerror=null;this.style.display='none'" />
             <h3 style="margin-bottom:6px;color:#0f172a;">Blood BD টিম</h3>
             <p style="color:var(--muted);font-size:14.5px;max-width:520px;margin:0 auto;">${isSheetEnabled() && window._SHEET_STATE.status === 'loading' ? '⏳ Google Sheet থেকে অ্যাডমিন তালিকা লোড হচ্ছে...' : 'এখনো কোনো অ্যাডমিন প্রোফাইল যুক্ত করা হয়নি। নিচে অ্যাডমিন লগইন করে নাম, ছবি, পদবি ও বিস্তারিত তথ্যসহ অ্যাডমিন যুক্ত করুন।'}</p>
           </div>
@@ -135,7 +145,7 @@
         root.innerHTML = `
           <div class="admin-login-box">
             <div class="card" style="padding:26px;">
-              <img src="assets/l4.jpg" alt="Blood BD" class="admin-login-logo" data-fallbacks="assets/l4.jpeg,assets/l4.JPG,assets/l4.JPEG" onerror="tryNextImg(this)" />
+              <img src="assets/l2.png" alt="Blood BD" class="admin-login-logo" onerror="this.onerror=null;this.style.display='none'" />
               <h2 style="text-align:center;margin-bottom:6px;">🔐 অ্যাডমিন লগইন</h2>
               <p style="text-align:center;font-size:13.5px;color:var(--muted);margin-bottom:16px;">অ্যাডমিন ড্যাশবোর্ডে প্রবেশ করতে আপনার গোপন পাসওয়ার্ড দিন।</p>
               <div class="field" style="margin-bottom:14px;">
