@@ -519,7 +519,7 @@ function renderChrome(activePage) {
       <header>
         <div class="container nav-wrap">
           <a href="index.html" class="brand">
-            <img src="assets/l3.jpg" alt="Blood BD" class="brand-logo" data-fallbacks="assets/l3.jpeg,assets/l3.JPG,assets/l3.JPEG" onerror="tryNextImg(this)" />
+            <img src="assets/l2.png" alt="Blood BD" class="brand-logo" onerror="this.onerror=null;this.style.display='none'" />
             <span>Blood BD</span>
           </a>
           <button class="mobile-toggle" onclick="toggleMobileMenu()">☰ মেনু</button>
@@ -551,7 +551,7 @@ function renderChrome(activePage) {
           <div class="footer-grid">
             <div>
               <div class="footer-brand">
-                <img src="assets/l2.png" alt="Blood BD" class="footer-logo" data-fallbacks="assets/l2.PNG,assets/l2.jpg,assets/l2.jpeg" onerror="tryNextImg(this)" />
+                <img src="assets/l2.png" alt="Blood BD" class="footer-logo" onerror="this.onerror=null;this.style.display='none'" />
                 <span>Blood BD</span>
               </div>
               <p style="font-size:14px;color:#94a3b8;">বাংলাদেশের ৬৪ জেলার স্বেচ্ছাসেবী রক্তদাতা, সকল সরকারি-বেসরকারি হাসপাতাল, ব্লাড ব্যাংক এবং ২৪/৭ জরুরি অ্যাম্বুলেন্স সেবার পূর্ণাঙ্গ ও দ্রুতগতির প্ল্যাটফর্ম।</p>
